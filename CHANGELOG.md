@@ -1,5 +1,10 @@
 # Specification history
 
+## Local launcher and first theme 2026-12-07
+
+- Added a static launcher and responsive catalogue theme. The launcher opens `hello-world` from an ID and URL, keeps the iframe mounted on resize, and removes it on “Accueil”.
+- Documented how to serve the prototype locally.
+
 ## Standalone prototype fixture 2026-12-07
 
 - Added `hello-world`, a standalone HTML page with responsive sample text and no launcher integration code or metadata.

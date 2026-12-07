@@ -1,6 +1,6 @@
 # Launcher specification
 
-Baseline consolidated on 24 November 2026. This is a specification project, not an implemented launcher. Read decisions.md for confirmed direction and open-questions.md for remaining choices.
+Baseline consolidated on 24 November 2026. The local prototype implements part of the [first prototype scope](#first-local-prototype). See [decisions](decisions.md) for confirmed requirements and [open questions](open-questions.md) for remaining choices.
 
 ## Purpose and language
 

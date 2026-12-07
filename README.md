@@ -2,7 +2,17 @@
 
 Specification starter project, consolidated from the design discussion on 24 November 2026.
 
-This folder brings together the current specification, API, theme proposals and image assets. No launcher application has been implemented. Continue developing the specification before creating runtime files or choosing a framework.
+This folder brings together the specification, API, theme proposals, image assets and a local launcher prototype. The production framework remains open.
+
+## Run the local prototype
+
+From the repository root, serve the static files with Python 3.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory public
+```
+
+Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser during play and select “Accueil” to return. The same experience opens directly at `http://127.0.0.1:8000/apps/hello-world/`. The prototype currently includes one theme and supports trusted, same-origin experiences. See the [first local prototype scope](docs/specification.md#first-local-prototype) for the planned second theme.
 
 ## Start here
 

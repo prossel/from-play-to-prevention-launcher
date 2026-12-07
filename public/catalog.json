@@ -1,0 +1,8 @@
+{
+  "apps": [
+    {
+      "id": "hello-world",
+      "url": "./apps/hello-world/"
+    }
+  ]
+}

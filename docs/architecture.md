@@ -1,6 +1,6 @@
 # Launcher architecture
 
-The structure below describes future implementation. Only documentation exists in this starter folder. The technology stack remains open.
+The local prototype is served directly from `public/`. The launcher core is in `public/launcher.js` and mounts the first theme from `public/themes/catalogue/`. The tree below proposes a production source layout. The production technology stack remains open.
 
 ## Architecture and responsibilities
 

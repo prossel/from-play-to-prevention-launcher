@@ -4,7 +4,7 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 
 | Decision | Current direction |
 | --- | --- |
-| Phase | Develop and consolidate the specification before implementation. |
+| Phase | Implement the agreed local prototype while continuing to refine the production specification. |
 | First prototype | Validate local launch, responsive resizing, exit and home-screen theme switching with one test experience and two responsive test themes. See [first local prototype](specification.md#first-local-prototype). |
 | Audience | French-speaking young people aged 12-16, within From Play to Prevention. |
 | Languages | English development and technical documentation; French product controls and content. Preserve supplied experience titles. |

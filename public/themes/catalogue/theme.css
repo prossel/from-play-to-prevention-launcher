@@ -1,0 +1,130 @@
+body {
+  margin: 0;
+  background: #f5f4ee;
+}
+
+.catalogue-theme {
+  color: #1d2b26;
+  font: 1rem / 1.5 system-ui, sans-serif;
+}
+
+.catalogue-theme [hidden] {
+  display: none;
+}
+
+.catalogue-theme button {
+  min-block-size: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid #336451;
+  border-radius: 0.5rem;
+  color: #17372b;
+  background: #e4f0e8;
+  font: inherit;
+  font-weight: 650;
+  text-align: start;
+  cursor: pointer;
+}
+
+.catalogue-theme button:hover {
+  background: #d0e7d9;
+}
+
+.catalogue-theme button:focus-visible {
+  outline: 3px solid #17694c;
+  outline-offset: 3px;
+}
+
+.catalogue-home {
+  max-inline-size: 48rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 6vw, 4rem);
+}
+
+.catalogue-home h1 {
+  margin-block: 0 2rem;
+  font-size: clamp(2rem, 7vw, 3.5rem);
+  line-height: 1.1;
+}
+
+.catalogue-home h2 {
+  margin-block: 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.catalogue-list {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.catalogue-list button {
+  inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.catalogue-status:empty,
+.catalogue-loading:empty {
+  display: none;
+}
+
+.catalogue-play {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100vh;
+  block-size: 100dvh;
+  max-inline-size: 76rem;
+  margin-inline: auto;
+  padding: 0.75rem;
+}
+
+.catalogue-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block-end: 0.75rem;
+}
+
+.catalogue-title {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+
+.catalogue-loading {
+  margin-inline-start: auto;
+}
+
+.catalogue-experience {
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid #c2cec6;
+  border-radius: 0.75rem;
+  background: white;
+}
+
+.catalogue-experience iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+@media (max-width: 36rem) {
+  .catalogue-play {
+    padding: 0;
+  }
+
+  .catalogue-navigation {
+    padding: 0.5rem;
+  }
+
+  .catalogue-experience {
+    border: 0;
+    border-radius: 0;
+  }
+}
