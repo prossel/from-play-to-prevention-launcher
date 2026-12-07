@@ -1,6 +1,6 @@
 # Open questions
 
-Resolve these progressively in documentation before beginning implementation.
+Resolve these as they become relevant to integration and production. The [first local prototype](specification.md#first-local-prototype) has a separate, narrower scope.
 
 ## Technology and deployment
 
@@ -12,7 +12,7 @@ Resolve these progressively in documentation before beginning implementation.
 
 ## Theme contract
 
-- Which initial themes should be implemented? Compare sketches before selecting visual design.
+- Which themes should ship? Compare sketches before selecting visual design.
 - What are the exact module hooks, action injection and state subscription signatures?
 - Which storage mechanism should retain the device-local theme preference? Precedence, persistence intent, reset and fallback behaviour are confirmed in [theme preferences](specification.md#theme-preferences).
 - What viewport rule selects compact versus wide, and when should automatic theme selection be reevaluated on the home screen? Theme replacement during play is ruled out by the confirmed [theme-switching policy](specification.md#theme-selection-during-play).

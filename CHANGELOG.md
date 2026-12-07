@@ -1,5 +1,10 @@
 # Specification history
 
+## First local prototype scope 2026-12-07
+
+- Agreed on one local test experience and two responsive themes to validate launch, iframe state on resize, immediate exit and switching themes at home.
+- Deferred messaging, native fullscreen, cross-origin integration and production framework selection beyond the first prototype.
+
 ## Fullscreen scope decision 2026-12-07
 
 - Limited launcher-controlled native fullscreen to running experiences in version 1.

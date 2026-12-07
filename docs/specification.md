@@ -195,9 +195,20 @@ Cross-application continuity is a future extension: an experience might add a fi
 
 Test representative iOS Safari, Android Chrome and desktop browsers, in browser mode and installed mode where supported. Include at least one local app and one genuinely cross-origin app. Test iframe errors explicitly: a load event alone is not reliable evidence that an application successfully rendered. Apps without a ready signal need non-blocking loading feedback and an accessible way home.
 
+## First local prototype
+
+Use one trusted local test experience with no launcher-specific code or metadata, and two simple responsive test themes. The themes follow the [core–theme boundary](architecture.md#theme-boundaries) and both support the baseline `theme` display mode.
+
+1. Open the experience from home with “Accueil” visible.
+2. Resize the viewport and verify that the current theme adapts while the iframe and its running state are preserved.
+3. Select “Accueil” and verify that home opens immediately and the iframe is removed.
+4. Switch themes on the home screen and repeat the same launch and exit flow.
+
+The first prototype is local. Messaging, native fullscreen, cross-origin integration and the production framework choice can be addressed later.
+
 ## Remaining design choices
 
-Before implementation, choose the launcher stack, deployment organisation/domain, initial themes, theme contract implementation, compact/wide viewport rule, final visual identity, and iframe trust/sandbox policy. These do not change the agreed catalogue-and-iframe architecture. Real hardware features, offline experiences, shared data and save-before-close require additional contracts if introduced.
+The [open questions](open-questions.md) track choices for later integration and production, including the stack, deployment, production themes, viewport selection and iframe trust policy. Real hardware features, offline experiences, shared data and save-before-close require additional contracts if introduced.
 
 ## Related contracts
 
