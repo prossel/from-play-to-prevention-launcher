@@ -1,6 +1,6 @@
 # Launcher API
 
-Protocol specification before implementation. Product requirements, including the initial display mode, common non-fullscreen layout requirement, fullscreen failure fallback and restoration rules, are confirmed in [decisions.md](decisions.md). Envelope details and schema defaults remain proposed implementation choices. No API code is implemented in this repository.
+Product requirements, including the initial display mode, common non-fullscreen layout requirement, fullscreen failure fallback and restoration rules, are confirmed in [decisions.md](decisions.md). The local prototype exercises the display messages with the same-origin Nemo experience. It sends initialization and initial display state on each iframe load. Production envelope details, schema defaults and handshake acknowledgement remain open.
 
 ## Optional immersive mode
 

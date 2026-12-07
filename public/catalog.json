@@ -3,6 +3,10 @@
     {
       "id": "hello-world",
       "url": "./apps/hello-world/"
+    },
+    {
+      "id": "nemo",
+      "url": "./apps/nemo/"
     }
   ]
 }

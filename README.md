@@ -14,6 +14,8 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser during play and select “Accueil” to return. The same experience opens directly at `http://127.0.0.1:8000/apps/hello-world/`. The prototype currently includes one theme and supports trusted, same-origin experiences. See the [first local prototype scope](docs/specification.md#first-local-prototype) for the planned second theme.
 
+Open “Nemo” to demo “Encadré”, “Page entière” and “Plein écran”. Use the launcher navigation or the experience’s own controls to change modes. Pause the fish before switching to see that its state is preserved. Native fullscreen depends on browser support and may ask for confirmation via “Activer le plein écran”.
+
 ## Start here
 
 1. Read [decisions](docs/decisions.md) for the agreed direction.

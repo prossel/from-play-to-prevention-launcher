@@ -1,11 +1,23 @@
 import theme from "./themes/catalogue/theme.js";
+import { createDisplayController, displayModes } from "./display.js";
 
 const catalogueUrl = new URL("./catalog.json", import.meta.url);
+const channel = "from-play-to-prevention";
+const protocolVersion = 1;
 const baselineDisplayModes = ["theme"];
 const apps = new Map();
 let session = null;
 
-const view = theme.mount(document.querySelector("#launcher"), { launch, exit });
+const root = document.querySelector("#launcher");
+const view = theme.mount(root, {
+  launch,
+  exit,
+  requestDisplayMode: (mode) => display.request(mode, "theme"),
+  activateFullscreen: () => display.activate(),
+  cancelFullscreen: () => display.cancel()
+});
+const display = createDisplayController(root, reportDisplay);
+window.addEventListener("message", receiveMessage);
 loadCatalogue();
 
 async function loadCatalogue() {
@@ -26,7 +38,9 @@ async function loadCatalogue() {
     }
 
     await Promise.all([...apps.values()].map(async (app) => {
-      app.title = await discoverTitle(app);
+      const [pageTitle, metadata] = await Promise.all([discoverTitle(app), discoverMetadata(app)]);
+      app.title = metadata?.title || pageTitle;
+      app.displayModes = metadata?.displayModes ?? baselineDisplayModes;
     }));
     view.renderCatalogue(apps.values());
   } catch (error) {
@@ -48,17 +62,12 @@ function resolveEntry(entry, baseUrl) {
   if (!["http:", "https:"].includes(url.protocol)) return null;
   if (url.origin !== location.origin || url.username || url.password) return null;
 
-  return { id: entry.id, url, displayModes: baselineDisplayModes };
+  return { id: entry.id, url };
 }
 
 async function discoverTitle(app) {
   try {
-    const response = await fetch(app.url, {
-      credentials: "omit",
-      mode: "same-origin",
-      redirect: "error",
-      signal: AbortSignal.timeout(1200)
-    });
+    const response = await fetchExperienceFile(app.url);
     if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) {
       return app.id;
     }
@@ -71,13 +80,39 @@ async function discoverTitle(app) {
   }
 }
 
+function fetchExperienceFile(url) {
+  return fetch(url, {
+    credentials: "omit",
+    mode: "same-origin",
+    redirect: "error",
+    signal: AbortSignal.timeout(1200)
+  });
+}
+
+async function discoverMetadata(app) {
+  try {
+    const response = await fetchExperienceFile(new URL("./experience.json", app.url));
+    if (!response.ok) return null;
+    const metadata = await response.json();
+    if (metadata?.schemaVersion !== 1) return null;
+
+    const modes = metadata.displayModes;
+    const validModes = Array.isArray(modes) && modes.length > 0 &&
+      modes.every((mode) => displayModes.includes(mode)) && new Set(modes).size === modes.length;
+    return {
+      title: typeof metadata.title === "string" ? metadata.title.trim() : "",
+      displayModes: validModes ? modes : baselineDisplayModes
+    };
+  } catch {
+    return null;
+  }
+}
+
 function launch(id) {
   const app = apps.get(id);
   if (session || !app) return;
 
-  const mode = ["theme", "page"].find((candidate) =>
-    app.displayModes.includes(candidate) && theme.displayModes.includes(candidate)
-  );
+  const mode = display.start(app.displayModes, theme.displayModes);
   if (!mode) {
     view.showCatalogueStatus("Cette expérience est incompatible avec ce thème.");
     return;
@@ -85,12 +120,57 @@ function launch(id) {
 
   const frame = document.createElement("iframe");
   frame.title = app.title;
-  frame.src = app.url.href;
-
   const loadingTimer = setTimeout(() => view.setLoading(false), 1200);
-  session = { id, frame, loadingTimer };
+  const current = { id, frame, origin: app.url.origin, loadingTimer };
+  session = current;
+  frame.addEventListener("load", () => initializeDocument(current));
+  frame.src = app.url.href;
   view.experienceMount.append(frame);
   view.showExperience({ mode, title: app.title });
+  display.snapshot();
+}
+
+function initializeDocument(current) {
+  if (current !== session) return;
+  if (current.sessionId) {
+    current.sessionId = null;
+    display.reload();
+  }
+  current.sessionId = crypto.randomUUID();
+  current.requestIds = new Set();
+  send("launcher.init");
+  display.snapshot();
+}
+
+function send(type, fields) {
+  if (!session?.sessionId) return;
+  session.frame.contentWindow.postMessage(
+    { channel, protocolVersion, sessionId: session.sessionId, type, ...fields },
+    session.origin
+  );
+}
+
+function reportDisplay(update) {
+  view.updateDisplay(update);
+  if (!session?.sessionId) return;
+  if (session.sentAvailability !== session.sessionId) {
+    session.sentAvailability = session.sessionId;
+    send("launcher.display.available", { payload: update.availability });
+  }
+  send("launcher.display.changed", { requestId: update.requestId, payload: update.payload });
+}
+
+function receiveMessage(event) {
+  if (!session?.sessionId || event.source !== session.frame.contentWindow ||
+      event.origin !== session.origin) return;
+  const message = event.data;
+  if (message?.channel !== channel || message.protocolVersion !== protocolVersion ||
+      message.sessionId !== session.sessionId || message.type !== "launcher.display.request") return;
+
+  const { requestId, payload } = message;
+  if (typeof requestId !== "string" || !requestId.trim() || session.requestIds.has(requestId)) return;
+  session.requestIds.add(requestId);
+  display.request(payload?.mode, "experience", requestId);
 }
 
 function exit() {
@@ -101,4 +181,5 @@ function exit() {
   clearTimeout(loadingTimer);
   frame.remove();
   view.showHome(id);
+  display.end();
 }

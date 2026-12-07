@@ -1,8 +1,16 @@
+const displayFeedback = {
+  "user-activation-required": "Validez le passage en plein écran.",
+  unsupported: "Le plein écran est indisponible.",
+  denied: "Le navigateur a refusé le changement d’affichage.",
+  cancelled: "Passage en plein écran annulé.",
+  "mode-not-supported": "Cet affichage est indisponible pour cette expérience."
+};
+
 export default {
   id: "catalogue",
-  displayModes: ["theme"],
+  displayModes: ["theme", "page", "fullscreen"],
 
-  mount(root, { launch, exit }) {
+  mount(root, { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen }) {
     root.classList.add("catalogue-theme");
     root.innerHTML = `
       <main class="catalogue-home">
@@ -13,9 +21,19 @@ export default {
       </main>
       <div class="catalogue-play" hidden>
         <nav class="catalogue-navigation" aria-label="Navigation de l’expérience">
-          <button type="button">Accueil</button>
+          <button type="button" class="catalogue-exit">Accueil</button>
           <span class="catalogue-title"></span>
           <span class="catalogue-loading" role="status"></span>
+          <div class="catalogue-display" role="group" aria-label="Affichage du lanceur" hidden>
+            <button type="button" data-mode="theme">Encadré</button>
+            <button type="button" data-mode="page">Page entière</button>
+            <button type="button" data-mode="fullscreen">Plein écran</button>
+          </div>
+          <div class="catalogue-activation" hidden>
+            <button type="button" class="catalogue-activate">Activer le plein écran</button>
+            <button type="button" class="catalogue-cancel">Annuler</button>
+          </div>
+          <span class="catalogue-display-status" role="status"></span>
         </nav>
         <main class="catalogue-experience"></main>
       </div>
@@ -25,11 +43,21 @@ export default {
     const list = root.querySelector(".catalogue-list");
     const status = root.querySelector(".catalogue-status");
     const play = root.querySelector(".catalogue-play");
-    const homeButton = play.querySelector("button");
+    const homeButton = play.querySelector(".catalogue-exit");
     const title = root.querySelector(".catalogue-title");
     const loading = root.querySelector(".catalogue-loading");
+    const display = root.querySelector(".catalogue-display");
+    const displayButtons = [...display.querySelectorAll("button")];
+    const displayStatus = root.querySelector(".catalogue-display-status");
+    const activation = root.querySelector(".catalogue-activation");
+    const activateButton = root.querySelector(".catalogue-activate");
     const launchButtons = new Map();
     homeButton.addEventListener("click", exit);
+    activateButton.addEventListener("click", activateFullscreen);
+    root.querySelector(".catalogue-cancel").addEventListener("click", cancelFullscreen);
+    for (const button of displayButtons) {
+      button.addEventListener("click", () => requestDisplayMode(button.dataset.mode));
+    }
 
     function setLoading(value) {
       loading.textContent = value ? "Chargement…" : "";
@@ -61,9 +89,28 @@ export default {
         setLoading(true);
         homeButton.focus();
       },
+      updateDisplay({ payload, availability, waitingForActivation }) {
+        play.dataset.displayMode = payload.mode;
+        display.hidden = availability.commonModes.length < 2;
+        for (const button of displayButtons) {
+          const mode = button.dataset.mode;
+          button.hidden = !availability.commonModes.includes(mode);
+          button.disabled = !availability.availableModes.includes(mode);
+          button.title = displayFeedback[availability.unavailableReasons[mode]] ?? "";
+          button.setAttribute("aria-pressed", String(mode === payload.mode));
+        }
+        const wasWaiting = !activation.hidden;
+        const focusWasInActivation = activation.contains(document.activeElement);
+        activation.hidden = !waitingForActivation;
+        if (!wasWaiting && waitingForActivation) activateButton.focus();
+        if (wasWaiting && !waitingForActivation && focusWasInActivation) homeButton.focus();
+        displayStatus.textContent = displayFeedback[payload.reason] ?? "";
+      },
       setLoading,
       showHome(id) {
         setLoading(false);
+        activation.hidden = true;
+        displayStatus.textContent = "";
         play.hidden = true;
         home.hidden = false;
         status.textContent = "";

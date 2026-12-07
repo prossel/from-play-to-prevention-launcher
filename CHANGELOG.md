@@ -1,5 +1,10 @@
 # Specification history
 
+## Nemo display demo 2026-12-07
+
+- Added the local Nemo experience with an animated fish, pause control and support for all three display modes.
+- Added launcher display negotiation and session-scoped display requests. Both the catalogue theme and the aquarium can request modes while the launcher preserves the running iframe.
+
 ## Local launcher and first theme 2026-12-07
 
 - Added a static launcher and responsive catalogue theme. The launcher opens `hello-world` from an ID and URL, keeps the iframe mounted on resize, and removes it on “Accueil”.

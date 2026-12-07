@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nemo</title>
+    <link rel="stylesheet" href="./aquarium.css">
+    <script type="module" src="./aquarium.js"></script>
+  </head>
+  <body>
+    <main class="aquarium">
+      <div class="tank" role="img" aria-label="Un poisson orange dans un aquarium bleu">
+        <div class="light"></div>
+        <div class="sand"></div>
+        <div class="reeds reeds-left"><i></i><i></i><i></i></div>
+        <div class="reeds reeds-right"><i></i><i></i><i></i></div>
+        <div class="bubble bubble-one"></div>
+        <div class="bubble bubble-two"></div>
+        <div class="bubble bubble-three"></div>
+        <div class="swimmer">
+          <div class="fish">
+            <div class="tail"></div>
+            <div class="fish-body"></div>
+            <div class="fin"></div>
+            <div class="eye"></div>
+          </div>
+        </div>
+      </div>
+      <header class="controls">
+        <h1>Nemo</h1>
+        <button type="button" id="motion">Mettre en pause</button>
+        <div id="display" role="group" aria-label="Affichage de l’aquarium" hidden>
+          <button type="button" data-mode="theme">Encadré</button>
+          <button type="button" data-mode="page">Page entière</button>
+          <button type="button" data-mode="fullscreen">Plein écran</button>
+        </div>
+      </header>
+    </main>
+  </body>
+</html>
