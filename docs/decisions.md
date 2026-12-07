@@ -30,10 +30,11 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 | Display support | Both theme and experience declare supported modes. |
 | Initial display | Start in common `theme`, otherwise common `page`. If neither is shared, block launch and offer a compatible installed theme where available. See [API](api.md#supported-modes-and-launcher-mediation). |
 | Fullscreen fallback | If fullscreen entry fails, use common `page`, otherwise common `theme`. Leaving fullscreen restores the previous common non-fullscreen layout. See [API](api.md#fullscreen-transitions-and-restoration). |
+| Fullscreen request arbitration | A newer valid request from either caller supersedes pending fullscreen. Invalid requests leave it pending. The core reconciles late browser results with the current session and reports the effective mode. See [API](api.md#fullscreen-request-arbitration). |
 | Display control | Theme controls and experience requests are mediated by one core manager. |
 | Availability | Core supplies compatible modes; theme can hide or disable unavailable controls. |
 | State preservation | Changing display mode must not reload the experience. |
 | Browser limits | Native fullscreen is conditional; effective state and fallback must be explicit. |
 | Future interactions | Shared notes/gallery and cross-app story state are possible, not yet specified. |
 
-API names, message envelopes, session tokens, metadata defaults and the selection configuration schema are draft technical proposals documented in their respective contracts. They can be refined without revisiting the product decisions above. Theme preference precedence, device-local persistence and reset behaviour are confirmed; the storage mechanism remains undecided. Initial display selection, the common non-fullscreen layout requirement and fullscreen failure fallback and restoration ordering are confirmed; pending-request arbitration and pre-existing launcher fullscreen ownership remain open.
+API names, message envelopes, session tokens, metadata defaults and the selection configuration schema are draft technical proposals documented in their respective contracts. They can be refined without revisiting the product decisions above. Theme preference storage and ownership of fullscreen established before launch remain open.

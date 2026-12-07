@@ -163,6 +163,9 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Experience requests `page` | Decorative frame removed; client area used; iframe session and navigation visibility preserved |
 | Experience requests `theme` | Active theme layout restored without restarting the application |
 | Fullscreen request lacks user activation | Common non-fullscreen layout retained, `pending` reported and accessible activation control offered |
+| Newer valid request arrives from either caller while fullscreen is pending | The old activation control is removed, the superseded outcome is reported and the newer request is processed |
+| Invalid request arrives while fullscreen is pending | The existing request, its activation control and the effective mode are preserved |
+| Native fullscreen entry completes after cancellation, supersession or session end | The core reconciles browser state with the current session and reports the effective mode according to the [arbitration rules](api.md#fullscreen-request-arbitration) |
 | Native fullscreen unsupported or rejected | Common `page`, otherwise common `theme`, remains usable; explicit fallback notification sent |
 | User exits native fullscreen | Prior non-fullscreen layout restored and state notification sent |
 | Any display transition, including fullscreen entry, failure or exit | Existing iframe document and application state preserved; navigation visibility unchanged |

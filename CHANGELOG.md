@@ -1,5 +1,10 @@
 # Specification history
 
+## Fullscreen request arbitration decision 2026-12-07
+
+- Confirmed that newer valid theme or experience requests supersede pending fullscreen requests and that invalid requests preserve pending activation.
+- Specified how the core handles late browser results and reports effective state. Added acceptance checks and removed the resolved arbitration question.
+
 ## Contract consistency review 2026-12-07
 
 - Aligned the readiness example with optional application readiness and clarified when launcher navigation provides “Accueil”.

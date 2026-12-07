@@ -23,7 +23,6 @@ Resolve these progressively in documentation before beginning implementation.
 - Define who may change declarations dynamically, if required; current draft assumes static declarations.
 - Validate user-activation handling for both theme actions and experience messages.
 - Define when integration is established: the current draft sends `launcher.init` once after iframe load but has no acknowledgement or retry policy. Keep protocol acknowledgement distinct from the optional application-ready signal, and define when initial display availability and effective state are sent.
-- Decide which newer requests from the theme or experience supersede pending fullscreen activation. Specify when the activation control is removed, which outcomes both callers receive, and how late browser results are handled after cancellation, supersession or a session change.
 - Decide whether the launcher offers native fullscreen at home. If fullscreen can carry over into play, specify how it affects initial effective state, explicit `theme` or `page` requests and return home.
 
 ## Applications and content

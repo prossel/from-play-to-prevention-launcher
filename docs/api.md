@@ -138,16 +138,26 @@ The launcher replies after applying the layout, using the same request ID:
 | --- | --- |
 | `applied` | Requested state has been applied. |
 | `pending` | Fullscreen needs explicit user activation; effective mode remains a common non-fullscreen layout. Show a launcher-owned French button such as “Activer le plein écran”. |
-| `fallback` | Fullscreen is unavailable, rejected, cancelled or exited externally; report the effective non-fullscreen mode. |
+| `fallback` | Fullscreen is unavailable, rejected, cancelled, superseded or exited externally. Report the effective mode. |
 | `error` | Invalid mode or request; preserve the current effective state. |
 
-`reason` is `null` for success, otherwise a machine-readable English code such as `user-activation-required`, `unsupported`, `denied`, `cancelled`, `superseded`, `browser-exit` or `invalid-mode`. User-facing explanations are French. While the experience session is active, a pending request must eventually receive an outcome. Cancelling the activation control reports `fallback` with `cancelled` while keeping the negotiated non-fullscreen fallback. The draft uses `superseded` for a pending request replaced by a newer request. Which newer requests can supersede it remains [open](open-questions.md#display-api). Cancel pending controls when the session ends. Send outcomes only to the active session.
+`reason` is `null` for success, otherwise a machine-readable English code such as `user-activation-required`, `unsupported`, `denied`, `cancelled`, `superseded`, `browser-exit` or `invalid-mode`. User-facing explanations are French. The [fullscreen request arbitration rules](#fullscreen-request-arbitration) define cancellation and supersession outcomes.
 
 For changes initiated outside the experience request flow, such as the browser's fullscreen exit control, send a state notification with `requestId: null`. `requestedMode` records the last requested mode; `mode` and `status` explain what actually happened. Do not use this state event to report navigation visibility, which remains a separate concern.
 
+### Fullscreen request arbitration
+
+Validate each new display request before changing pending state. A request is valid for arbitration when it passes caller and session validation, has a valid shape and request ID where applicable, and requests a recognised mode in `commonModes`. A valid fullscreen request can still require activation or use the browser-unavailable fallback.
+
+- A newer valid request from either caller supersedes the older fullscreen request while activation or browser entry is pending. Remove the old activation control, report `fallback` with `superseded` for the older request, and process the newer request under the normal display rules. The newer request may offer its own activation control.
+- An invalid request leaves the pending fullscreen request, its activation control and the effective mode in place. Ignore messages that fail source, origin or session validation.
+- Dismissing the activation control reports `fallback` with `cancelled` and keeps the current non-fullscreen layout. Ending the experience clears pending activation and invalidates its in-flight requests. Send outcomes only to the active session.
+- Publish the outcome and effective state through the existing display notifications. Correlate a superseded or cancelled experience request using its own `requestId` and `requestedMode`. Notify the theme through its subscription.
+- If native fullscreen entry completes after the request was invalidated, reconcile actual browser state with the active session's latest valid request. Exit fullscreen entered by the stale request if the current state should be non-fullscreen. If a new request still needs activation, keep that requirement. A late browser result never completes a newer request or reapplies a layout from an ended session. Use the browser's actual state when publishing the effective mode, including when corrective exit fails.
+
 ### Fullscreen transitions and restoration
 
-The initial mode, fullscreen entry-failure fallback, restoration on browser exit and iframe preservation rules below are confirmed. Pending-request arbitration and pre-existing launcher fullscreen ownership remain [open questions](open-questions.md#display-api).
+The initial mode, fullscreen entry-failure fallback, restoration on browser exit and iframe preservation rules below are confirmed. Fullscreen established before launch remains an [open question](open-questions.md#display-api).
 
 - Start each experience with navigation visible in its negotiated initial mode: common `theme`, otherwise common `page`. Support declarations constrain both theme and experience requests.
 - Validate source window, origin, session, request ID, message shape and allowed mode using the same safeguards as other API messages.
