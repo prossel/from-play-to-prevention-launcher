@@ -1,5 +1,10 @@
 # Specification history
 
+## Fullscreen scope decision 2026-12-07
+
+- Limited launcher-controlled native fullscreen to running experiences in version 1.
+- Confirmed immediate return home and cleanup of fullscreen entered for the experience, including late entry. Updated acceptance checks and theme guidance.
+
 ## Fullscreen request arbitration decision 2026-12-07
 
 - Confirmed that newer valid theme or experience requests supersede pending fullscreen requests and that invalid requests preserve pending activation.

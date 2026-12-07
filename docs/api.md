@@ -157,7 +157,7 @@ Validate each new display request before changing pending state. A request is va
 
 ### Fullscreen transitions and restoration
 
-The initial mode, fullscreen entry-failure fallback, restoration on browser exit and iframe preservation rules below are confirmed. Fullscreen established before launch remains an [open question](open-questions.md#display-api).
+In version 1, the launcher offers native fullscreen only for a running experience. The home screen has no launcher fullscreen control. Fullscreen entered through the browser's own controls is independent of the launcher display API.
 
 - Start each experience with navigation visible in its negotiated initial mode: common `theme`, otherwise common `page`. Support declarations constrain both theme and experience requests.
 - Validate source window, origin, session, request ID, message shape and allowed mode using the same safeguards as other API messages.
@@ -167,7 +167,7 @@ The initial mode, fullscreen entry-failure fallback, restoration on browser exit
 - Check browser support and policy, handle the request promise rejection, and use `fullscreenchange` plus `document.fullscreenElement` to track actual fullscreen state. Never announce `fullscreen` before native entry succeeds.
 - Before requesting native fullscreen, remember the prior common non-fullscreen layout (`theme` or `page`). If the browser exits fullscreen, restore that layout and notify the active experience with `fallback` and `browser-exit`. If fullscreen was unavailable or denied on entry, use common `page` when available, otherwise common `theme`, and report that fallback. Never choose a mode outside the common set.
 - An explicit request for a supported `theme` or `page` while fullscreen was entered for the experience first exits native fullscreen, then applies the requested layout. If exiting fails, report `error` and the actual effective state.
-- On experience exit, cancel pending activation, restore navigation and reset display state. Exit fullscreen if it was entered for the experience. Behaviour for fullscreen established before launch remains open, including how to report it at launch and how to handle layout requests and cleanup.
+- On experience exit, cancel pending activation, restore navigation and reset display state. Remove the iframe and return home immediately. End fullscreen entered for the experience as part of cleanup, including late entry handled by the [arbitration rules](#fullscreen-request-arbitration). If browser fullscreen exit is still pending, home remains usable.
 - Do not intercept the browser's native exit behaviour or automatically force fullscreen again after the user leaves it.
 
 The launcher owns the native fullscreen element so that launcher controls remain within the fullscreen root; Home is shown when navigation is visible. Fullscreen does not change navigation visibility or add a recovery control. Experience teams request the mode through this API instead of placing only their iframe contents into fullscreen. The same contract applies on mobile where supported, on desktop, across themes and to built-in applications.

@@ -126,7 +126,7 @@ The launcher may be installable as a PWA. Start with a web app manifest requesti
 | Installed PWA | Can remove normal browser navigation chrome, depending on platform |
 | Navigation hidden | Hides only the launcher's navigation bar |
 | API `page` mode | Uses the whole launcher client area without a decorative theme frame |
-| Browser Fullscreen API | Separate user-initiated enhancement, subject to browser support |
+| Browser Fullscreen API | User-initiated enhancement during play, subject to browser support |
 
 Implement native fullscreen through the display API in [display and navigation API](api.md), using the launcher root containing both the experience area and launcher controls. Do not require fullscreen for core use. Support is negotiated between theme and experience. When `page` or `fullscreen` is common, the theme must honour expansion; a phone outline is not a mandatory constraint on desktop.
 
@@ -169,7 +169,8 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Native fullscreen unsupported or rejected | Common `page`, otherwise common `theme`, remains usable; explicit fallback notification sent |
 | User exits native fullscreen | Prior non-fullscreen layout restored and state notification sent |
 | Any display transition, including fullscreen entry, failure or exit | Existing iframe document and application state preserved; navigation visibility unchanged |
-| Experience exits after requesting fullscreen | Experience-owned fullscreen and pending requests cleaned up |
+| Player is on the home screen | Launcher fullscreen control is absent |
+| Experience exits after requesting fullscreen | Home opens immediately. Pending activation is cleared and fullscreen entered for the experience is ended, including late native entry |
 | Optional metadata is missing, invalid, unsupported or blocked by CORS | Registered experience remains launchable with baseline defaults; other experiences remain usable |
 | Icon override is absent or unavailable | Try page icon links, then origin `/favicon.ico`, then the launcher fallback icon |
 | No title override is supplied | Use the readable HTML page title, otherwise the ID as a fallback label |

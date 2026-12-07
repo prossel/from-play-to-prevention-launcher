@@ -13,6 +13,7 @@ See [architecture.md](architecture.md) for the proposed source layout and [api.m
 - Render launcher controls using core state; route actions back to the injected core actions.
 - Declare supported display modes in the theme descriptor.
 - Hide or disable controls according to core-computed availability, with accessible French explanations.
+- Offer fullscreen controls only during play. Follow the [fullscreen lifecycle](api.md#fullscreen-transitions-and-restoration) through core state and actions.
 - Subscribe to actual display changes, including changes requested by the experience and native fullscreen exits.
 - Provide the expanded layout for page or fullscreen only when declaring support for it. A phone outline or aspect constraint cannot remain compulsory in those modes.
 - Preserve focus, iframe state and a usable route home during layout changes.
