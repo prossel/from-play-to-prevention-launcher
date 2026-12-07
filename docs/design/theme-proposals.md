@@ -1,4 +1,5 @@
 # From Play to Prevention
+
 ## Modular launcher theme explorations
 
 Visual exploration only. The current display and capability contract is defined in [the API](../api.md). The original twelve boards predate the latest API changes; never derive behaviour or supported modes from the drawings.
@@ -10,6 +11,7 @@ Thirteen themes, each with two sketches and two graphical directions, each graph
 Documentation is in English, interface controls are in French, and experience titles are unchanged.
 
 ### Current experience catalogue
+
 - Tik Tak Tik Tak
 - The Secret of St Christophe
 - Marked
