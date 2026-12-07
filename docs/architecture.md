@@ -118,7 +118,7 @@ launcher/
 | `src/shared/` | Accessible controls, structural styles and French launcher strings used across themes. |
 | `src/pwa/` | Optional shared PWA setup and service-worker source; installation is independent of theme. |
 | `public/` | Files copied to the published site while preserving their relative paths. |
-| `public/apps/<app-id>/` | Self-contained built-in applications, each integrated through its own metadata and iframe. |
+| `public/apps/<app-id>/` | Self-contained built-in applications registered in the same catalogue and opened in the same iframe host as external experiences. |
 | `schemas/` | Validation contracts, shared by runtime validation and relevant development checks. |
 | `docs/` | Launcher architecture, experience-team contract and theme-authoring instructions. |
 | `tests/` | Behaviour checks for the shared core, application integration and essential theme interactions. |

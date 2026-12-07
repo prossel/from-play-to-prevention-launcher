@@ -21,11 +21,10 @@ Resolve these progressively in documentation before beginning implementation.
 
 - Validate schema fields, request IDs, availability notification timing and legacy defaults.
 - Define who may change declarations dynamically, if required; current draft assumes static declarations.
-- Define UI treatment when one caller changes the mode while the other has a pending request.
-- Validate user-activation handling and ownership when the launcher is already in native fullscreen.
+- Validate user-activation handling for both theme actions and experience messages.
 - Define when integration is established: the current draft sends `launcher.init` once after iframe load but has no acknowledgement or retry policy. Keep protocol acknowledgement distinct from the optional application-ready signal, and define when initial display availability and effective state are sent.
-- Clarify request arbitration: does an invalid newer request supersede pending fullscreen activation, and how are asynchronous browser results handled after cancellation, another request or a session change?
-- Clarify effective display state when native fullscreen already belongs to the launcher before an experience starts, including how explicit `theme` or `page` requests interact with that pre-existing fullscreen session.
+- Decide which newer requests from the theme or experience supersede pending fullscreen activation. Specify when the activation control is removed, which outcomes both callers receive, and how late browser results are handled after cancellation, supersession or a session change.
+- Decide whether the launcher offers native fullscreen at home. If fullscreen can carry over into play, specify how it affects initial effective state, explicit `theme` or `page` requests and return home.
 
 ## Applications and content
 

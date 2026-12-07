@@ -1,5 +1,11 @@
 # Specification history
 
+## Contract consistency review 2026-12-07
+
+- Aligned the readiness example with optional application readiness and clarified when launcher navigation provides “Accueil”.
+- Marked fullscreen request arbitration and fullscreen established before launch as open, and consolidated the associated decisions to review.
+- Updated the workspace Git and theme inventory notes, clarified baseline built-in integration and linked the icon fallback order.
+
 ## Swiss design exploration 2026-11-24
 
 - Added Style suisse as proposal 13 in the existing theme exploration document, with mobile/desktop descriptions and a comparison board following the existing format: sketches, direction A and direction B on mobile and desktop.

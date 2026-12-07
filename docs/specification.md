@@ -22,7 +22,7 @@ The agreed foundation is:
 - Responsive adaptation is required within each theme and is independent of theme selection.
 - Select and switch themes on the home screen. Keep the active theme throughout an experience; apply any theme switch requested during play only after returning home.
 - Each experience opens in an iframe inside that interface.
-- The launcher owns a navigation bar outside the iframe, with an always-available Home action by default.
+- The launcher owns a navigation bar outside the iframe. It is visible at the start of each experience and provides the “Accueil” action whenever it is visible.
 - An experience may request that the bar be hidden once its own exit control is ready. No immersive capability declaration is required in metadata.
 - The launcher has its own GitHub repository and GitHub Pages deployment, optionally on a dedicated domain.
 - Independent teams own their repositories and publish their own applications, normally through GitHub Pages.

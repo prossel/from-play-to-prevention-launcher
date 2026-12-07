@@ -92,7 +92,7 @@ The description above is a placeholder, not a supplied summary of any named expe
 
 Stable identity and launch URL stay in the catalogue; metadata `title` overrides the HTML page title. Resolve the icon URL against the metadata document's final response URL using URL resolution, not string concatenation. Avoid leading `/` for repository-relative assets. Explicit display declarations must match tested support; metadata alone does not require messaging. See [api.md](api.md) for display negotiation.
 
-Missing metadata, CORS failure, invalid JSON or an unsupported metadata version must not block the baseline catalogue entry. Retain available page-derived presentation and baseline display defaults, and report unusable optional metadata to maintainers. If an override icon fails, continue through the icon fallback chain below. Optional metadata discovery must not hold the catalogue or baseline launch indefinitely; the exact bounded fetch policy remains open. Resolve declarations before launch and keep them fixed for that running session; late metadata applies only to a later launch.
+Missing metadata, CORS failure, invalid JSON or an unsupported metadata version must not block the baseline catalogue entry. Retain available page-derived presentation and baseline display defaults, and report unusable optional metadata to maintainers. If an override icon fails, continue through the [icon fallback order](#automatic-name-and-icon-discovery). Optional metadata discovery must not hold the catalogue or baseline launch indefinitely; the exact bounded fetch policy remains open. Resolve declarations before launch and keep them fixed for that running session; late metadata applies only to a later launch.
 
 ### Optional level 2: launcher messages
 

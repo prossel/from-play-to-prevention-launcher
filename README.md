@@ -27,7 +27,7 @@ Open this extracted folder as the workspace. AGENTS.md gives the working constra
 
 ## Git and GitHub
 
-Local Git is already initialised on `main` and contains an initial commit. At the workspace review on 24 November 2026, no Git remote was configured. Repository owner, name and visibility remain undecided.
+At the workspace check on 7 December 2026, Git was already initialised on `main`, tracking `origin/main`. The GitHub publication details still require separate confirmation.
 
 Further commits, remote repository creation and publication require separate user authorisation. Use the actual repository URL once selected; do not infer it from the project name.
 
@@ -44,7 +44,7 @@ Review the included images and PDF against your repository's asset policy before
 | docs/theme-development.md | Theme authoring responsibilities |
 | docs/decisions.md | Confirmed direction |
 | docs/open-questions.md | Choices still requiring review |
-| docs/design/ | Twelve themes, PDF and historical phone explorations |
+| docs/design/ | Thirteen theme proposals, the original twelve-theme PDF and historical phone explorations |
 | docs/references.md | Technical links already used in the discussion |
 | CHANGELOG.md | Specification baseline history |
 

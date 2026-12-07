@@ -72,7 +72,7 @@ For a theme button that requests fullscreen, invoke the core action synchronousl
 
 ### Availability notifications
 
-Add `launcher.display.available` (launcher → experience), using the same channel, protocol version and session ID. Send it after the integration handshake and whenever relevant availability changes. Its payload contains the declarations and derived support:
+Add `launcher.display.available` (launcher → experience), using the same channel, protocol version and session ID. Send it when integration is established and whenever relevant availability changes. The timing of the initial notification and how integration is established remain [open](open-questions.md#display-api). Its payload contains the declarations and derived support:
 
 ```json
 {
@@ -125,6 +125,7 @@ The launcher replies after applying the layout, using the same request ID:
   "payload": {
     "requestedMode": "page",
     "mode": "page",
+    "source": "experience",
     "status": "applied",
     "reason": null
   }
@@ -140,7 +141,7 @@ The launcher replies after applying the layout, using the same request ID:
 | `fallback` | Fullscreen is unavailable, rejected, cancelled or exited externally; report the effective non-fullscreen mode. |
 | `error` | Invalid mode or request; preserve the current effective state. |
 
-`reason` is `null` for success, otherwise a machine-readable English code such as `user-activation-required`, `unsupported`, `denied`, `cancelled`, `superseded`, `browser-exit` or `invalid-mode`. User-facing explanations are French. A pending request must eventually receive an outcome; cancelling the activation control reports `fallback` with `cancelled` while keeping the negotiated non-fullscreen fallback. A newer request resolves any older pending request as `fallback` with `superseded` before being processed. Cancel pending controls when the session ends; do not send messages to an exited application.
+`reason` is `null` for success, otherwise a machine-readable English code such as `user-activation-required`, `unsupported`, `denied`, `cancelled`, `superseded`, `browser-exit` or `invalid-mode`. User-facing explanations are French. While the experience session is active, a pending request must eventually receive an outcome. Cancelling the activation control reports `fallback` with `cancelled` while keeping the negotiated non-fullscreen fallback. The draft uses `superseded` for a pending request replaced by a newer request. Which newer requests can supersede it remains [open](open-questions.md#display-api). Cancel pending controls when the session ends. Send outcomes only to the active session.
 
 For changes initiated outside the experience request flow, such as the browser's fullscreen exit control, send a state notification with `requestId: null`. `requestedMode` records the last requested mode; `mode` and `status` explain what actually happened. Do not use this state event to report navigation visibility, which remains a separate concern.
 
@@ -155,8 +156,8 @@ The initial mode, fullscreen entry-failure fallback, restoration on browser exit
 - Keep that activation button reachable even when normal launcher navigation is hidden. It can be a temporary control; dismissing it leaves the experience in its negotiated non-fullscreen fallback.
 - Check browser support and policy, handle the request promise rejection, and use `fullscreenchange` plus `document.fullscreenElement` to track actual fullscreen state. Never announce `fullscreen` before native entry succeeds.
 - Before requesting native fullscreen, remember the prior common non-fullscreen layout (`theme` or `page`). If the browser exits fullscreen, restore that layout and notify the active experience with `fallback` and `browser-exit`. If fullscreen was unavailable or denied on entry, use common `page` when available, otherwise common `theme`, and report that fallback. Never choose a mode outside the common set.
-- An explicit request for a supported `theme` or `page` while fullscreen first exits launcher-owned native fullscreen, then applies the requested layout. If exiting fails, report `error` and the actual effective state.
-- On experience exit, cancel pending activation, restore navigation and reset display state. If fullscreen was entered for that experience, exit it; preserve any fullscreen session the user had independently established for the launcher before the experience. Track fullscreen ownership separately from the requested application mode.
+- An explicit request for a supported `theme` or `page` while fullscreen was entered for the experience first exits native fullscreen, then applies the requested layout. If exiting fails, report `error` and the actual effective state.
+- On experience exit, cancel pending activation, restore navigation and reset display state. Exit fullscreen if it was entered for the experience. Behaviour for fullscreen established before launch remains open, including how to report it at launch and how to handle layout requests and cleanup.
 - Do not intercept the browser's native exit behaviour or automatically force fullscreen again after the user leaves it.
 
 The launcher owns the native fullscreen element so that launcher controls remain within the fullscreen root; Home is shown when navigation is visible. Fullscreen does not change navigation visibility or add a recovery control. Experience teams request the mode through this API instead of placing only their iframe contents into fullscreen. The same contract applies on mobile where supported, on desktop, across themes and to built-in applications.
@@ -190,6 +191,7 @@ const ALLOWED_LAUNCHER_ORIGINS = new Set([
 ]);
 
 let launcherSession = null;
+let experienceReady = false;
 let exitControlReady = false;
 
 function sendToLauncher(type, payload = undefined, requestId = undefined) {
@@ -215,9 +217,16 @@ window.addEventListener("message", (event) => {
   if (typeof message.sessionId !== "string" || !message.sessionId) return;
 
   launcherSession = { id: message.sessionId, origin: event.origin };
-  sendToLauncher("experience.ready");
+  if (experienceReady) sendToLauncher("experience.ready");
   if (exitControlReady) sendToLauncher("launcher.navigation.hide");
 });
+
+// Optional: call when the application has finished loading.
+function markExperienceReady() {
+  if (experienceReady) return;
+  experienceReady = true;
+  sendToLauncher("experience.ready");
+}
 
 // Call only once the application's exit button is rendered and usable.
 function enableImmersiveMode() {
