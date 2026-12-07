@@ -1,5 +1,9 @@
 # Specification history
 
+## Standalone prototype fixture 2026-12-07
+
+- Added `hello-world`, a standalone HTML page with responsive sample text and no launcher integration code or metadata.
+
 ## First local prototype scope 2026-12-07
 
 - Agreed on one local test experience and two responsive themes to validate launch, iframe state on resize, immediate exit and switching themes at home.

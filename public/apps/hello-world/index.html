@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Hello world</title>
+    <style>
+      body {
+        margin: 0;
+        color: #18212d;
+        background: #f5f7fa;
+        font: 1rem / 1.6 system-ui, sans-serif;
+      }
+
+      main {
+        box-sizing: border-box;
+        max-width: 64rem;
+        margin-inline: auto;
+        padding: clamp(1.25rem, 5vw, 4rem);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 6vw, 4rem);
+        line-height: 1.1;
+      }
+
+      .sample-text {
+        display: grid;
+        gap: 1rem;
+        margin-block-start: 2rem;
+      }
+
+      .sample-text p {
+        margin: 0;
+      }
+
+      @media (min-width: 42rem) {
+        .sample-text {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 lang="en">Hello world</h1>
+      <p>Redimensionnez la fenêtre pour voir le texte passer d’une à deux colonnes.</p>
+      <div class="sample-text" lang="la">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      </div>
+    </main>
+  </body>
+</html>
