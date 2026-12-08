@@ -1,6 +1,6 @@
 # Launcher architecture
 
-The local prototype is served directly from `public/`. The launcher core in `public/launcher.js` mounts Catalogue or Phone from `public/themes/`. Both themes share the prototype's display controls and experience mount in `public/themes/theme-view.js`. The tree below proposes a production source layout. The production technology stack remains open.
+The local prototype is served directly from `public/`. The launcher core in `public/launcher.js` mounts Catalogue, Téléphone or Bureau from `public/themes/`. The themes share the prototype's display controls and experience mount in `public/themes/theme-view.js`. The tree below proposes a production source layout. The production technology stack remains open.
 
 ## Architecture and responsibilities
 

@@ -1,12 +1,13 @@
 import catalogueTheme from "./themes/catalogue/theme.js";
 import phoneTheme from "./themes/phone/theme.js";
+import desktopTheme from "./themes/desktop/theme.js";
 import { createDisplayController, displayModes } from "./display.js";
 
 const catalogueUrl = new URL("./catalog.json", import.meta.url);
 const channel = "from-play-to-prevention";
 const protocolVersion = 1;
 const baselineDisplayModes = ["theme"];
-const themes = [catalogueTheme, phoneTheme];
+const themes = [catalogueTheme, phoneTheme, desktopTheme];
 const preferenceKey = "launcher.theme";
 const themeById = new Map(themes.map((theme) => [theme.id, theme]));
 const apps = new Map();

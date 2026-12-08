@@ -1,0 +1,240 @@
+#launcher.desktop-theme {
+  --desktop-plum: #402039;
+  --desktop-ink: #2d182b;
+  --desktop-paper: #fff0d8;
+  --desktop-orange: #ffac69;
+  --launcher-background: #ffe1b9;
+  --launcher-text: var(--desktop-ink);
+  --launcher-button-text: var(--desktop-ink);
+  --launcher-button-border: #79494b;
+  --launcher-button-background: var(--desktop-paper);
+  --launcher-button-hover: #ffcf99;
+  --launcher-button-active: #693955;
+  --launcher-close-background: var(--desktop-plum);
+  --launcher-focus: #9f451a;
+}
+
+.desktop-home {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 100vh;
+  min-block-size: 100dvh;
+}
+
+.desktop-header,
+.desktop-taskbar {
+  padding-inline: clamp(1rem, 4vw, 3rem);
+  background: var(--desktop-plum);
+  color: var(--desktop-paper);
+}
+
+.desktop-header {
+  border-block-end: 3px solid var(--desktop-orange);
+}
+
+.desktop-header h1 {
+  margin-block: 0;
+  padding-block: 0.8rem;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.desktop-taskbar {
+  border-block-start: 3px solid var(--desktop-orange);
+  padding-block: 0.5rem max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.desktop-taskbar .launcher-theme-picker {
+  justify-content: flex-end;
+  margin: 0;
+}
+
+#launcher.desktop-theme .desktop-taskbar select:focus-visible {
+  outline-color: var(--desktop-orange);
+}
+
+.desktop-workspace {
+  --desktop-sun-position: 84% 78%;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: start;
+  background:
+    radial-gradient(circle at var(--desktop-sun-position), #ffb350 0 4rem, transparent 4.05rem),
+    linear-gradient(#fff0d7, #ffd5a0);
+}
+
+.desktop-workspace::before,
+.desktop-workspace::after {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  pointer-events: none;
+  content: "";
+}
+
+.desktop-workspace::before {
+  block-size: 37%;
+  background: #d27671;
+  clip-path: polygon(
+    0 65%, 4% 65%, 4% 57%, 9% 57%, 9% 46%, 15% 46%, 15% 59%,
+    20% 59%, 20% 75%, 29% 75%, 29% 57%, 34% 57%, 34% 48%,
+    40% 48%, 40% 58%, 43% 58%, 43% 69%, 51% 69%, 51% 51%,
+    56% 51%, 56% 37%, 62% 37%, 62% 50%, 68% 50%, 68% 62%,
+    75% 62%, 75% 45%, 81% 45%, 81% 28%, 87% 28%, 87% 13%,
+    94% 13%, 94% 0, 100% 0, 100% 100%, 0 100%
+  );
+}
+
+.desktop-workspace::after {
+  block-size: 24%;
+  background: linear-gradient(135deg, #a35672, #623351);
+  clip-path: polygon(
+    0 41%, 5% 41%, 5% 26%, 9% 26%, 9% 45%, 13% 45%, 13% 63%,
+    18% 63%, 18% 80%, 31% 80%, 31% 62%, 36% 62%, 36% 46%,
+    41% 46%, 41% 62%, 46% 62%, 46% 84%, 62% 84%, 62% 68%,
+    70% 68%, 70% 44%, 75% 44%, 75% 32%, 81% 32%, 81% 51%,
+    86% 51%, 86% 34%, 91% 34%, 91% 16%, 96% 16%, 96% 0,
+    100% 0, 100% 100%, 0 100%
+  );
+}
+
+.desktop-window {
+  min-inline-size: 0;
+  margin-block-end: 2rem;
+}
+
+.desktop-window h2 {
+  margin: 0;
+  padding: 0.6rem 1rem;
+  border-block-end: 2px solid var(--desktop-plum);
+  background: var(--desktop-orange);
+  font-size: clamp(1.2rem, 4vw, 1.5rem);
+  line-height: 1.25;
+}
+
+.desktop-window .launcher-status {
+  margin: 0;
+  padding: 1rem;
+  background: var(--desktop-paper);
+}
+
+.desktop-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem;
+  list-style: none;
+}
+
+#launcher .desktop-apps .launcher-app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 6.25rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: 3px;
+  box-shadow: 2px 2px 0 #79494b55;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.desktop-apps .launcher-app::before {
+  inline-size: 2.75rem;
+  block-size: 2rem;
+  background:
+    linear-gradient(#ffe1a1 0 0) 0.25rem 0.3rem / 0.65rem 0.2rem no-repeat,
+    linear-gradient(90deg, #ffce68, #ffae47) 0.2rem 0.55rem / calc(100% - 0.4rem) calc(100% - 0.75rem) no-repeat,
+    var(--desktop-ink);
+  clip-path: polygon(
+    0 12%, 7% 12%, 7% 0, 38% 0, 38% 12%, 46% 12%, 46% 18%,
+    94% 18%, 94% 25%, 100% 25%, 100% 90%, 94% 90%, 94% 100%,
+    6% 100%, 6% 92%, 0 92%
+  );
+  content: "";
+}
+
+.desktop-theme .launcher-play[data-display-mode="theme"] {
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.desktop-theme [data-display-mode="theme"] .launcher-navigation {
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 2px solid var(--desktop-plum);
+  border-block-end: 0;
+  background: var(--desktop-orange);
+}
+
+.desktop-theme [data-display-mode="theme"] .launcher-experience {
+  border: 2px solid var(--desktop-plum);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 #79494b55;
+}
+
+#launcher.desktop-theme button,
+#launcher.desktop-theme select {
+  border-radius: 3px;
+}
+
+@media (min-width: 44rem) {
+  .desktop-workspace {
+    --desktop-sun-position: 25% 65%;
+    align-content: center;
+    justify-items: end;
+    padding: 3rem clamp(2rem, 10vw, 10rem);
+  }
+
+  .desktop-window {
+    box-sizing: border-box;
+    inline-size: min(100%, 33rem);
+    margin: 0;
+    border: 2px solid var(--desktop-plum);
+    background: var(--desktop-paper);
+    box-shadow: 5px 5px 0 var(--desktop-plum), 13px 14px 0 #79494b33;
+  }
+
+  .desktop-apps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding: 0.25rem 0.75rem;
+  }
+
+  #launcher .desktop-apps .launcher-app {
+    grid-template: auto / auto minmax(0, 1fr) auto;
+    justify-items: start;
+    gap: 0.75rem;
+    min-block-size: 3.25rem;
+    padding: 0.65rem 0.5rem;
+    border: 0;
+    border-block-end: 1px solid #d9b78f;
+    border-radius: 0;
+    box-shadow: none;
+    text-align: start;
+  }
+
+  #launcher .desktop-apps li:last-child .launcher-app {
+    border-block-end: 0;
+  }
+
+  .desktop-apps .launcher-app::before {
+    inline-size: 1.75rem;
+    block-size: 1.25rem;
+    background-size: 0.4rem 0.12rem, calc(100% - 0.4rem) calc(100% - 0.55rem), auto;
+    background-position: 0.2rem 0.18rem, 0.2rem 0.35rem, 0 0;
+  }
+
+  .desktop-apps .launcher-app::after {
+    justify-self: end;
+    inline-size: 0.45rem;
+    block-size: 0.7rem;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    content: "";
+  }
+}

@@ -1,5 +1,9 @@
 # Specification history
 
+## Bureau theme 2026-12-08
+
+- Added Bureau as a selectable prototype theme based on Piste B. It uses a retro catalogue window on desktop, a folder grid on mobile and the shared experience display controls.
+
 ## Default theme menu option 2026-12-08
 
 - Replaced the separate theme reset button with “Défaut” in the theme menu. Selecting it clears the saved preference and resumes configured selection.
