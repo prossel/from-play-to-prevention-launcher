@@ -158,7 +158,7 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Experience is stuck with navigation hidden | Refreshing the launcher, or closing and relaunching the installed PWA, returns home without reopening the experience; no extra recovery control is required |
 | Experience is known to be unstable | It is kept out of the launchable catalogue until fixed |
 | Message from another window, origin or old session | Ignored |
-| Experience enters `page` | The existing iframe fills the client viewport. “Fermer l’expérience” appears above it by default and closes the iframe. |
+| Experience enters `page` | The existing iframe fills the client viewport. The × button labelled “Fermer l’expérience” appears above it by default and closes the iframe. |
 | Experience hides or shows the page close button | A valid request changes only the overlay visibility. A new iframe document restores the default. |
 | Experience requests `theme` from `page` | Active theme layout and navigation preference are restored without restarting the application |
 | Experience sends a valid exit from `page` | Iframe is removed and the launcher restores home and focus |

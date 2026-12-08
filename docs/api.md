@@ -36,7 +36,7 @@ No phone frame or other decorative container is mandatory on desktop. An experie
 
 ### Page close button
 
-Page mode shows a launcher-owned button labelled “Fermer l’expérience” over the iframe. It uses the same exit action as “Accueil” and leaves the iframe at full size until exit. The button is specific to `page`. In `fullscreen`, the browser handles leaving fullscreen.
+Page mode shows a launcher-owned × button over the iframe with the accessible label “Fermer l’expérience”. It uses the same exit action as “Accueil” and leaves the iframe at full size until exit. The button is specific to `page`. In `fullscreen`, the browser handles leaving fullscreen.
 
 | Message type | Direction | Effect |
 | --- | --- | --- |

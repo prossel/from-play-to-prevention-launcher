@@ -28,7 +28,9 @@ export function mountTheme(root, homeMarkup, actions, selection) {
         </div>
         <span class="launcher-display-status" role="status"></span>
       </nav>
-      <button type="button" class="launcher-page-close" aria-label="Fermer l’expérience" hidden>Fermer</button>
+      <button type="button" class="launcher-page-close" aria-label="Fermer l’expérience" hidden>
+        <span aria-hidden="true">×</span>
+      </button>
       <main class="launcher-experience"></main>
     </div>
   `;

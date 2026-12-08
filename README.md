@@ -18,7 +18,7 @@ On the home screen, use “Thème” to switch between “Catalogue”, “Tél�
 
 Open “Nemo” to demo “Encadré”, “Page entière” and “Plein écran”. In page mode, use the experience’s “Encadré” or “Fermer” controls to leave. In fullscreen, use the browser’s exit control, commonly Escape, to restore the prior mode. Pause the fish before switching to see that its state is preserved.
 
-“Hello world” also supports the launcher’s page and fullscreen controls with zero experience integration. In page mode, choose “Fermer” to return to the catalogue or use browser Back to restore “Encadré”. Nemo hides the launcher’s page close button when its own “Fermer” is visible.
+“Hello world” also supports the launcher’s page and fullscreen controls with zero experience integration. In page mode, select × to return to the catalogue or use browser Back to restore “Encadré”. Nemo hides the launcher’s page close button when its own “Fermer” is visible.
 
 ## Start here
 

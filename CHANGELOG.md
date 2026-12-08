@@ -1,5 +1,9 @@
 # Specification history
 
+## Compact page close button 2026-12-08
+
+- Replaced the page-mode close button’s visible text with a × icon and kept the French accessible label. The button is 1.5 rem square, or 1.75 rem on touch devices.
+
 ## Bureau theme 2026-12-08
 
 - Added Bureau as a selectable prototype theme based on Piste B. It uses a retro catalogue window on desktop, a folder grid on mobile and the shared experience display controls.

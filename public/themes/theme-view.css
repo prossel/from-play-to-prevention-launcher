@@ -102,13 +102,28 @@ body {
 }
 
 #launcher .launcher-page-close {
+  --page-close-size: 1.5rem;
   position: absolute;
   z-index: 1;
   inset-block-start: max(0.75rem, env(safe-area-inset-top));
   inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+  box-sizing: border-box;
+  inline-size: var(--page-close-size);
+  block-size: var(--page-close-size);
+  min-block-size: var(--page-close-size);
+  padding: 0;
   border-color: white;
   background: var(--launcher-close-background);
   color: white;
+  font-size: 1rem;
+  line-height: 1;
+  text-align: center;
+}
+
+@media (any-pointer: coarse) {
+  #launcher .launcher-page-close {
+    --page-close-size: 1.75rem;
+  }
 }
 
 #launcher .launcher-page-close:hover {
