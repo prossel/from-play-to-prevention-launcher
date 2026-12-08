@@ -143,6 +143,12 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Scenario | Expected result |
 | --- | --- |
 | Built-in and external apps appear together | One consistent catalogue and opening behaviour |
+| Tester adds multiple valid URLs on a narrow mobile screen | Each preview appears as a normal catalogue tile after the registered experiences and launches through the current theme. Add, launch and remove work with touch and keyboard across themes. |
+| Tester toggles the pencil at home | The add form and trash icons on test tiles are shown or hidden together. Registered tiles have no trash controls. |
+| Tester previews an externally hosted experience that permits iframe embedding | The experience launches in a sandbox. If neither metadata nor page title is readable, the launch control uses the hostname. |
+| Tester refreshes the launcher after adding previews | In the same browser profile and launcher origin with storage enabled, the previews remain available at home and open only when selected. A URL saved by the earlier single-preview prototype is also restored. |
+| Tester removes one of several previews, then refreshes | The selected preview is absent. The other previews, registered entries and JSON catalogue are unchanged. |
+| Launcher runs in its public deployment | The preview controls and any saved development preview are unavailable. |
 | App with no integration code | The active theme can offer page and fullscreen. Browser Back leaves page without restarting the experience. |
 | Theme and experience advertise different support | Theme controls follow theme and browser availability. Experience controls also follow the experience declaration. |
 | Launch with an available non-fullscreen layout | Start in the theme’s `theme` layout, otherwise `page` |
@@ -176,6 +182,7 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Icon override is absent or unavailable | Try page icon links, then origin `/favicon.ico`, then the launcher fallback icon |
 | No title override is supplied | Use the readable HTML page title, otherwise the ID as a fallback label |
 | Cross-origin HTML discovery is blocked by CORS | Launch remains usable; readable JSON overrides or ID/root-favicon fallbacks provide presentation |
+| Entry URL redirects to a readable page on its own origin | Discover the final page title and look for metadata beside that page. For a directory redirect blocked by CORS, try the trailing-slash URL directly. |
 | Optional metadata supplies a title or icon | Valid values override page-derived presentation without changing catalogue ID or launch URL |
 | Published folder URL is registered without metadata or messaging | URL is opened directly in the iframe in the theme’s initial layout |
 | Experience launch starts in `theme` | Non-blocking “Chargement…” shown with “Accueil” available |

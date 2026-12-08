@@ -12,9 +12,21 @@ The published URL must open the experience directly and allow iframe embedding. 
 
 The experience must fit a responsive iframe, work with touch and keyboard, and keep its assets working under its published path. The launcher attempts page-title and favicon discovery. Themes can offer the layouts they support, including page and fullscreen, with zero experience integration.
 
+## Local experience preview
+
+The local prototype lets teams test multiple experiences before registering them. From the home screen of any theme, select the pencil labelled “Tester une expérience”, enter a folder or entry-page URL and select “Ajouter”. Test entries appear after the registered experiences and use the same catalogue tiles. Enter a local path such as `/apps/my-experience/` or paste the final HTTP or HTTPS URL of an experience hosted elsewhere.
+
+The host must [permit iframe embedding](#iframe-embedding-policy). An HTTPS launcher can be subject to browser mixed-content restrictions when opening HTTP sites. Cross-origin previews run in a sandbox that allows scripts and forms and preserves the experience’s origin for storage and messaging. Top-level navigation and pop-ups are restricted. When cross-origin discovery is blocked by CORS, the preview can still launch if embedding is permitted. The hostname is the fallback label when neither metadata nor the page provides a readable title. If the experience uses messages, it must allow the actual launcher origin and follow the [API session validation](api.md#launcher-side-validation).
+
+The add, launch and remove controls must work with touch on narrow mobile screens and with a keyboard. The preview uses the normal launch path, including metadata discovery, theme and display controls, messaging and exit.
+
+Test URLs are saved for the current browser profile and launcher origin. Refresh returns to the home screen with the saved entries available. The pencil opens the URL form and shows a trash icon on each test tile. Select a tile’s trash icon to remove that entry. If the browser blocks storage, the launcher explains that it could not save the change.
+
+The controls are available on loopback addresses and private IPv4 addresses. To test from a phone on the same Wi-Fi, bind the prototype server to your computer’s private IPv4 address instead of `127.0.0.1` and open that address with port 8000 on the phone. Use the same relative path or published experience URL on both devices. For example, if the computer’s address is `192.168.1.20`, run `python3 -m http.server 8000 --bind 192.168.1.20 --directory public` and open `http://192.168.1.20:8000/` on the phone.
+
 ## Team workflow: fork, test, submit
 
-The launcher and the test workflow described here are specified, not implemented yet. Commands and actual launcher origins will be documented once the implementation and hosting are selected.
+The fork and publication workflow below covers formal catalogue registration. For early local testing, use the [local experience preview](#local-experience-preview).
 
 1. Develop the experience standalone and publish a test version at a stable URL.
 2. Fork the launcher repository and add an entry to the fork's catalogue using that URL. Supply a unique stable English ID; this registration work does not require changing experience code.
@@ -48,7 +60,7 @@ Folder-URL registration and optional metadata replace the earlier mandatory meta
 | `id` | Required in catalogue | Stable English identifier, unique across the catalogue |
 | `url` | Required in catalogue | Published folder URL ending in `/`, or explicit entry page URL |
 
-Array order sets initial icon order. Resolve relative URLs against the fetched catalogue URL. A built-in entry can use a URL such as `./apps/notes/` with the same contract. The catalogue contains only `id` and `url`; names, icons and descriptions belong to the experience page or optional metadata. Do not infer titles or content from IDs. Only approved catalogue entries may load. Validate entries, reject duplicate IDs and invalid deployment URLs, and render text as text rather than HTML.
+Array order sets initial icon order. Resolve relative URLs against the fetched catalogue URL. A built-in entry can use a URL such as `./apps/notes/` with the same contract. The catalogue contains only `id` and `url`; names, icons and descriptions belong to the experience page or optional metadata. Do not infer titles or content from IDs. The public launcher loads only approved catalogue entries. Validate entries, reject duplicate IDs and invalid deployment URLs, and render text as text rather than HTML.
 
 ### Automatic name and icon discovery
 
@@ -58,13 +70,15 @@ Resolve the launcher icon in this order: usable optional metadata `icon`, usable
 
 Read the published HTML as data without executing its scripts or mounting hidden experiences. Extract only title text and icon links; do not insert fetched markup into the launcher. Resolve relative icon links against the final page response URL, accounting for a valid HTML base URL, and validate resulting URLs before use. Page scripts that change the title or icon after startup are not part of static discovery. Supply static head tags or optional JSON for reliable presentation.
 
+Page discovery follows redirects and uses the result when the final URL shares the entry URL’s origin. If a cross-origin fetch fails for a URL that looks like a folder without a trailing slash, the prototype tries the trailing-slash URL directly. This supports hosts that allow CORS on the folder page and omit it on the redirect. The launcher still opens the supplied URL in the iframe.
+
 Cross-origin HTML reading needs CORS, even though merely embedding the same page does not. A readable `experience.json` can provide a name and icon when HTML is unreadable; if neither is readable, the ID remains the label and a root favicon may still be displayed. The launcher cannot read a cross-origin iframe's document to bypass this restriction. No proxy service is required for baseline integration. See [MDN's same-origin policy](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy).
 
 Discovery is best effort and must not block baseline launching indefinitely. Names and icons can refresh on the home screen; they do not require executing or restarting the experience. Display declarations continue to follow the session rules below.
 
 ### Optional level 1: metadata without messaging
 
-Publish `experience.json` alongside the entry page to override its display title or icon, or supply a description or explicit display support. Proposed discovery resolves `./experience.json` against the catalogue launch URL, so both a folder URL and its `index.html` page resolve to the same metadata location. Register the final stable launch URL rather than relying on cross-origin redirects.
+Publish `experience.json` alongside the entry page to override its display title or icon, or supply a description or explicit display support. Discovery resolves `./experience.json` against the final same-origin page URL when available and uses the supplied launch URL as the fallback base. Register the final stable launch URL for an experience that redirects to another origin.
 
 ```json
 {

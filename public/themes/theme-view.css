@@ -42,12 +42,14 @@ body {
 }
 
 #launcher button:focus-visible,
-#launcher select:focus-visible {
+#launcher select:focus-visible,
+#launcher .launcher-preview input:focus-visible {
   outline: 3px solid var(--launcher-focus);
   outline-offset: 3px;
 }
 
 .launcher-status:empty,
+.launcher-preview-status:empty,
 .launcher-loading:empty,
 .launcher-display-status:empty {
   display: none;
@@ -94,6 +96,69 @@ body {
 
 .launcher-theme-picker {
   margin-block-start: 1.5rem;
+}
+
+.launcher-preview {
+  margin-block-start: 1rem;
+}
+
+.desktop-window .launcher-preview {
+  margin: 0.75rem;
+}
+
+.launcher-preview form {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+  margin-block-start: 0.5rem;
+}
+
+.launcher-preview input {
+  box-sizing: border-box;
+  inline-size: min(100%, 28rem);
+  min-inline-size: 0;
+  min-block-size: 2.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--launcher-button-border);
+  border-radius: 0.5rem;
+  font: inherit;
+}
+
+#launcher .launcher-icon-button {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+}
+
+.launcher-icon-button svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+#launcher .launcher-preview-toggle[aria-expanded="true"] {
+  color: white;
+  background: var(--launcher-button-active);
+}
+
+.launcher-preview-tile {
+  position: relative;
+}
+
+#launcher .launcher-preview-remove {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0.25rem;
+}
+
+#launcher .launcher-list:not(.is-editing) .launcher-preview-remove {
+  display: none;
+}
+
+#launcher .launcher-list.is-editing .launcher-preview-tile > .launcher-app {
+  padding-inline-end: 3.25rem;
 }
 
 #launcher button:disabled {

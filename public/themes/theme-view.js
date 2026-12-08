@@ -6,8 +6,18 @@ const displayFeedback = {
   "mode-not-supported": "Cet affichage est indisponible pour cette expérience."
 };
 
+const pencilIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M15 5l4 4M4 20l1-5L16 4a2.8 2.8 0 0 1 4 4L9 19z"/>
+</svg>`;
+
+const trashIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/>
+</svg>`;
+
 export function mountTheme(root, homeMarkup, actions, selection) {
-  const { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen, selectTheme } = actions;
+  const { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen, selectTheme, removePreview } = actions;
   root.innerHTML = `
     ${homeMarkup}
     <div class="launcher-play" hidden>
@@ -38,6 +48,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
   const home = root.querySelector(".launcher-home");
   const list = root.querySelector(".launcher-list");
   const status = root.querySelector(".launcher-status");
+  const preview = selection.previewEnabled ? mountPreview(status, list, actions) : null;
   const play = root.querySelector(".launcher-play");
   const navigation = root.querySelector(".launcher-navigation");
   const controls = root.querySelector(".launcher-controls");
@@ -95,23 +106,58 @@ export function mountTheme(root, homeMarkup, actions, selection) {
 
   return {
     experienceMount,
+    showPreviewStatus: preview?.showStatus,
     focusThemeChoice: () => themeChoice.focus(),
     renderCatalogue(apps) {
-      for (const app of apps) {
-        const item = document.createElement("li");
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "launcher-app";
-        button.textContent = app.title;
-        button.addEventListener("click", () => launch(app.id));
-        item.append(button);
-        list.append(item);
-        launchButtons.set(app.id, button);
+      const visibleIds = new Set(apps.map((app) => app.id));
+      for (const [id, button] of launchButtons) {
+        if (visibleIds.has(id)) continue;
+        button.parentElement.remove();
+        launchButtons.delete(id);
       }
-      status.textContent = launchButtons.size ? "" : "Aucune expérience disponible.";
+
+      let nextItem = list.firstElementChild;
+      for (const app of apps) {
+        const { id, title, displayModes, url } = app;
+        let button = launchButtons.get(id);
+        if (!button) {
+          const item = document.createElement("li");
+          button = document.createElement("button");
+          button.type = "button";
+          button.className = "launcher-app";
+          button.addEventListener("click", () => launch(id));
+          item.append(button);
+          launchButtons.set(id, button);
+
+          if (preview && app.preview) {
+            item.classList.add("launcher-preview-tile");
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.className = "launcher-icon-button launcher-preview-remove";
+            removeButton.innerHTML = trashIcon;
+            removeButton.addEventListener("click", () => {
+              const next = item.nextElementSibling?.querySelector(".launcher-preview-remove") ??
+                item.previousElementSibling?.querySelector(".launcher-preview-remove");
+              removePreview(id);
+              (next ?? preview.toggle).focus();
+            });
+            item.append(removeButton);
+          }
+        }
+        if (button.textContent !== title) button.textContent = title;
+        button.disabled = !displayModes;
+        const item = button.parentElement;
+        if (app.preview && preview) {
+          const removeButton = item.lastElementChild;
+          removeButton.setAttribute("aria-label", `Retirer « ${title} » (${url.href})`);
+          removeButton.title = `Retirer « ${title} »`;
+        }
+        if (item !== nextItem) list.insertBefore(item, nextItem);
+        nextItem = item.nextElementSibling;
+      }
     },
     showCatalogueStatus(message) {
-      status.textContent = message;
+      if (status.textContent !== message) status.textContent = message;
     },
     showExperience(state) {
       title.textContent = state.title;
@@ -161,6 +207,49 @@ export function mountTheme(root, homeMarkup, actions, selection) {
       home.hidden = false;
       status.textContent = "";
       launchButtons.get(id)?.focus();
+    }
+  };
+}
+
+function mountPreview(status, list, { addPreview }) {
+  status.insertAdjacentHTML("afterend", `
+    <section class="launcher-preview" aria-label="Expériences de test">
+      <button type="button" class="launcher-icon-button launcher-preview-toggle"
+        aria-controls="launcher-preview-panel" aria-expanded="false"
+        aria-label="Tester une expérience" title="Tester une expérience">${pencilIcon}</button>
+      <div id="launcher-preview-panel" hidden>
+        <form>
+          <label for="launcher-preview-url">Adresse de l’expérience</label>
+          <input id="launcher-preview-url" type="text" inputmode="url" autocomplete="url"
+            autocapitalize="none" spellcheck="false" placeholder="https://exemple.org/experience/" required>
+          <button type="submit">Ajouter</button>
+        </form>
+        <p class="launcher-preview-status" role="status"></p>
+      </div>
+    </section>
+  `);
+  const section = status.nextElementSibling;
+  const toggle = section.querySelector(".launcher-preview-toggle");
+  const panel = section.querySelector("#launcher-preview-panel");
+  const form = section.querySelector("form");
+  const input = section.querySelector("input");
+  const feedback = section.querySelector(".launcher-preview-status");
+
+  toggle.addEventListener("click", () => {
+    panel.hidden = !panel.hidden;
+    toggle.setAttribute("aria-expanded", String(!panel.hidden));
+    list.classList.toggle("is-editing", !panel.hidden);
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (addPreview(input.value)) form.reset();
+    input.focus();
+  });
+
+  return {
+    toggle,
+    showStatus(message) {
+      if (feedback.textContent !== message) feedback.textContent = message;
     }
   };
 }

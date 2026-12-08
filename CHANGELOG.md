@@ -1,5 +1,25 @@
 # Specification history
 
+## Icon controls for test experiences 2026-12-08
+
+- Replaced the preview text button with a pencil that toggles the URL form and per-tile trash controls.
+
+## Redirects in experience discovery 2026-12-08
+
+- Title discovery follows redirects to a final URL on the entry’s origin. It can read a directory page directly when the slash redirect lacks CORS headers, and resolves metadata beside the resulting page.
+
+## Multiple test entries in the catalogue 2026-12-08
+
+- Added local test entries to the same catalogue grid as registered experiences. The browser remembers multiple URLs and the test panel removes them individually. A previously saved single test entry is restored automatically.
+
+## Externally hosted experience previews 2026-12-08
+
+- Enabled HTTP and HTTPS URLs in the development preview. Cross-origin experiences use a sandboxed iframe and best-effort title and metadata discovery.
+
+## Local experience preview 2026-12-08
+
+- Added a mobile-friendly development preview for one same-origin experience, with browser-local persistence and removal independent of the JSON catalogue.
+
 ## Compact page close button 2026-12-08
 
 - Replaced the page-mode close button’s visible text with a × icon and kept the French accessible label. The button is 1.5 rem square, or 1.75 rem on touch devices.

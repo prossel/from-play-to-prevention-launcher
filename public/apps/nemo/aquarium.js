@@ -20,6 +20,7 @@ const buttons = [...display.querySelectorAll("button")];
 const exitButton = document.querySelector("#exit");
 const displayStatus = document.querySelector("#display-status");
 let sessionId = null;
+let nextRequestId = 0;
 let commonModes = [];
 
 function send(type, fields = {}) {
@@ -83,7 +84,7 @@ exitButton.addEventListener("click", () => send("experience.exit"));
 for (const button of buttons) {
   button.addEventListener("click", () => {
     send("launcher.display.request", {
-      requestId: crypto.randomUUID(),
+      requestId: String(++nextRequestId),
       payload: { mode: button.dataset.mode }
     });
   });

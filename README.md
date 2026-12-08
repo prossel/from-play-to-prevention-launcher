@@ -12,13 +12,15 @@ From the repository root, serve the static files with Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser during play and select “Accueil” to return. The same experience opens directly at `http://127.0.0.1:8000/apps/hello-world/`. The prototype supports trusted, same-origin experiences.
+Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser during play and select “Accueil” to return. The same experience opens directly at `http://127.0.0.1:8000/apps/hello-world/`. The prototype’s catalogue loads trusted, same-origin experiences.
 
 On the home screen, use “Thème” to switch between “Catalogue”, “Téléphone” and “Bureau”. The phone theme follows [Piste A](docs/design/theme-proposals.md#02-téléphone-fictif), with a desktop handset frame and a full-width mobile layout. Bureau follows [Piste B](docs/design/theme-proposals.md#03-bureau-numérique), with a retro catalogue window on wide screens and a folder grid on mobile. The prototype remembers your choice when browser storage is available. Select “Défaut” in the same menu to clear your choice and return to the default Catalogue theme.
 
 Open “Nemo” to demo “Encadré”, “Page entière” and “Plein écran”. In page mode, use the experience’s “Encadré” or “Fermer” controls to leave. In fullscreen, use the browser’s exit control, commonly Escape, to restore the prior mode. Pause the fish before switching to see that its state is preserved.
 
 “Hello world” also supports the launcher’s page and fullscreen controls with zero experience integration. In page mode, select × to return to the catalogue or use browser Back to restore “Encadré”. Nemo hides the launcher’s page close button when its own “Fermer” is visible.
+
+To try an unregistered app, select the pencil labelled “Tester une expérience” and paste its published URL, or enter a local path such as `/apps/my-experience/`. Select “Ajouter” to see it alongside the existing experiences on the home screen. The browser remembers your test entries across refreshes. To remove one, open the pencil controls and select the trash icon on its tile. See [local experience preview](docs/experience-integration.md#local-experience-preview) for hosting requirements and testing on a phone.
 
 ## Start here
 
