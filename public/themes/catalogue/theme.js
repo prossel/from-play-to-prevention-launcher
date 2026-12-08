@@ -35,6 +35,7 @@ export default {
           </div>
           <span class="catalogue-display-status" role="status"></span>
         </nav>
+        <button type="button" class="catalogue-page-close" aria-label="Fermer l’expérience" hidden>Fermer</button>
         <main class="catalogue-experience"></main>
       </div>
     `;
@@ -46,6 +47,7 @@ export default {
     const navigation = root.querySelector(".catalogue-navigation");
     const experienceMount = root.querySelector(".catalogue-experience");
     const homeButton = play.querySelector(".catalogue-exit");
+    const pageCloseButton = play.querySelector(".catalogue-page-close");
     const title = root.querySelector(".catalogue-title");
     const loading = root.querySelector(".catalogue-loading");
     const display = root.querySelector(".catalogue-display");
@@ -55,6 +57,7 @@ export default {
     const activateButton = root.querySelector(".catalogue-activate");
     const launchButtons = new Map();
     homeButton.addEventListener("click", exit);
+    pageCloseButton.addEventListener("click", exit);
     activateButton.addEventListener("click", activateFullscreen);
     root.querySelector(".catalogue-cancel").addEventListener("click", cancelFullscreen);
     for (const button of displayButtons) {
@@ -103,12 +106,15 @@ export default {
       },
       updateDisplay({ payload, availability, waitingForActivation }) {
         setMode(payload.mode);
-        display.hidden = availability.commonModes.length < 2;
+        display.hidden = availability.themeModes.length < 2;
         for (const button of displayButtons) {
           const mode = button.dataset.mode;
-          button.hidden = !availability.commonModes.includes(mode);
+          button.hidden = !availability.themeModes.includes(mode);
           button.disabled = !availability.availableModes.includes(mode);
-          button.title = displayFeedback[availability.unavailableReasons[mode]] ?? "";
+          const pageExitHint = mode === "page" && !availability.commonModes.includes("page")
+            ? "Utilisez le bouton Retour du navigateur pour quitter la page entière."
+            : "";
+          button.title = displayFeedback[availability.unavailableReasons[mode]] ?? pageExitHint;
           button.setAttribute("aria-pressed", String(mode === payload.mode));
         }
         const wasWaiting = !activation.hidden;
@@ -118,10 +124,16 @@ export default {
         if (wasWaiting && activation.hidden && focusWasInActivation) homeButton.focus();
         displayStatus.textContent = displayFeedback[payload.reason] ?? "";
       },
+      setPageCloseVisible(visible) {
+        const hadFocus = document.activeElement === pageCloseButton;
+        pageCloseButton.hidden = !visible;
+        if (!visible && hadFocus) experienceMount.querySelector("iframe")?.focus();
+      },
       setLoading,
       showHome(id) {
         setLoading(false);
         activation.hidden = true;
+        pageCloseButton.hidden = true;
         displayStatus.textContent = "";
         play.hidden = true;
         home.hidden = false;

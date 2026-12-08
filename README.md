@@ -14,7 +14,9 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 
 Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser during play and select “Accueil” to return. The same experience opens directly at `http://127.0.0.1:8000/apps/hello-world/`. The prototype currently includes one theme and supports trusted, same-origin experiences. See the [first local prototype scope](docs/specification.md#first-local-prototype) for the planned second theme.
 
-Open “Nemo” to demo “Encadré”, “Page entière” and “Plein écran”. In page mode, use the experience’s “Encadré” or “Retour au lanceur” controls to leave. In fullscreen, use the browser’s exit control, commonly Escape, to restore the prior mode. Pause the fish before switching to see that its state is preserved.
+Open “Nemo” to demo “Encadré”, “Page entière” and “Plein écran”. In page mode, use the experience’s “Encadré” or “Fermer” controls to leave. In fullscreen, use the browser’s exit control, commonly Escape, to restore the prior mode. Pause the fish before switching to see that its state is preserved.
+
+“Hello world” also supports the launcher’s page and fullscreen controls with zero experience integration. In page mode, choose “Fermer” to return to the catalogue or use browser Back to restore “Encadré”. Nemo hides the launcher’s page close button when its own “Fermer” is visible.
 
 ## Start here
 
@@ -27,8 +29,8 @@ Open “Nemo” to demo “Encadré”, “Page entière” and “Plein écran�
 ## Important distinctions
 
 - The launcher is modular and themeable; it is not committed to a phone presentation.
-- The theme and experience both declare display support. The core mediates all display changes.
-- Page and fullscreen show only the experience iframe. The navigation preference applies in theme mode.
+- The active theme declares the modes it can offer. Optional experience declarations govern requests made by the experience. The core mediates both.
+- Page and fullscreen give the iframe the full client area. Page mode overlays a close button by default. The navigation preference applies in theme mode.
 - Source structure, module hooks, metadata and protocol examples are proposals, not implemented code.
 - Development documentation and identifiers are English. Interface controls/content target French-speaking users. Keep the supplied project titles unchanged.
 - The visual dossier predates display-mode negotiation. It is a visual exploration, not the authoritative behaviour specification; the Markdown contracts take precedence.

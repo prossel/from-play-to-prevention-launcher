@@ -10,7 +10,7 @@ For minimum integration, publish a working HTTPS experience and register only a 
 
 The published URL must open the experience directly and allow iframe embedding. A folder URL ending in `/` normally serves `index.html` through the hosting server; verify this in a browser. The launcher opens that URL as supplied, rather than guessing a filename. If the host does not serve a folder index, supply the actual page URL instead. A Git repository URL is not a published experience URL.
 
-The experience must fit a responsive iframe, work with touch and keyboard, and keep its assets working under its published path. These are compatibility requirements even when no integration code is needed. At this level the launcher attempts page-title and favicon discovery, keeps navigation visible and assumes `displayModes: ["theme"]`. The usual shared-mode compatibility check still applies.
+The experience must fit a responsive iframe, work with touch and keyboard, and keep its assets working under its published path. The launcher attempts page-title and favicon discovery. Themes can offer the layouts they support, including page and fullscreen, with zero experience integration.
 
 ## Team workflow: fork, test, submit
 
@@ -88,9 +88,9 @@ The description above is a placeholder, not a supplied summary of any named expe
 | `icon` | Optional | Relative or absolute URL to a square icon; SVG or PNG recommended |
 | `language` | Optional | Content language; defaults to `fr` |
 | `version` | Optional | Team-managed release label; does not itself invalidate caches |
-| `displayModes` | Optional | Recognised unique modes from `theme`, `page`, `fullscreen`; omitted defaults to `["theme"]` |
+| `displayModes` | Optional | Modes the experience requests itself. Use unique values from `theme`, `page`, `fullscreen`. Omitted defaults to `["theme"]` for experience requests. |
 
-Stable identity and launch URL stay in the catalogue; metadata `title` overrides the HTML page title. Resolve the icon URL against the metadata document's final response URL using URL resolution, not string concatenation. Avoid leading `/` for repository-relative assets. Explicit display declarations must match tested support. If you declare `page`, implement the experience-owned exit under the [display contract](api.md#flexible-experience-display-api).
+Stable identity and launch URL stay in the catalogue; metadata `title` overrides the HTML page title. Resolve the icon URL against the metadata document's final response URL using URL resolution, not string concatenation. Avoid leading `/` for repository-relative assets. Explicit display declarations must match tested support. Page mode supplies a [launcher close button](api.md#page-close-button) by default.
 
 Missing metadata, CORS failure, invalid JSON or an unsupported metadata version must not block the baseline catalogue entry. Retain available page-derived presentation and baseline display defaults, and report unusable optional metadata to maintainers. If an override icon fails, continue through the [icon fallback order](#automatic-name-and-icon-discovery). Optional metadata discovery must not hold the catalogue or baseline launch indefinitely; the exact bounded fetch policy remains open. Resolve declarations before launch and keep them fixed for that running session; late metadata applies only to a later launch.
 
@@ -103,10 +103,11 @@ Messaging can be added without metadata when the default `theme` display support
 | Clear launcher loading feedback when ready | Send optional `experience.ready` |
 | Return to launcher home | Send `experience.exit`; retain a sensible standalone menu when no launcher connection exists |
 | Hide/show launcher navigation | Provide a working French exit control before hiding it, then send the navigation commands |
+| Replace the page close button | Offer a working French control that sends `experience.exit`, then use the [page close commands](api.md#page-close-button) |
 | Request a display mode or adapt controls to availability | Use the display API; declare additional tested modes in optional metadata when needed |
 | Report completion | Send optional `experience.completed`; it does not automatically close the experience |
 
-No `capabilities.immersive` flag is required. Do not wait for a launcher connection before allowing standalone play. Without messaging, launcher navigation provides exit. With navigation hidden, the experience's own exit must remain usable; stuck sessions use the [restart policy](specification.md#recovery-from-a-stuck-experience).
+No `capabilities.immersive` flag is required. Do not wait for a launcher connection before allowing standalone play. See the [display contract](api.md#flexible-experience-display-api) for page exit behaviour and the [restart policy](specification.md#recovery-from-a-stuck-experience) for stuck sessions.
 
 ## Hosting, embedding and CORS
 
@@ -191,14 +192,14 @@ For the first version, avoid caching external experience documents in the launch
 
 - If publishing metadata, provide valid version 1 JSON and verify cross-origin access to its published URL; GitHub Pages normally needs no CORS configuration. Use `title` and `icon` only when overriding page discovery.
 - If supplying an icon, provide a working square image URL.
-- If declaring additional display modes, test resizing and the [required exit behaviour](api.md#flexible-experience-display-api) with all launcher UI hidden.
+- If declaring additional display modes, test resizing and the [exit behaviour](api.md#flexible-experience-display-api) in each.
 - If using messages, validate exact origins and the session envelope; retain standalone behaviour.
 - If hiding navigation, provide a usable French exit control first.
 - If using real hardware, document and test the required permissions with the launcher maintainers.
 
 ## Runtime integration
 
-The authoritative message protocol, display negotiation and navigation commands are in [api.md](api.md). Optional metadata advertises `displayModes` (otherwise `["theme"]`); the launcher mediates both theme and experience requests. No immersive metadata flag is needed.
+The [API](api.md) defines the message protocol, display requests and navigation commands. The launcher mediates both callers. Experience metadata governs experience-originated requests.
 
 ## Current projects
 

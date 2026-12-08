@@ -19,6 +19,8 @@ Resolve these as they become relevant to integration and production. The [first 
 
 ## Display API
 
+- Define an opt-out only if an experience needs to prohibit a theme-supported display mode.
+
 - Validate schema fields, request IDs, availability notification timing and legacy defaults.
 - Define who may change declarations dynamically, if required; current draft assumes static declarations.
 - Validate user-activation handling for both theme actions and experience messages.
@@ -44,4 +46,5 @@ Resolve these as they become relevant to integration and production. The [first 
 - What short delay should dismiss loading feedback when no `experience.ready` arrives? The [loading policy](specification.md#loading-feedback-and-failures) is confirmed; this timing must not become a success or failure test.
 - Define supported devices and browsers, accessibility target and first-version acceptance criteria.
 - Exercise integration with at least one local and one genuinely cross-origin application.
-- Check catalogue growth, long titles, keyboard operation, browser Back and native fullscreen exit.
+- Check catalogue growth, long titles, keyboard operation and native fullscreen exit.
+- Validate browser Back for basic experiences in page mode across browsers and embedded navigation history.

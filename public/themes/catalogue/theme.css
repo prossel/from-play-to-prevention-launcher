@@ -72,6 +72,7 @@ body {
 }
 
 .catalogue-play {
+  position: relative;
   box-sizing: border-box;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
@@ -88,6 +89,25 @@ body {
   align-items: center;
   gap: 0.5rem 1rem;
   padding-block-end: 0.75rem;
+}
+
+.catalogue-theme .catalogue-page-close {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: max(0.75rem, env(safe-area-inset-top));
+  inset-inline-end: max(0.75rem, env(safe-area-inset-right));
+  border-color: white;
+  background: #17372b;
+  color: white;
+}
+
+.catalogue-theme .catalogue-page-close:hover {
+  background: #235542;
+}
+
+.catalogue-theme .catalogue-page-close:focus-visible {
+  outline-color: #fff;
+  box-shadow: 0 0 0 6px #17372b;
 }
 
 #launcher:fullscreen {

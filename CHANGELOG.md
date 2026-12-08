@@ -1,5 +1,15 @@
 # Specification history
 
+## Default page close button 2026-12-08
+
+- Added a launcher-owned close button over the full-size iframe in page mode.
+- Added session-scoped messages to hide and restore the button. Nemo hides it while offering its own “Fermer” button.
+
+## Theme controls for basic experiences 2026-12-08
+
+- Enabled theme-supported page and fullscreen controls for experiences without metadata or messaging. Optional declarations apply to requests from the experience.
+- Added browser Back as the local prototype’s way to leave page mode for experiences without their own page exit.
+
 ## Experience-only display modes 2026-12-08
 
 - Hid all launcher UI in page and native fullscreen so the existing iframe fills the client area.

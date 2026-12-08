@@ -9,14 +9,14 @@ export function createDisplayController(root, report) {
   function availability(state) {
     const { experienceModes, themeModes, commonModes } = state;
     const unavailableReasons = {};
-    if (commonModes.includes("fullscreen")) {
+    if (themeModes.includes("fullscreen")) {
       if (typeof root.requestFullscreen !== "function") {
         unavailableReasons.fullscreen = "unsupported";
       } else if (!document.fullscreenEnabled) {
         unavailableReasons.fullscreen = "denied";
       }
     }
-    const availableModes = commonModes.filter((mode) => !unavailableReasons[mode]);
+    const availableModes = themeModes.filter((mode) => !unavailableReasons[mode]);
     return { experienceModes, themeModes, commonModes, availableModes, unavailableReasons };
   }
 
@@ -45,7 +45,7 @@ export function createDisplayController(root, report) {
   }
 
   function fallback(reason) {
-    active.layout = active.commonModes.includes("page") ? "page" : "theme";
+    active.layout = active.themeModes.includes("page") ? "page" : "theme";
     finish("fallback", reason);
   }
 
@@ -130,7 +130,7 @@ export function createDisplayController(root, report) {
   return {
     start(experienceModes, themeModes) {
       const commonModes = experienceModes.filter((mode) => themeModes.includes(mode));
-      const layout = displayModes.slice(0, 2).find((mode) => commonModes.includes(mode));
+      const layout = displayModes.slice(0, 2).find((mode) => themeModes.includes(mode));
       if (!layout) return null;
       active = { experienceModes, themeModes, commonModes, layout, lastRequestedMode: layout };
       return layout;
@@ -145,7 +145,8 @@ export function createDisplayController(root, report) {
         publish("error", "invalid-mode", request);
         return;
       }
-      if (!active.commonModes.includes(mode)) {
+      const requestableModes = source === "experience" ? active.commonModes : active.themeModes;
+      if (!requestableModes.includes(mode)) {
         publish("error", "mode-not-supported", request);
         return;
       }

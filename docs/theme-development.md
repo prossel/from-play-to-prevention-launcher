@@ -15,7 +15,7 @@ See [architecture.md](architecture.md) for the proposed source layout and [api.m
 - Hide or disable controls according to core-computed availability, with accessible French explanations.
 - Offer fullscreen controls only during play. Follow the [fullscreen lifecycle](api.md#fullscreen-transitions-and-restoration) through core state and actions.
 - Subscribe to actual display changes, including changes requested by the experience and native fullscreen exits.
-- In page and fullscreen, hide all launcher UI and size the existing iframe to the full client area. Follow the [display API](api.md#flexible-experience-display-api) for exit responsibilities.
+- In page and fullscreen, size the existing iframe to the full client area. Overlay only the [page close button](api.md#page-close-button) when the core says it is visible.
 - Preserve iframe state and keep focus out of hidden launcher UI during layout changes.
 - Follow the [navigation and recovery policy](api.md#optional-immersive-mode): no additional recovery control is required when navigation is hidden.
 - Dispose theme listeners and isolate visual styles when leaving the theme.
@@ -28,9 +28,9 @@ Follow the confirmed [theme selection during play](specification.md#theme-select
 
 ## Display mediation
 
-Theme controls and experience messages use the same core display manager. Neither caller overrides the other's support declaration. The launcher computes the intersection, applies browser constraints and reports the effective mode to both parties. Unsupported requests preserve the current layout.
+Theme controls and experience messages use the same core display manager. Theme controls follow theme and browser availability. Experience-originated requests also follow the experience declaration. The core reports the effective mode to both parties.
 
-The common non-fullscreen launch requirement, initial mode priority and fullscreen failure fallback and restoration order are confirmed in [api.md](api.md#supported-modes-and-launcher-mediation). Themes must honour these rules through core state and actions.
+The non-fullscreen launch requirement, initial mode priority and fullscreen fallback and restoration are defined in the [API](api.md#supported-modes-and-launcher-mediation). Themes follow these rules through core state and actions.
 
 ## Exploration assets
 

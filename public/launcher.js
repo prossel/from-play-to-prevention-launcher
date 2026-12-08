@@ -18,6 +18,7 @@ const view = theme.mount(root, {
 });
 const display = createDisplayController(root, reportDisplay);
 window.addEventListener("message", receiveMessage);
+window.addEventListener("popstate", restorePageMode);
 loadCatalogue();
 
 async function loadCatalogue() {
@@ -132,6 +133,7 @@ function launch(id) {
 
 function initializeDocument(current) {
   if (current !== session) return;
+  current.pageCloseHidden = false;
   if (current.sessionId) {
     current.sessionId = null;
     display.reload();
@@ -151,13 +153,38 @@ function send(type, fields) {
 }
 
 function reportDisplay(update) {
+  if (session) {
+    session.mode = update.payload.mode;
+    // Browser Back restores the framed layout for basic experiences.
+    if (session.mode === "page" && !update.availability.commonModes.includes("page")) {
+      session.pageHistoryId ??= crypto.randomUUID();
+      if (history.state?.launcherPage !== session.pageHistoryId) {
+        history.pushState({ ...history.state, launcherPage: session.pageHistoryId }, "");
+      }
+    }
+  }
   view.updateDisplay(update);
+  updatePageClose();
   if (!session?.sessionId) return;
   if (session.sentAvailability !== session.sessionId) {
     session.sentAvailability = session.sessionId;
     send("launcher.display.available", { payload: update.availability });
   }
   send("launcher.display.changed", { requestId: update.requestId, payload: update.payload });
+}
+
+function updatePageClose() {
+  view.setPageCloseVisible(session?.mode === "page" && !session.pageCloseHidden);
+}
+
+function restorePageMode(event) {
+  if (!session?.pageHistoryId) return;
+  if (event.state?.launcherPage === session.pageHistoryId) {
+    if (session.mode === "theme") display.request("page", "browser");
+  } else if (session.mode === "page") {
+    if (theme.displayModes.includes("theme")) display.request("theme", "browser");
+    else exit();
+  }
 }
 
 function receiveMessage(event) {
@@ -171,6 +198,11 @@ function receiveMessage(event) {
     exit();
     return;
   }
+  if (message.type === "launcher.pageClose.hide" || message.type === "launcher.pageClose.show") {
+    session.pageCloseHidden = message.type === "launcher.pageClose.hide";
+    updatePageClose();
+    return;
+  }
   if (message.type !== "launcher.display.request") return;
 
   const { requestId, payload } = message;
@@ -182,10 +214,11 @@ function receiveMessage(event) {
 function exit() {
   if (!session) return;
 
-  const { id, frame, loadingTimer } = session;
+  const { id, frame, loadingTimer, pageHistoryId } = session;
   session = null;
   clearTimeout(loadingTimer);
   frame.remove();
   view.showHome(id);
   display.end();
+  if (pageHistoryId && history.state?.launcherPage === pageHistoryId) history.back();
 }

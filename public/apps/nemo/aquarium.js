@@ -56,8 +56,11 @@ window.addEventListener("message", (event) => {
     const { mode, reason } = message.payload;
     const exitHadFocus = document.activeElement === exitButton;
     const displayHadFocus = display.contains(document.activeElement);
+    const exitWasVisible = !exitButton.hidden;
     display.hidden = mode === "fullscreen" || commonModes.length < 2;
     exitButton.hidden = mode !== "page";
+    if (!exitWasVisible && !exitButton.hidden) send("launcher.pageClose.hide");
+    if (exitWasVisible && exitButton.hidden) send("launcher.pageClose.show");
     if ((exitHadFocus && exitButton.hidden) || (displayHadFocus && display.hidden)) {
       motionButton.focus();
     }

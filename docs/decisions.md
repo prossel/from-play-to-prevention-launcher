@@ -17,21 +17,22 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 | Experience ownership | Independent team repositories and independently deployed static web applications. |
 | Built-in apps | Launcher may host apps in subfolders using the same metadata and iframe contract. |
 | Catalogue | Keep catalogue entries to `id` and published folder/page `url`. Discover names and favicons from the page, with optional JSON overrides and safe fallbacks. Experience metadata is optional; no team source repositories are merged. See [integration](experience-integration.md). |
-| Minimum integration | No launcher-specific experience code, SDK or metadata file required. Standalone responsive experiences must permit iframe embedding; baseline display support is `["theme"]`. |
+| Minimum integration | No launcher-specific experience code, SDK or metadata file required. Standalone responsive experiences must permit iframe embedding. The theme can offer page and fullscreen. |
 | Team workflow | Develop independently, fork the launcher, add the published URL to its catalogue, test, then submit the catalogue addition by pull request. |
 | Publication | Push to a dedicated branch such as prod can trigger each site's deployment. |
 | Running apps | Iframe within the launcher; new-tab launch is only an optional fallback. |
 | Loading | In `theme`, show non-blocking “Chargement…” with “Accueil” available. Optional `experience.ready` clears it. See [loading feedback and failures](specification.md#loading-feedback-and-failures). |
-| Exit | “Accueil” and valid experience exit requests close immediately through the same cleanup path, without a confirmation dialog or save-before-close handshake in version 1. |
+| Exit | “Accueil”, the page close button and valid experience exit requests close immediately through the same cleanup path, without a confirmation dialog or save-before-close handshake in version 1. |
 | Progress on exit | Each experience saves during play if needed; reopening creates a fresh iframe and resumes only what the experience itself saved and restores. See [specification](specification.md#leaving-is-not-pausing). |
 | Navigation | Experience can request hide/show for the theme navigation. No separate immersive metadata capability. |
 | Recovery | No additional launcher recovery control when navigation is hidden. If stuck, refresh the launcher page or close and relaunch the installed PWA to return home. |
 | Unstable experiences | Keep known unstable experiences out of the launchable catalogue until fixed; no automatic stability-detection mechanism is required. |
-| Display | Page and native fullscreen fill the client area with the iframe and hide all launcher UI. The experience provides the page exit. The browser handles fullscreen exit. See [API](api.md#flexible-experience-display-api). |
-| Display support | Both theme and experience declare supported modes. |
-| Initial display | Start in common `theme`, otherwise common `page`. If neither is shared, block launch and offer a compatible installed theme where available. See [API](api.md#supported-modes-and-launcher-mediation). |
+| Display | Page and native fullscreen fill the client area with the iframe. See the [API](api.md#flexible-experience-display-api) for exit behaviour. |
+| Page close | The launcher overlays a close button by default. An experience can hide it once its own close control works. See the [API](api.md#page-close-button). |
+| Display support | Theme controls are available according to the theme and browser. An experience’s optional declaration only governs its own requests. A policy for experiences that need to forbid modes is deferred. |
+| Initial display | Start in the theme’s `theme` layout, otherwise its `page` layout. See [API](api.md#supported-modes-and-launcher-mediation). |
 | Fullscreen scope | In version 1, the launcher offers native fullscreen during play. Returning home closes the experience immediately and ends fullscreen entered for it. See [API](api.md#fullscreen-transitions-and-restoration). |
-| Fullscreen fallback | If fullscreen entry fails, use common `page`, otherwise common `theme`. Leaving fullscreen restores the previous common non-fullscreen layout. See [API](api.md#fullscreen-transitions-and-restoration). |
+| Fullscreen fallback | If fullscreen entry fails, use the theme’s `page` layout when supported, otherwise `theme`. Leaving fullscreen restores the previous layout. See [API](api.md#fullscreen-transitions-and-restoration). |
 | Fullscreen request arbitration | A newer valid request from either caller supersedes pending fullscreen. Invalid requests leave it pending. The core reconciles late browser results with the current session and reports the effective mode. See [API](api.md#fullscreen-request-arbitration). |
 | Display control | Theme controls and experience requests are mediated by one core manager. |
 | Availability | Core supplies compatible modes; theme can hide or disable unavailable controls. |
