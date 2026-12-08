@@ -1,5 +1,9 @@
 # Specification history
 
+## Nemo clownfish illustration 2026-12-07
+
+- Gave Nemo’s animated fish a brighter orange body, dark-edged cream bands, rounded fins and a more expressive face.
+
 ## Nemo display demo 2026-12-07
 
 - Added the local Nemo experience with an animated fish, pause control and support for all three display modes.

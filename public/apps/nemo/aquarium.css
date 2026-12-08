@@ -140,48 +140,107 @@ button:disabled {
   position: absolute;
   top: 42%;
   left: 9%;
-  inline-size: clamp(3.8rem, 20cqw, 11rem);
-  aspect-ratio: 2 / 1;
+  inline-size: clamp(4.6rem, 22cqw, 12rem);
+  aspect-ratio: 1.8;
   transform: translate(-50%, -50%);
   animation: swim 12s ease-in-out infinite;
 }
 
 .fish-body {
   position: absolute;
-  inset: 8% 0 8% 23%;
-  border-radius: 52% 46% 49% 47%;
-  background: radial-gradient(ellipse at 66% 27%, #ffe3a5, transparent 31%),
-              linear-gradient(155deg, #ffbe62, #f48643 65%, #bd5444);
+  inset: 12% 0 6% 24%;
+  overflow: hidden;
+  border-radius: 54% 48% 46% 47% / 47% 51% 49% 53%;
+  background: radial-gradient(ellipse at 68% 23%, #ffcc77, transparent 40%),
+              linear-gradient(155deg, #ffaa3d 12%, #fb7622 64%, #d64a26);
   box-shadow: 0 0.45rem 1rem #00384e60;
+}
+
+.fish-body::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 -0.25rem 0.5rem #6c230949, inset 0 0.1rem 0.2rem #fff4c488;
+  content: "";
+}
+
+.stripe {
+  position: absolute;
+  inset-block: -12%;
+  box-sizing: border-box;
+  border-inline: clamp(2px, 0.4cqw, 5px) solid #2c2028;
+  border-radius: 44% 30% 52% 43% / 48% 41% 64% 61%;
+  background: linear-gradient(#fff7de 30%, #ffe6ba 70%, #e9bd94);
+}
+
+.stripe-tail {
+  inset-inline-start: 2%;
+  inline-size: 16%;
+  transform: rotate(7deg);
+}
+
+.stripe-middle {
+  inset-inline-start: 26%;
+  inline-size: 22%;
+  transform: rotate(-16deg);
+}
+
+.stripe-head {
+  inset-inline-start: 53%;
+  inline-size: 21%;
+  transform: rotate(10deg);
 }
 
 .tail {
   position: absolute;
-  inset: 11% auto 11% 0;
-  inline-size: 44%;
-  background: linear-gradient(120deg, #ffbe65, #d35b53);
-  clip-path: polygon(0 8%, 100% 47%, 0 95%, 18% 51%);
+  inset: 17% auto 11% 0;
+  inline-size: 37%;
+  border-radius: 36% 42% 44% 40%;
+  background: linear-gradient(100deg, #2e242d 8%, #ffad43 19%, #e75a24 75%);
+  clip-path: polygon(0 0, 100% 43%, 100% 58%, 0 100%, 12% 53%);
   transform-origin: right;
   animation: flap 0.75s ease-in-out infinite alternate;
 }
 
+.dorsal-fin {
+  position: absolute;
+  inset: 1% 24% auto 35%;
+  block-size: 29%;
+  border-radius: 65% 78% 15% 20%;
+  background: linear-gradient(#33242c 14%, #f78b35 28%, #e95127);
+  transform: rotate(8deg);
+}
+
 .fin {
   position: absolute;
-  inset: 45% auto 13% 47%;
-  inline-size: 27%;
-  border-radius: 85% 12% 88% 22%;
-  background: #c7614b;
-  opacity: 0.8;
-  transform: rotate(-18deg);
+  inset: 50% auto 15% 50%;
+  inline-size: 25%;
+  border-radius: 86% 24% 86% 28%;
+  background: linear-gradient(140deg, #ffbb58 10%, #f16b2c 60%, #6b302e 94%);
+  box-shadow: -1px 1px 2px #6b302e55;
+  transform: rotate(-27deg);
 }
 
 .eye {
   position: absolute;
-  inset: 30% 13% auto auto;
-  inline-size: 9%;
+  inset: 24% 7% auto auto;
+  inline-size: 18%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 43% 36%, white 12%, transparent 18%), #261c29;
+  background: radial-gradient(circle at 61% 29%, #fffdf5 0 12%, transparent 15%),
+              radial-gradient(circle at 64% 45%, #231923 0 30%, #a64a28 32% 43%, transparent 45%),
+              #fff5df;
+  box-shadow: 0 1px 2px #6d2d2a80;
+}
+
+.mouth {
+  position: absolute;
+  inset: 64% 4% auto auto;
+  inline-size: 9%;
+  block-size: 9%;
+  border-block-end: clamp(1px, 0.22cqw, 3px) solid #773023;
+  border-radius: 0 0 65% 70%;
+  transform: rotate(-12deg);
 }
 
 .bubble {
