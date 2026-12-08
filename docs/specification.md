@@ -60,7 +60,7 @@ In this optional theme, the phone is the interaction area. The surrounding page 
 
 Use the configured default theme unless automatic selection is enabled. Automatic selection uses the configured viewport mapping, falling back to the default when no valid mapping is available.
 
-When manual selection is allowed, remember the player's chosen theme on that device for later visits. A valid saved choice takes precedence over automatic selection. Offer “Réinitialiser le thème” to clear that preference and return to configured selection: automatic when enabled, otherwise the default.
+When manual selection is allowed, remember the player's chosen theme on that device for later visits. A valid saved choice takes precedence over automatic selection. Offer “Défaut” in the theme menu to clear that preference and return to configured selection. Use automatic selection when enabled and the configured default otherwise.
 
 If preference storage is unavailable or the chosen theme is no longer available, fall back to configured selection. Validate choices against the installed and enabled themes. These rules do not choose a storage technology, initial theme or viewport breakpoint.
 
@@ -190,7 +190,7 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Theme switch requested during play | Current experience continues in the same theme; switch applies only after returning home |
 | No saved choice, or manual selection disabled | Configured automatic selection applies when enabled; otherwise use the default theme |
 | Player returns with a valid saved choice and manual selection allowed | Remembered theme takes precedence over automatic selection |
-| Player activates “Réinitialiser le thème” | Saved preference is cleared; configured selection resumes, with any theme change deferred until home |
+| Player selects “Défaut” in the theme menu | Saved preference is cleared and configured selection resumes, with any theme change deferred until home |
 | Preference storage unavailable or saved theme no longer available | Launcher remains usable through configured selection: automatic when enabled, otherwise default |
 | App is opened directly | Standalone interface still works |
 

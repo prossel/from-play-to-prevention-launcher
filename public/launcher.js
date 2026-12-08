@@ -1,25 +1,69 @@
-import theme from "./themes/catalogue/theme.js";
+import catalogueTheme from "./themes/catalogue/theme.js";
+import phoneTheme from "./themes/phone/theme.js";
 import { createDisplayController, displayModes } from "./display.js";
 
 const catalogueUrl = new URL("./catalog.json", import.meta.url);
 const channel = "from-play-to-prevention";
 const protocolVersion = 1;
 const baselineDisplayModes = ["theme"];
+const themes = [catalogueTheme, phoneTheme];
+const preferenceKey = "launcher.theme";
+const themeById = new Map(themes.map((theme) => [theme.id, theme]));
 const apps = new Map();
+let catalogueLoaded = false;
+let catalogueError = "";
+let preferredTheme = readThemePreference();
+let theme;
+let view;
 let session = null;
 
 const root = document.querySelector("#launcher");
-const view = theme.mount(root, {
+const actions = {
   launch,
   exit,
+  selectTheme,
   requestDisplayMode: (mode) => display.request(mode, "theme"),
   activateFullscreen: () => display.activate(),
   cancelFullscreen: () => display.cancel()
-});
+};
 const display = createDisplayController(root, reportDisplay);
+mountSelectedTheme();
 window.addEventListener("message", receiveMessage);
 window.addEventListener("popstate", restorePageMode);
 loadCatalogue();
+
+function readThemePreference() {
+  try {
+    return themeById.get(localStorage.getItem(preferenceKey)) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function selectTheme(id) {
+  if (session || (id !== null && !themeById.has(id))) return;
+
+  preferredTheme = themeById.get(id) ?? null;
+  try {
+    if (preferredTheme) localStorage.setItem(preferenceKey, preferredTheme.id);
+    else localStorage.removeItem(preferenceKey);
+  } catch {
+    // The selection still works for this visit when storage is unavailable.
+  }
+  mountSelectedTheme();
+  view.focusThemeChoice();
+}
+
+function mountSelectedTheme() {
+  theme = preferredTheme ?? catalogueTheme;
+  root.className = `${theme.id}-theme`;
+  view = theme.mount(root, actions, {
+    themes,
+    preferredId: preferredTheme?.id ?? ""
+  });
+  if (catalogueLoaded) view.renderCatalogue(apps.values());
+  if (catalogueError) view.showCatalogueStatus(catalogueError);
+}
 
 async function loadCatalogue() {
   try {
@@ -43,10 +87,12 @@ async function loadCatalogue() {
       app.title = metadata?.title || pageTitle;
       app.displayModes = metadata?.displayModes ?? baselineDisplayModes;
     }));
+    catalogueLoaded = true;
     view.renderCatalogue(apps.values());
   } catch (error) {
     console.error(error);
-    view.showCatalogueStatus("Impossible de charger le catalogue.");
+    catalogueError = "Impossible de charger le catalogue.";
+    view.showCatalogueStatus(catalogueError);
   }
 }
 
@@ -136,6 +182,7 @@ function initializeDocument(current) {
   current.pageCloseHidden = false;
   if (current.sessionId) {
     current.sessionId = null;
+    view.setNavigationVisible(true);
     display.reload();
   }
   current.sessionId = crypto.randomUUID();
@@ -196,6 +243,10 @@ function receiveMessage(event) {
 
   if (message.type === "experience.exit") {
     exit();
+    return;
+  }
+  if (message.type === "launcher.navigation.hide" || message.type === "launcher.navigation.show") {
+    view.setNavigationVisible(message.type === "launcher.navigation.show");
     return;
   }
   if (message.type === "launcher.pageClose.hide" || message.type === "launcher.pageClose.show") {

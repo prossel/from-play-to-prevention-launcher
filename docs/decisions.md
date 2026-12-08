@@ -11,7 +11,7 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 | Presentation | Modular themes; phone is optional. No graphic identity selected. |
 | Devices | Responsive mobile and desktop use. |
 | Theme choice | Use the configured default unless automatic selection is enabled; a valid saved manual choice takes precedence when manual selection is allowed. See [theme preferences](specification.md#theme-preferences). |
-| Theme preference | Remember manual choices on the device. “Réinitialiser le thème” clears the preference; unavailable storage or an unavailable choice falls back to configured selection. |
+| Theme preference | Remember manual choices on the device. “Défaut” in the theme menu clears the preference. Unavailable storage or an unavailable choice falls back to configured selection. |
 | Theme switching | Select and switch themes at home. Keep the active theme during play; adapt it to viewport changes while preserving the iframe, and defer requested theme switches until home. See [specification](specification.md#theme-selection-during-play). |
 | Launcher ownership | Separate repository, GitHub Pages deployment, optional dedicated domain. |
 | Experience ownership | Independent team repositories and independently deployed static web applications. |

@@ -1,0 +1,156 @@
+#launcher.phone-theme {
+  --launcher-background: #0c2144;
+  --launcher-text: #f5faff;
+  --launcher-button-text: #0a2441;
+  --launcher-button-border: #9ed4f2;
+  --launcher-button-background: #c4eaff;
+  --launcher-button-hover: #e2f5ff;
+  --launcher-button-active: #245b99;
+  --launcher-close-background: #102a50;
+  --launcher-focus: #80cfff;
+  --phone-wallpaper:
+    radial-gradient(ellipse at 12% 25%, #2b579055, transparent 48%),
+    radial-gradient(ellipse at 100% 87%, #3163a680, transparent 55%),
+    linear-gradient(151deg, #163866 0%, #122a50 34%, #0b1a35 34.2%, #10284e 67%, #0a1b38 67.2%);
+  display: grid;
+  place-items: center;
+  background: var(--phone-wallpaper);
+}
+
+.phone-home {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  min-block-size: 100dvh;
+  padding: max(2rem, env(safe-area-inset-top)) clamp(1.125rem, 6vw, 2rem)
+    max(1rem, env(safe-area-inset-bottom));
+  background: var(--phone-wallpaper);
+}
+
+.phone-home h1 {
+  align-self: center;
+  margin: 0 0 2.25rem;
+  font-size: clamp(1.9rem, 7vw, 2.5rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+.phone-home h1::after {
+  content: "";
+  display: block;
+  inline-size: 60%;
+  block-size: 0.35rem;
+  margin: 0.3rem auto 0;
+  border-block-start: 2px solid #9ed4f2;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+}
+
+.phone-home h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.phone-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.75rem, 4vw, 1rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#launcher .phone-apps .launcher-app {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 0.7rem;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 7rem;
+  padding: 1rem 0.5rem 0.8rem;
+  border-radius: 1.25rem;
+  box-shadow: 0 0.35rem 1rem #030c2155, inset 0 1px 0 #fff9;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.phone-apps .launcher-app::before {
+  content: "";
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+  margin: 0 1rem 1rem 0;
+  border-radius: 0.22rem;
+  background: currentColor;
+  box-shadow: 1rem 0 currentColor, 0 1rem currentColor, 1rem 1rem currentColor;
+}
+
+.phone-home .launcher-theme-picker {
+  justify-content: center;
+  margin-block: auto 0;
+  padding-block-start: 2rem;
+  font-size: 0.875rem;
+}
+
+.phone-theme .launcher-play {
+  inline-size: 100%;
+}
+
+.phone-theme .launcher-play[data-display-mode="theme"] {
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-areas: "experience" "navigation";
+  padding: 0;
+}
+
+.phone-theme .launcher-experience {
+  border: 0;
+  border-radius: 0;
+}
+
+.phone-theme .launcher-navigation {
+  gap: 0.5rem;
+  padding: 0.625rem;
+  padding-block-end: max(0.625rem, env(safe-area-inset-bottom));
+  background: #102a50;
+  font-size: 0.875rem;
+}
+
+.phone-theme .launcher-controls {
+  flex: 1;
+  gap: 0.5rem;
+}
+
+#launcher.phone-theme .launcher-navigation button {
+  padding-inline: 0.625rem;
+  text-align: center;
+}
+
+@media (min-width: 42rem) and (min-height: 26rem) {
+  .phone-home,
+  .phone-theme .launcher-play[data-display-mode="theme"] {
+    inline-size: 26rem;
+    border: 0.5rem solid #0a1426;
+    border-radius: 2.5rem;
+    box-shadow: 0 0 0 2px #829dc1, 0 1.25rem 4rem #02091cb3;
+    overflow: hidden;
+  }
+
+  .phone-home {
+    min-block-size: min(39rem, calc(100dvh - 3rem));
+    margin-block: 1.5rem;
+  }
+
+  .phone-theme .launcher-play[data-display-mode="theme"] {
+    block-size: calc(100dvh - 2rem);
+    max-block-size: 54rem;
+  }
+}

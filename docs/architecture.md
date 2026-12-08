@@ -1,6 +1,6 @@
 # Launcher architecture
 
-The local prototype is served directly from `public/`. The launcher core is in `public/launcher.js` and mounts the first theme from `public/themes/catalogue/`. The tree below proposes a production source layout. The production technology stack remains open.
+The local prototype is served directly from `public/`. The launcher core in `public/launcher.js` mounts Catalogue or Phone from `public/themes/`. Both themes share the prototype's display controls and experience mount in `public/themes/theme-view.js`. The tree below proposes a production source layout. The production technology stack remains open.
 
 ## Architecture and responsibilities
 
@@ -152,7 +152,7 @@ A proposed optional `public/launcher.json` keeps presentation settings separate 
 
 This example demonstrates a proposed configuration shape, not a chosen design or final schema. `selection` may be `fixed`, `automatic` or `manual`. The schema must express the confirmed [theme preference rules](specification.md#theme-preferences): when manual selection is enabled, prefer a valid saved choice; otherwise use automatic viewport mapping when enabled, then a valid default. Without a valid saved choice, fixed and manual modes use the default. Validate every ID against installed and enabled themes. An unavailable saved choice or unavailable preference storage returns to configured selection, including automatic mapping when enabled, rather than always jumping directly to the default.
 
-Remember manual choices on the device and provide “Réinitialiser le thème” through shared launcher actions to clear the preference and resume configured selection. The storage mechanism remains undecided.
+Remember manual choices on the device and provide “Défaut” in the theme menu through shared launcher actions to clear the preference and resume configured selection. The storage mechanism remains undecided.
 
 Define compact/wide using a documented viewport rule in `selection.js`, not browser-name detection. The breakpoint and reevaluation timing on the home screen remain open. Regardless of the eventual selection configuration, follow the confirmed [theme selection during play](specification.md#theme-selection-during-play) policy: apply theme selection only at home, keep the active theme while an experience runs and defer any requested switch until returning home. Viewport changes adapt the active theme's responsive layout while preserving the same iframe document and application state.
 

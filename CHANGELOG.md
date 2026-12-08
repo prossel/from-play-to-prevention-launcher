@@ -1,5 +1,15 @@
 # Specification history
 
+## Default theme menu option 2026-12-08
+
+- Replaced the separate theme reset button with “Défaut” in the theme menu. Selecting it clears the saved preference and resumes configured selection.
+
+## Phone theme 2026-12-08
+
+- Added a responsive Téléphone theme based on Piste A, with a desktop handset frame, a full-width mobile layout and app tiles for the local catalogue.
+- Added home-screen theme selection and reset, with manual preferences saved on the device when storage is available.
+- Shared the experience controls across both themes, including navigation visibility and the existing display modes.
+
 ## Default page close button 2026-12-08
 
 - Added a launcher-owned close button over the full-size iframe in page mode.
