@@ -44,6 +44,15 @@ h1 {
   display: none;
 }
 
+#display-status {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+#display-status:empty {
+  display: none;
+}
+
 button {
   min-block-size: 2.75rem;
   padding: 0.4rem 0.75rem;

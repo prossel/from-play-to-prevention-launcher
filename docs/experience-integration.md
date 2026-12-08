@@ -90,7 +90,7 @@ The description above is a placeholder, not a supplied summary of any named expe
 | `version` | Optional | Team-managed release label; does not itself invalidate caches |
 | `displayModes` | Optional | Recognised unique modes from `theme`, `page`, `fullscreen`; omitted defaults to `["theme"]` |
 
-Stable identity and launch URL stay in the catalogue; metadata `title` overrides the HTML page title. Resolve the icon URL against the metadata document's final response URL using URL resolution, not string concatenation. Avoid leading `/` for repository-relative assets. Explicit display declarations must match tested support; metadata alone does not require messaging. See [api.md](api.md) for display negotiation.
+Stable identity and launch URL stay in the catalogue; metadata `title` overrides the HTML page title. Resolve the icon URL against the metadata document's final response URL using URL resolution, not string concatenation. Avoid leading `/` for repository-relative assets. Explicit display declarations must match tested support. If you declare `page`, implement the experience-owned exit under the [display contract](api.md#flexible-experience-display-api).
 
 Missing metadata, CORS failure, invalid JSON or an unsupported metadata version must not block the baseline catalogue entry. Retain available page-derived presentation and baseline display defaults, and report unusable optional metadata to maintainers. If an override icon fails, continue through the [icon fallback order](#automatic-name-and-icon-discovery). Optional metadata discovery must not hold the catalogue or baseline launch indefinitely; the exact bounded fetch policy remains open. Resolve declarations before launch and keep them fixed for that running session; late metadata applies only to a later launch.
 
@@ -191,7 +191,7 @@ For the first version, avoid caching external experience documents in the launch
 
 - If publishing metadata, provide valid version 1 JSON and verify cross-origin access to its published URL; GitHub Pages normally needs no CORS configuration. Use `title` and `icon` only when overriding page discovery.
 - If supplying an icon, provide a working square image URL.
-- If declaring additional display modes, test them and handle resizing with navigation visible and hidden.
+- If declaring additional display modes, test resizing and the [required exit behaviour](api.md#flexible-experience-display-api) with all launcher UI hidden.
 - If using messages, validate exact origins and the session envelope; retain standalone behaviour.
 - If hiding navigation, provide a usable French exit control first.
 - If using real hardware, document and test the required permissions with the launcher maintainers.

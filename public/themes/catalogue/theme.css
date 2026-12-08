@@ -95,12 +95,9 @@ body {
 }
 
 .catalogue-play:is([data-display-mode="page"], [data-display-mode="fullscreen"]) {
+  grid-template-rows: minmax(0, 1fr);
   max-inline-size: none;
   padding: 0;
-}
-
-.catalogue-play:is([data-display-mode="page"], [data-display-mode="fullscreen"]) .catalogue-navigation {
-  padding: 0.5rem;
 }
 
 .catalogue-play:is([data-display-mode="page"], [data-display-mode="fullscreen"]) .catalogue-experience {

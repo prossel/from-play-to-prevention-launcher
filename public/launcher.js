@@ -165,7 +165,13 @@ function receiveMessage(event) {
       event.origin !== session.origin) return;
   const message = event.data;
   if (message?.channel !== channel || message.protocolVersion !== protocolVersion ||
-      message.sessionId !== session.sessionId || message.type !== "launcher.display.request") return;
+      message.sessionId !== session.sessionId) return;
+
+  if (message.type === "experience.exit") {
+    exit();
+    return;
+  }
+  if (message.type !== "launcher.display.request") return;
 
   const { requestId, payload } = message;
   if (typeof requestId !== "string" || !requestId.trim() || session.requestIds.has(requestId)) return;

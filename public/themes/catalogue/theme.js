@@ -43,6 +43,8 @@ export default {
     const list = root.querySelector(".catalogue-list");
     const status = root.querySelector(".catalogue-status");
     const play = root.querySelector(".catalogue-play");
+    const navigation = root.querySelector(".catalogue-navigation");
+    const experienceMount = root.querySelector(".catalogue-experience");
     const homeButton = play.querySelector(".catalogue-exit");
     const title = root.querySelector(".catalogue-title");
     const loading = root.querySelector(".catalogue-loading");
@@ -63,8 +65,17 @@ export default {
       loading.textContent = value ? "Chargement…" : "";
     }
 
+    function setMode(mode) {
+      const focusWasInNavigation = navigation.contains(document.activeElement);
+      play.dataset.displayMode = mode;
+      navigation.hidden = mode !== "theme";
+      if (navigation.hidden && focusWasInNavigation) {
+        experienceMount.querySelector("iframe")?.focus();
+      }
+    }
+
     return {
-      experienceMount: root.querySelector(".catalogue-experience"),
+      experienceMount,
       renderCatalogue(apps) {
         for (const app of apps) {
           const item = document.createElement("li");
@@ -83,14 +94,15 @@ export default {
       },
       showExperience(state) {
         title.textContent = state.title;
-        play.dataset.displayMode = state.mode;
         home.hidden = true;
         play.hidden = false;
+        setMode(state.mode);
         setLoading(true);
-        homeButton.focus();
+        if (navigation.hidden) experienceMount.querySelector("iframe")?.focus();
+        else homeButton.focus();
       },
       updateDisplay({ payload, availability, waitingForActivation }) {
-        play.dataset.displayMode = payload.mode;
+        setMode(payload.mode);
         display.hidden = availability.commonModes.length < 2;
         for (const button of displayButtons) {
           const mode = button.dataset.mode;
@@ -101,9 +113,9 @@ export default {
         }
         const wasWaiting = !activation.hidden;
         const focusWasInActivation = activation.contains(document.activeElement);
-        activation.hidden = !waitingForActivation;
-        if (!wasWaiting && waitingForActivation) activateButton.focus();
-        if (wasWaiting && !waitingForActivation && focusWasInActivation) homeButton.focus();
+        activation.hidden = navigation.hidden || !waitingForActivation;
+        if (!wasWaiting && !activation.hidden) activateButton.focus();
+        if (wasWaiting && activation.hidden && focusWasInActivation) homeButton.focus();
         displayStatus.textContent = displayFeedback[payload.reason] ?? "";
       },
       setLoading,

@@ -1,5 +1,10 @@
 # Specification history
 
+## Experience-only display modes 2026-12-08
+
+- Hid all launcher UI in page and native fullscreen so the existing iframe fills the client area.
+- Added Nemo’s page exit controls and assigned fullscreen exit to the browser. The launcher restores the prior layout after fullscreen ends.
+
 ## Nemo clownfish illustration 2026-12-07
 
 - Gave Nemo’s animated fish a brighter orange body, dark-edged cream bands, rounded fins and a more expressive face.

@@ -22,7 +22,7 @@ The agreed foundation is:
 - Responsive adaptation is required within each theme and is independent of theme selection.
 - Select and switch themes on the home screen. Keep the active theme throughout an experience; apply any theme switch requested during play only after returning home.
 - Each experience opens in an iframe inside that interface.
-- The launcher owns a navigation bar outside the iframe. It is visible at the start of each experience and provides the “Accueil” action whenever it is visible.
+- The launcher provides “Accueil” in its `theme` navigation. In `page` and `fullscreen`, the experience fills the available client area and the launcher UI is hidden.
 - An experience may request that the bar be hidden once its own exit control is ready. No immersive capability declaration is required in metadata.
 - The launcher has its own GitHub repository and GitHub Pages deployment, optionally on a dedicated domain.
 - Independent teams own their repositories and publish their own applications, normally through GitHub Pages.
@@ -75,7 +75,7 @@ Theme switching is separate from changing display mode within the active theme. 
 ### Default lifecycle
 
 1. The player selects an icon.
-2. The launcher records which icon opened the experience, ensures navigation is visible and displays loading feedback.
+2. The launcher records which icon opened the experience and shows loading feedback when starting in `theme`.
 3. It creates a new iframe using the resolved entry URL and an accessible title using the resolved experience name, preserving supplied titles.
 4. The experience runs within the available experience area.
 5. The player activates the launcher's “Accueil” button, or the experience requests exit.
@@ -84,17 +84,17 @@ Theme switching is separate from changing display mode within the active theme. 
 
 Remove the iframe rather than merely covering or hiding it; otherwise its sounds and execution can continue. An iframe being removed does not erase previously saved data or uninstall a service worker registered by the application.
 
-Only the active iframe may control launcher navigation. Reset navigation to visible for every new launch and whenever an iframe is reloaded or navigates to a new document. Applications should normally keep internal navigation within the same document; reloading requires a new integration handshake.
+Only the active iframe may change the launcher navigation preference. Reset it to visible for every new launch and whenever the iframe loads a new document. The preference applies in `theme` mode. Applications should normally keep internal navigation within the same document; reloading requires a new integration handshake.
 
 ### Loading feedback and failures
 
-Show non-blocking “Chargement…” feedback when opening an experience, with “Accueil” available. A valid optional `experience.ready` message from the active iframe clears the loading indicator. Messaging integration is not required to run an experience.
+When opening an experience in `theme`, show non-blocking “Chargement…” feedback with “Accueil” available. A valid optional `experience.ready` message from the active iframe clears the indicator. Baseline `theme` integration works without messaging.
 
 If no ready signal arrives, dismiss the indicator after a short delay without claiming that the experience loaded successfully. Keep the iframe running; neither the absence of a ready signal nor expiration of that delay is a loading failure. The exact delay remains to be chosen. An iframe load event alone is not proof that the experience rendered successfully.
 
-When a loading failure can be identified, show French feedback such as “Impossible de charger cette expérience.” with “Réessayer” and “Accueil”. Retry starts a fresh launch attempt using the normal lifecycle and cleanup rules. Do not promise automatic detection of every blocked or failed embedded page. If the experience becomes stuck without a detectable failure, use the [recovery policy](#recovery-from-a-stuck-experience).
+When a loading failure can be identified, end the failed launch and show French feedback such as “Impossible de charger cette expérience.” with “Réessayer” and “Accueil” in the launcher. Retry starts a fresh launch attempt using the normal lifecycle and cleanup rules. If the experience becomes stuck without a detectable failure, use the [recovery policy](#recovery-from-a-stuck-experience).
 
-Loading feedback never blocks Home or adds a permanent recovery control. Navigation starts visible; an experience may still hide it under the normal [navigation contract](api.md#optional-immersive-mode).
+Loading feedback never blocks Home or adds a permanent recovery control. The [display contract](api.md#flexible-experience-display-api) defines when the launcher UI is visible.
 
 ### Leaving is not pausing
 
@@ -125,12 +125,10 @@ The launcher may be installable as a PWA. Start with a web app manifest requesti
 | Regular mobile browser | Launcher fills the available viewport; browser controls may remain |
 | Installed PWA | Can remove normal browser navigation chrome, depending on platform |
 | Navigation hidden | Hides only the launcher's navigation bar |
-| API `page` mode | Uses the whole launcher client area without a decorative theme frame |
-| Browser Fullscreen API | User-initiated enhancement during play, subject to browser support |
+| API `page` mode | The iframe fills the client viewport. The experience supplies the exit control. |
+| API `fullscreen` mode | The iframe fills the native fullscreen viewport. The browser handles leaving fullscreen. |
 
-Implement native fullscreen through the display API in [display and navigation API](api.md), using the launcher root containing both the experience area and launcher controls. Do not require fullscreen for core use. Support is negotiated between theme and experience. When `page` or `fullscreen` is common, the theme must honour expansion; a phone outline is not a mandatory constraint on desktop.
-
-The [initial display rules](api.md#supported-modes-and-launcher-mediation) and [fullscreen failure fallback and restoration rules](api.md#fullscreen-transitions-and-restoration) are confirmed requirements. All display transitions preserve the running iframe and remain independent of navigation visibility.
+Follow the [display and navigation API](api.md#flexible-experience-display-api) for launcher visibility, negotiated support and fullscreen fallback. All display transitions preserve the running iframe.
 
 Use responsive viewport units and safe-area handling as appropriate. Test mobile browser toolbar changes, rotation and the software keyboard. An installed launcher does not automatically make external experiences available offline. Offline packaging and update coordination remain separate work.
 
@@ -160,15 +158,17 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Experience is stuck with navigation hidden | Refreshing the launcher, or closing and relaunching the installed PWA, returns home without reopening the experience; no extra recovery control is required |
 | Experience is known to be unstable | It is kept out of the launchable catalogue until fixed |
 | Message from another window, origin or old session | Ignored |
-| Experience requests `page` | Decorative frame removed; client area used; iframe session and navigation visibility preserved |
-| Experience requests `theme` | Active theme layout restored without restarting the application |
-| Fullscreen request lacks user activation | Common non-fullscreen layout retained, `pending` reported and accessible activation control offered |
+| Experience enters `page` | Only the existing iframe fills the client viewport. The experience offers its own exit. |
+| Experience requests `theme` from `page` | Active theme layout and navigation preference are restored without restarting the application |
+| Experience sends a valid exit from `page` | Iframe is removed and the launcher restores home and focus |
+| Fullscreen request lacks user activation | Current layout is retained and `pending` is reported. Launcher activation is offered only in `theme`. |
 | Newer valid request arrives from either caller while fullscreen is pending | The old activation control is removed, the superseded outcome is reported and the newer request is processed |
 | Invalid request arrives while fullscreen is pending | The existing request, its activation control and the effective mode are preserved |
 | Native fullscreen entry completes after cancellation, supersession or session end | The core reconciles browser state with the current session and reports the effective mode according to the [arbitration rules](api.md#fullscreen-request-arbitration) |
 | Native fullscreen unsupported or rejected | Common `page`, otherwise common `theme`, remains usable; explicit fallback notification sent |
-| User exits native fullscreen | Prior non-fullscreen layout restored and state notification sent |
-| Any display transition, including fullscreen entry, failure or exit | Existing iframe document and application state preserved; navigation visibility unchanged |
+| Experience enters native fullscreen | Only the existing iframe fills the fullscreen client area |
+| User exits native fullscreen through the browser | Prior non-fullscreen layout restored and state notification sent |
+| Any display transition, including fullscreen entry, failure or exit | Existing iframe document, application state and theme navigation preference are preserved |
 | Player is on the home screen | Launcher fullscreen control is absent |
 | Experience exits after requesting fullscreen | Home opens immediately. Pending activation is cleared and fullscreen entered for the experience is ended, including late native entry |
 | Optional metadata is missing, invalid, unsupported or blocked by CORS | Registered experience remains launchable with baseline defaults; other experiences remain usable |
@@ -177,11 +177,11 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Cross-origin HTML discovery is blocked by CORS | Launch remains usable; readable JSON overrides or ID/root-favicon fallbacks provide presentation |
 | Optional metadata supplies a title or icon | Valid values override page-derived presentation without changing catalogue ID or launch URL |
 | Published folder URL is registered without metadata or messaging | URL is opened directly in the iframe with navigation visible and default `theme` support, subject to shared-mode compatibility |
-| Experience launch starts | Non-blocking “Chargement…” shown with “Accueil” available |
+| Experience launch starts in `theme` | Non-blocking “Chargement…” shown with “Accueil” available |
 | Active experience sends a valid `experience.ready` | Loading indicator clears |
 | No ready signal arrives | Indicator clears after a short delay without declaring success or failure; iframe remains running |
 | Loading failure is identified | French error feedback offers “Réessayer” for a fresh launch attempt and “Accueil” |
-| Embedded page is blocked or never becomes ready | Navigation remains visible unless the experience has validly requested hiding it; loading feedback does not block Home; iframe load alone is not proof of success |
+| Embedded page is blocked or never becomes ready | Loading feedback does not block Home when available. Iframe load alone does not prove success. |
 | Team deploys an update | Available on a later launch after normal cache revalidation; no live interruption |
 | Mobile keyboard or orientation changes | Controls and exit remain reachable |
 | Desktop viewport is short or narrow | Launcher remains usable; active theme adapts |

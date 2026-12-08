@@ -59,12 +59,8 @@ export function createDisplayController(root, report) {
     const request = active?.request;
     if (!request) return;
     if (request.mode !== "fullscreen") {
-      if (isFullscreen()) {
-        leaveFullscreen();
-      } else {
-        active.layout = request.mode;
-        finish("applied");
-      }
+      active.layout = request.mode;
+      finish("applied");
       return;
     }
 
@@ -151,6 +147,10 @@ export function createDisplayController(root, report) {
       }
       if (!active.commonModes.includes(mode)) {
         publish("error", "mode-not-supported", request);
+        return;
+      }
+      if (isFullscreen() && fullscreenOwner === active && mode !== "fullscreen") {
+        publish("error", "browser-exit-required", request);
         return;
       }
       if (active.request) finish("fallback", "superseded");

@@ -15,8 +15,8 @@ See [architecture.md](architecture.md) for the proposed source layout and [api.m
 - Hide or disable controls according to core-computed availability, with accessible French explanations.
 - Offer fullscreen controls only during play. Follow the [fullscreen lifecycle](api.md#fullscreen-transitions-and-restoration) through core state and actions.
 - Subscribe to actual display changes, including changes requested by the experience and native fullscreen exits.
-- Provide the expanded layout for page or fullscreen only when declaring support for it. A phone outline or aspect constraint cannot remain compulsory in those modes.
-- Preserve focus, iframe state and a usable route home during layout changes.
+- In page and fullscreen, hide all launcher UI and size the existing iframe to the full client area. Follow the [display API](api.md#flexible-experience-display-api) for exit responsibilities.
+- Preserve iframe state and keep focus out of hidden launcher UI during layout changes.
 - Follow the [navigation and recovery policy](api.md#optional-immersive-mode): no additional recovery control is required when navigation is hidden.
 - Dispose theme listeners and isolate visual styles when leaving the theme.
 

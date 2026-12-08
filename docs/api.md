@@ -6,7 +6,7 @@ Product requirements, including the initial display mode, common non-fullscreen 
 
 Here, **immersive means all of the launcher's experience area**. It does not mean browser or operating-system fullscreen.
 
-An experience may hide the launcher navigation only after its own French exit control is rendered, enabled and usable. That control must remain reachable throughout the immersive experience, including in menus and end screens. The iframe remains inside the launcher's shell. Navigation visibility is independent of display mode: hiding the bar does not request browser fullscreen, and changing display mode does not hide navigation.
+An experience may request that launcher navigation be hidden in `theme` mode only after its own French exit control is rendered, enabled and usable. That control must remain reachable, including in menus and end screens. Hide/show changes the navigation preference independently of display mode. `page` and `fullscreen` always suppress launcher UI. Returning to `theme` restores the current navigation preference.
 
 The agreed commands are:
 
@@ -26,13 +26,15 @@ No additional launcher recovery control is provided when navigation is hidden. I
 
 ### Flexible experience display API
 
-No phone frame or other decorative container is mandatory on desktop. An experience or a theme control can request one of three modes, subject to negotiated support. Display mode remains independent of navigation visibility:
+No phone frame or other decorative container is mandatory on desktop. An experience or a theme control can request one of three modes, subject to negotiated support.
 
 | Mode | Meaning |
 | --- | --- |
 | `theme` | Use the active theme's default experience layout. It may be a phone, window, panel, or already the full client area. |
-| `page` | Remove decorative framing and theme-imposed size/aspect constraints. Expand the experience host to the launcher's entire client viewport, keeping any visible launcher navigation and required safe areas. Browser chrome remains. |
-| `fullscreen` | Use an unframed, expanded layout and request native browser fullscreen for the launcher root containing both experience and controls. Subject to browser support, permissions and user activation. |
+| `page` | Hide all launcher UI and fill the entire client viewport with the iframe. Browser chrome remains. The experience provides its own way out. |
+| `fullscreen` | Enter native browser fullscreen with the iframe filling the entire fullscreen client area. All launcher UI is hidden. The browser provides the fullscreen exit control. |
+
+An experience declaring `page` must provide a reachable French control that requests common `theme` or sends `experience.exit` to return to the catalogue. It must provide the latter when `theme` is unavailable. This applies to initial `page` launches, runtime requests and fullscreen failure or restoration into `page`. The experience handles its content layout and safe-area insets within the expanded iframe.
 
 ### Supported modes and launcher mediation
 
@@ -90,8 +92,6 @@ This JSON is the message payload, not the complete envelope. The theme receives 
 
 Requesting a mode not in `commonModes` returns `launcher.display.changed` with `status: "error"`, `reason: "mode-not-supported"` and the unchanged effective mode. This must not initiate a pending fullscreen request. A recognised but browser-unavailable fullscreen request uses the negotiated fallback behaviour below. Unknown mode strings remain `invalid-mode` errors.
 
-To give the experience all available client space without the normal navigation bar, combine `page` with `launcher.navigation.hide`, after the experience's exit control is ready. Browser or operating-system UI and device safe areas cannot be promised away.
-
 | Message type | Direction | Purpose |
 | --- | --- | --- |
 | `launcher.display.request` | Experience → launcher | Request `theme`, `page` or `fullscreen`. |
@@ -137,7 +137,7 @@ The launcher replies after applying the layout, using the same request ID:
 | `status` | Meaning and expected state |
 | --- | --- |
 | `applied` | Requested state has been applied. |
-| `pending` | Fullscreen needs explicit user activation; effective mode remains a common non-fullscreen layout. Show a launcher-owned French button such as “Activer le plein écran”. |
+| `pending` | Fullscreen needs explicit user activation. Keep the current layout and follow the [mode-specific activation rules](#fullscreen-transitions-and-restoration). |
 | `fallback` | Fullscreen is unavailable, rejected, cancelled, superseded or exited externally. Report the effective mode. |
 | `error` | Invalid mode or request; preserve the current effective state. |
 
@@ -159,18 +159,18 @@ Validate each new display request before changing pending state. A request is va
 
 In version 1, the launcher offers native fullscreen only for a running experience. The home screen has no launcher fullscreen control. Fullscreen entered through the browser's own controls is independent of the launcher display API.
 
-- Start each experience with navigation visible in its negotiated initial mode: common `theme`, otherwise common `page`. Support declarations constrain both theme and experience requests.
+- Start in common `theme` with navigation visible, otherwise common `page` with experience-owned exit. Support declarations constrain both theme and experience requests.
 - Validate source window, origin, session, request ID, message shape and allowed mode using the same safeguards as other API messages.
 - Preserve the running iframe throughout all display transitions, including fullscreen entry, failure and exit: do not reload, recreate or navigate it. Notify the experience after state changes; applications must handle normal viewport resizing.
-- Treat an incoming `postMessage` as a request, not a guaranteed browser user gesture. Native fullscreen requires transient user activation. If the parent lacks it, show the launcher-owned activation button and invoke `requestFullscreen()` directly inside its click handler, without awaiting unrelated asynchronous work first.
-- Keep that activation button reachable even when normal launcher navigation is hidden. It can be a temporary control; dismissing it leaves the experience in its negotiated non-fullscreen fallback.
+- Native fullscreen requires transient user activation. If the parent lacks it in `theme`, offer a launcher activation button such as “Activer le plein écran”, even if the regular theme navigation was hidden. Invoke `requestFullscreen()` directly from that button’s click handler.
+- If activation is missing in `page`, report `pending` and keep all launcher UI hidden. The experience may offer another user-initiated request, which remains subject to browser activation rules, or let the player return to common `theme` or exit.
 - Check browser support and policy, handle the request promise rejection, and use `fullscreenchange` plus `document.fullscreenElement` to track actual fullscreen state. Never announce `fullscreen` before native entry succeeds.
 - Before requesting native fullscreen, remember the prior common non-fullscreen layout (`theme` or `page`). If the browser exits fullscreen, restore that layout and notify the active experience with `fallback` and `browser-exit`. If fullscreen was unavailable or denied on entry, use common `page` when available, otherwise common `theme`, and report that fallback. Never choose a mode outside the common set.
-- An explicit request for a supported `theme` or `page` while fullscreen was entered for the experience first exits native fullscreen, then applies the requested layout. If exiting fails, report `error` and the actual effective state.
+- The browser handles leaving fullscreen, commonly through Escape. While fullscreen is active, a request for a supported `theme` or `page` returns `error` with reason `browser-exit-required` and preserves the current mode.
 - On experience exit, cancel pending activation, restore navigation and reset display state. Remove the iframe and return home immediately. End fullscreen entered for the experience as part of cleanup, including late entry handled by the [arbitration rules](#fullscreen-request-arbitration). If browser fullscreen exit is still pending, home remains usable.
 - Do not intercept the browser's native exit behaviour or automatically force fullscreen again after the user leaves it.
 
-The launcher owns the native fullscreen element so that launcher controls remain within the fullscreen root; Home is shown when navigation is visible. Fullscreen does not change navigation visibility or add a recovery control. Experience teams request the mode through this API instead of placing only their iframe contents into fullscreen. The same contract applies on mobile where supported, on desktop, across themes and to built-in applications.
+The launcher owns the native fullscreen element and exposes only the iframe inside it. Experience teams request fullscreen through this API. The same contract applies on mobile where supported, on desktop, across themes and to built-in applications.
 
 ## Recommended message protocol and examples
 
@@ -244,7 +244,7 @@ function enableImmersiveMode() {
   sendToLauncher("launcher.navigation.hide");
 }
 
-// Optional: expand beyond the theme frame without hiding navigation.
+// Optional: fill the client viewport after the experience's own exit is ready.
 function expandExperience() {
   sendToLauncher("launcher.display.request", { mode: "page" }, crypto.randomUUID());
 }

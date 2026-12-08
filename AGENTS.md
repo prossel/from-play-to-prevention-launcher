@@ -14,7 +14,7 @@ Start with README.md, docs/decisions.md and the relevant canonical contract. doc
 
 ## Preserve product intent
 
-The launcher has interchangeable responsive themes. A phone is only one optional theme. Both themes and experiences declare supported display modes. The launcher mediates theme controls and experience requests and reports actual state. Navigation visibility is independent from display mode. Mode changes preserve the running iframe. No immersive metadata declaration is needed for navigation hide/show.
+The launcher has interchangeable responsive themes. A phone is only one optional theme. Both themes and experiences declare supported display modes. The launcher mediates theme controls and experience requests and reports actual state. Page and fullscreen hide all launcher UI. The navigation preference applies in theme mode. Mode changes preserve the running iframe. No immersive metadata declaration is needed for navigation hide/show.
 
 ## Editing discipline
 
