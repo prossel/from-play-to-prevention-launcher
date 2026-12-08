@@ -48,7 +48,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
   const home = root.querySelector(".launcher-home");
   const list = root.querySelector(".launcher-list");
   const status = root.querySelector(".launcher-status");
-  const preview = selection.previewEnabled ? mountPreview(status, list, actions) : null;
+  const preview = mountPreview(status, list, actions);
   const play = root.querySelector(".launcher-play");
   const navigation = root.querySelector(".launcher-navigation");
   const controls = root.querySelector(".launcher-controls");
@@ -106,7 +106,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
 
   return {
     experienceMount,
-    showPreviewStatus: preview?.showStatus,
+    showPreviewStatus: preview.showStatus,
     focusThemeChoice: () => themeChoice.focus(),
     renderCatalogue(apps) {
       const visibleIds = new Set(apps.map((app) => app.id));
@@ -129,7 +129,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
           item.append(button);
           launchButtons.set(id, button);
 
-          if (preview && app.preview) {
+          if (app.preview) {
             item.classList.add("launcher-preview-tile");
             const removeButton = document.createElement("button");
             removeButton.type = "button";
@@ -147,7 +147,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
         if (button.textContent !== title) button.textContent = title;
         button.disabled = !displayModes;
         const item = button.parentElement;
-        if (app.preview && preview) {
+        if (app.preview) {
           const removeButton = item.lastElementChild;
           removeButton.setAttribute("aria-label", `Retirer « ${title} » (${url.href})`);
           removeButton.title = `Retirer « ${title} »`;

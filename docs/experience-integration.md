@@ -14,7 +14,7 @@ The experience must fit a responsive iframe, work with touch and keyboard, and k
 
 ## Local experience preview
 
-The local prototype lets teams test multiple experiences before registering them. From the home screen of any theme, select the pencil labelled “Tester une expérience”, enter a folder or entry-page URL and select “Ajouter”. Test entries appear after the registered experiences and use the same catalogue tiles. Enter a local path such as `/apps/my-experience/` or paste the final HTTP or HTTPS URL of an experience hosted elsewhere.
+Both local and hosted launchers let teams test multiple experiences before registering them. From the home screen of any theme, select the pencil labelled “Tester une expérience”, enter a folder or entry-page URL and select “Ajouter”. Test entries appear after the registered experiences and use the same catalogue tiles. Enter a path on the launcher’s origin or paste the final HTTP or HTTPS URL of an experience hosted elsewhere.
 
 The host must [permit iframe embedding](#iframe-embedding-policy). An HTTPS launcher can be subject to browser mixed-content restrictions when opening HTTP sites. Cross-origin previews run in a sandbox that allows scripts and forms and preserves the experience’s origin for storage and messaging. Top-level navigation and pop-ups are restricted. When cross-origin discovery is blocked by CORS, the preview can still launch if embedding is permitted. The hostname is the fallback label when neither metadata nor the page provides a readable title. If the experience uses messages, it must allow the actual launcher origin and follow the [API session validation](api.md#launcher-side-validation).
 
@@ -22,7 +22,7 @@ The add, launch and remove controls must work with touch on narrow mobile screen
 
 Test URLs are saved for the current browser profile and launcher origin. Refresh returns to the home screen with the saved entries available. The pencil opens the URL form and shows a trash icon on each test tile. Select a tile’s trash icon to remove that entry. If the browser blocks storage, the launcher explains that it could not save the change.
 
-The controls are available on loopback addresses and private IPv4 addresses. To test from a phone on the same Wi-Fi, bind the prototype server to your computer’s private IPv4 address instead of `127.0.0.1` and open that address with port 8000 on the phone. Use the same relative path or published experience URL on both devices. For example, if the computer’s address is `192.168.1.20`, run `python3 -m http.server 8000 --bind 192.168.1.20 --directory public` and open `http://192.168.1.20:8000/` on the phone.
+To test a local launcher from a phone on the same Wi-Fi, bind the prototype server to your computer’s private IPv4 address instead of `127.0.0.1` and open that address with port 8000 on the phone. For example, if the computer’s address is `192.168.1.20`, run `python3 -m http.server 8000 --bind 192.168.1.20 --directory public` and open `http://192.168.1.20:8000/` on the phone.
 
 ## Team workflow: fork, test, submit
 
@@ -60,7 +60,7 @@ Folder-URL registration and optional metadata replace the earlier mandatory meta
 | `id` | Required in catalogue | Stable English identifier, unique across the catalogue |
 | `url` | Required in catalogue | Published folder URL ending in `/`, or explicit entry page URL |
 
-Array order sets initial icon order. Resolve relative URLs against the fetched catalogue URL. A built-in entry can use a URL such as `./apps/notes/` with the same contract. The catalogue contains only `id` and `url`; names, icons and descriptions belong to the experience page or optional metadata. Do not infer titles or content from IDs. The public launcher loads only approved catalogue entries. Validate entries, reject duplicate IDs and invalid deployment URLs, and render text as text rather than HTML.
+Array order sets initial icon order. Resolve relative URLs against the fetched catalogue URL. A built-in entry can use a URL such as `./apps/notes/` with the same contract. The catalogue contains only `id` and `url`; names, icons and descriptions belong to the experience page or optional metadata. Do not infer titles or content from IDs. The published catalogue contains approved entries, and the launcher can also display [test entries saved in the current browser](#local-experience-preview). Validate entries, reject duplicate IDs and invalid deployment URLs, and render text as text rather than HTML.
 
 ### Automatic name and icon discovery
 

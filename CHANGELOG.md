@@ -1,5 +1,9 @@
 # Specification history
 
+## Test experiences on hosted launchers 2026-12-08
+
+- Made preview controls available on hosted launchers. Test entries stay in browser storage for the launcher’s origin.
+
 ## Icon controls for test experiences 2026-12-08
 
 - Replaced the preview text button with a pencil that toggles the URL form and per-tile trash controls.

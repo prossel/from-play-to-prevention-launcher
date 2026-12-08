@@ -10,9 +10,6 @@ const baselineDisplayModes = ["theme"];
 const themes = [catalogueTheme, phoneTheme, desktopTheme];
 const preferenceKey = "launcher.theme";
 const previewKey = "launcher.previewUrl";
-const localHostname = /^(localhost|\[::1\])$/;
-const localIPv4 = /^(?=\d+\.\d+\.\d+\.\d+$)(127|10|192\.168|172\.(1[6-9]|2\d|3[01]))\./;
-const previewEnabled = localHostname.test(location.hostname) || localIPv4.test(location.hostname);
 const themeById = new Map(themes.map((theme) => [theme.id, theme]));
 const apps = new Map();
 let catalogueLoaded = false;
@@ -39,7 +36,7 @@ mountSelectedTheme();
 window.addEventListener("message", receiveMessage);
 window.addEventListener("popstate", restorePageMode);
 loadCatalogue();
-if (previewEnabled) restorePreviews();
+restorePreviews();
 
 function restorePreviews() {
   let urls;
@@ -74,7 +71,7 @@ function resolvePreview(value) {
 }
 
 function addPreview(url) {
-  if (!previewEnabled || session) return false;
+  if (session) return false;
 
   const app = resolvePreview(url);
   if (!app) {
@@ -129,7 +126,7 @@ function renderApps() {
   const catalogue = [...apps.values()].filter((app) => !app.preview);
   const previews = getPreviews();
   view.renderCatalogue([...catalogue, ...previews]);
-  view.showPreviewStatus?.(previewStatus);
+  view.showPreviewStatus(previewStatus);
 
   const emptyStatus = apps.size ? "" : "Aucune expérience disponible.";
   view.showCatalogueStatus(catalogueError || (catalogueLoaded ? emptyStatus : "Chargement…"));
@@ -162,8 +159,7 @@ function mountSelectedTheme() {
   root.className = `${theme.id}-theme`;
   view = theme.mount(root, actions, {
     themes,
-    preferredId: preferredTheme?.id ?? "",
-    previewEnabled
+    preferredId: preferredTheme?.id ?? ""
   });
   renderApps();
 }

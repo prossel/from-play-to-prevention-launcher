@@ -148,7 +148,7 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Tester previews an externally hosted experience that permits iframe embedding | The experience launches in a sandbox. If neither metadata nor page title is readable, the launch control uses the hostname. |
 | Tester refreshes the launcher after adding previews | In the same browser profile and launcher origin with storage enabled, the previews remain available at home and open only when selected. A URL saved by the earlier single-preview prototype is also restored. |
 | Tester removes one of several previews, then refreshes | The selected preview is absent. The other previews, registered entries and JSON catalogue are unchanged. |
-| Launcher runs in its public deployment | The preview controls and any saved development preview are unavailable. |
+| Tester adds a preview on a hosted launcher | The test tile appears in that browser profile for the launcher’s origin and survives refresh. A fresh profile sees only the published catalogue. |
 | App with no integration code | The active theme can offer page and fullscreen. Browser Back leaves page without restarting the experience. |
 | Theme and experience advertise different support | Theme controls follow theme and browser availability. Experience controls also follow the experience declaration. |
 | Launch with an available non-fullscreen layout | Start in the theme’s `theme` layout, otherwise `page` |

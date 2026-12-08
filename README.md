@@ -20,7 +20,7 @@ Open “Nemo” to demo “Encadré”, “Page entière” and “Plein écran�
 
 “Hello world” also supports the launcher’s page and fullscreen controls with zero experience integration. In page mode, select × to return to the catalogue or use browser Back to restore “Encadré”. Nemo hides the launcher’s page close button when its own “Fermer” is visible.
 
-To try an unregistered app, select the pencil labelled “Tester une expérience” and paste its published URL, or enter a local path such as `/apps/my-experience/`. Select “Ajouter” to see it alongside the existing experiences on the home screen. The browser remembers your test entries across refreshes. To remove one, open the pencil controls and select the trash icon on its tile. See [local experience preview](docs/experience-integration.md#local-experience-preview) for hosting requirements and testing on a phone.
+To try an unregistered app on a local or hosted launcher, select the pencil labelled “Tester une expérience” and paste its published URL, or enter a path on the launcher’s origin. Select “Ajouter” to see it alongside the existing experiences on the home screen. Your browser remembers test entries for that launcher origin across refreshes. To remove one, open the pencil controls and select the trash icon on its tile. See [local experience preview](docs/experience-integration.md#local-experience-preview) for hosting requirements and testing on a phone.
 
 ## Start here
 
