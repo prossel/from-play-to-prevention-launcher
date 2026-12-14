@@ -1,6 +1,26 @@
 {
   "apps": [
     {
+      "id": "secret-st-christopher",
+      "url": "https://clairechaffard.github.io/head-md-play-to-prevention/demo/src/admin.html"
+    },
+    {
+      "id": "echo",
+      "url": "https://lolocret.github.io/head-md-play-to-prevention/code/"
+    },
+    {
+      "id": "marked",
+      "url": "https://prabudhinakar.github.io/Marked_Play-to-prevent/THE-GAME/"
+    },
+    {
+      "id": "forwarded",
+      "url": "https://md-p2p-ram.github.io/head-md-forwarded-mvp/"
+    },
+    {
+      "id": "without-a-trace",
+      "url": "https://moritzkoenig-mmd.github.io/Without-A-Trace/"
+    },
+    {
       "id": "hello-world",
       "url": "./apps/hello-world/"
     },
