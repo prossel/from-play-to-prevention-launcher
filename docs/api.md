@@ -31,7 +31,7 @@ No phone frame or other decorative container is mandatory on desktop. An experie
 | Mode | Meaning |
 | --- | --- |
 | `theme` | Use the active theme's default experience layout. It may be a phone, window, panel, or already the full client area. |
-| `page` | Fill the entire client viewport with the iframe. Overlay controls for switching to the theme layout or native fullscreen when available, plus the [page close button](#page-close-button) by default. Browser chrome remains. |
+| `page` | Fill the entire client viewport with the iframe. Overlay available [page display controls](#page-display-controls) and the [page close button](#page-close-button) by default. Browser chrome remains. |
 | `fullscreen` | Enter native browser fullscreen with the iframe filling the entire fullscreen client area. All launcher UI is hidden. The browser provides the fullscreen exit control. |
 
 ### Page close button
@@ -46,6 +46,17 @@ Page mode shows a launcher-owned × button over the iframe with the accessible l
 Use the [standard session envelope](#message-envelope) without a payload. Keep the experience’s own control reachable while the launcher button is hidden and send `experience.exit` when the player selects it. No metadata field is required. The launcher resets the preference on each iframe document load. A hide/show request affects only the close button. The page display controls and theme navigation preference are independent.
 
 For basic experiences, the local prototype also supports [browser Back](specification.md#new-tabs-and-browser-back) to restore the framed layout and preserve the experience.
+
+### Page display controls
+
+The launcher overlays controls for switching to the theme layout or native fullscreen when available. An experience can replace these controls in `page` once its equivalent French controls for the available modes are visible, enabled and usable.
+
+| Message type | Direction | Effect |
+| --- | --- | --- |
+| `launcher.pageDisplay.hide` | Experience → launcher | Hide the launcher’s page display controls after the experience’s replacements are ready |
+| `launcher.pageDisplay.show` | Experience → launcher | Restore the launcher’s page display controls before disabling or removing the replacements while in page mode |
+
+Use the [standard session envelope](#message-envelope) without a payload. The launcher resets the preference on each iframe document load. The setting applies only to launcher display controls in `page`. Page close, theme navigation and display-mode negotiation have their own rules.
 
 ### Supported modes and launcher mediation
 

@@ -308,6 +308,7 @@ function launch(id) {
 function initializeDocument(current) {
   if (current !== session) return;
   current.pageCloseHidden = false;
+  current.pageDisplayHidden = false;
   if (current.sessionId) {
     current.sessionId = null;
     view.setNavigationVisible(true);
@@ -345,7 +346,7 @@ function reportDisplay(update) {
     }
   }
   view.updateDisplay(update);
-  updatePageClose();
+  updatePageControls();
   if (!session?.sessionId) return;
   if (session.sentAvailability !== session.sessionId) {
     session.sentAvailability = session.sessionId;
@@ -354,8 +355,10 @@ function reportDisplay(update) {
   send("launcher.display.changed", { requestId: update.requestId, payload: update.payload });
 }
 
-function updatePageClose() {
-  view.setPageCloseVisible(session?.mode === "page" && !session.pageCloseHidden);
+function updatePageControls() {
+  const inPage = session?.mode === "page";
+  view.setPageCloseVisible(inPage && !session.pageCloseHidden);
+  view.setPageDisplayVisible(!session?.pageDisplayHidden);
 }
 
 function restorePageMode(event) {
@@ -385,7 +388,12 @@ function receiveMessage(event) {
   }
   if (message.type === "launcher.pageClose.hide" || message.type === "launcher.pageClose.show") {
     session.pageCloseHidden = message.type === "launcher.pageClose.hide";
-    updatePageClose();
+    updatePageControls();
+    return;
+  }
+  if (message.type === "launcher.pageDisplay.hide" || message.type === "launcher.pageDisplay.show") {
+    session.pageDisplayHidden = message.type === "launcher.pageDisplay.hide";
+    updatePageControls();
     return;
   }
   if (message.type !== "launcher.display.request") return;

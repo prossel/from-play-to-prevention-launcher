@@ -166,6 +166,8 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Message from another window, origin or old session | Ignored |
 | Experience enters `page` | The existing iframe fills the client viewport. Available “Encadré” and “Plein écran” icons switch the layout without reloading the iframe. The × button appears by default and closes the experience. |
 | Experience hides or shows the page close button | A valid request changes only the close button’s visibility. A new iframe document restores the default. |
+| Experience hides or shows the page display controls | A valid request changes only the page display controls’ visibility. A new iframe document restores the default. |
+| Nemo switches between framed and page layouts | The active theme provides the display controls in the framed layout. Nemo provides the controls and close button in page mode, using the [page display](api.md#page-display-controls) and [page close](api.md#page-close-button) commands. |
 | Experience requests `theme` from `page` | Active theme layout and navigation preference are restored without restarting the application |
 | Experience sends a valid exit from `page` | Iframe is removed and the launcher restores home and focus |
 | Fullscreen request lacks user activation | Current layout is retained and `pending` is reported. Launcher activation is offered only in `theme`. |

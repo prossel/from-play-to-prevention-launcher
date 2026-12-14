@@ -1,5 +1,13 @@
 # Specification history
 
+## Compact Nemo page controls 2026-12-14
+
+- Grouped Nemo’s page controls in one row of compact, warm-toned text buttons. The framed layout remains available through “Encadré”, and the active page layout no longer needs its own button.
+
+## Nemo display controls 2026-12-14
+
+- Nemo uses the active theme’s display controls in the framed layout and replaces the launcher’s display and close controls in page mode. Added session-scoped commands for page display visibility.
+
 ## Framed toolbar alignment 2026-12-14
 
 - Anchored the framed display controls to the right while the experience title and loading indicator change. The close icon is the rightmost control in both framed and page layouts.

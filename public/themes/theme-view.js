@@ -63,7 +63,9 @@ export function mountTheme(root, homeMarkup, actions, selection) {
         <span class="launcher-display-status" role="status"></span>
       </nav>
       <div class="launcher-page-controls" role="group" aria-label="Commandes de la page entière" hidden>
-        ${displayButtonsFor("page")}
+        <div class="launcher-page-display">
+          ${displayButtonsFor("page")}
+        </div>
         <button type="button" class="launcher-icon-button launcher-close launcher-page-close"
           aria-label="${closeLabel}" title="${closeLabel}" hidden>${closeIcon}</button>
       </div>
@@ -79,6 +81,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
   const navigation = root.querySelector(".launcher-navigation");
   const controls = root.querySelector(".launcher-controls");
   const pageControls = root.querySelector(".launcher-page-controls");
+  const pageDisplay = root.querySelector(".launcher-page-display");
   const experienceMount = root.querySelector(".launcher-experience");
   const themeCloseButton = play.querySelector(".launcher-theme-close");
   const pageCloseButton = play.querySelector(".launcher-page-close");
@@ -112,9 +115,9 @@ export function mountTheme(root, homeMarkup, actions, selection) {
   let activationPending = false;
 
   function focusPageControls() {
-    const control = pageControls.querySelector("button:not([hidden])") ??
-      experienceMount.querySelector("iframe");
-    control?.focus();
+    const modeButton = pageDisplay.hidden ? null : pageDisplay.querySelector("button:not([hidden])");
+    const closeButton = pageCloseButton.hidden ? null : pageCloseButton;
+    (modeButton ?? closeButton ?? experienceMount.querySelector("iframe"))?.focus();
   }
 
   function updateNavigation() {
@@ -212,7 +215,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
       display.hidden = availability.themeModes.length < 2;
       for (const button of displayButtons) {
         const mode = button.dataset.mode;
-        if (pageControls.contains(button)) {
+        if (pageDisplay.contains(button)) {
           button.hidden = !availability.availableModes.includes(mode);
           continue;
         }
@@ -235,6 +238,11 @@ export function mountTheme(root, homeMarkup, actions, selection) {
       pageCloseButton.hidden = !visible;
       if (!visible && hadFocus) focusPageControls();
     },
+    setPageDisplayVisible(visible) {
+      const hadFocus = pageDisplay.contains(document.activeElement);
+      pageDisplay.hidden = !visible;
+      if (!visible && hadFocus) focusPageControls();
+    },
     setLoading,
     showHome(id) {
       setLoading(false);
@@ -242,6 +250,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
       activationPending = false;
       activation.hidden = true;
       pageCloseButton.hidden = true;
+      pageDisplay.hidden = false;
       displayStatus.textContent = "";
       play.hidden = true;
       home.hidden = false;

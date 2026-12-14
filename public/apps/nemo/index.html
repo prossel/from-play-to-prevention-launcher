@@ -34,13 +34,14 @@
       </div>
       <header class="controls">
         <h1>Nemo</h1>
-        <button type="button" id="motion">Mettre en pause</button>
-        <div id="display" role="group" aria-label="Affichage de l’aquarium" hidden>
-          <button type="button" data-mode="theme">Encadré</button>
-          <button type="button" data-mode="page">Page entière</button>
-          <button type="button" data-mode="fullscreen">Plein écran</button>
+        <div class="control-buttons">
+          <button type="button" id="motion">Mettre en pause</button>
+          <div id="display" role="group" aria-label="Affichage de l’aquarium" hidden>
+            <button type="button" data-mode="theme">Encadré</button>
+            <button type="button" data-mode="fullscreen">Plein écran</button>
+          </div>
+          <button type="button" id="exit" hidden>Fermer</button>
         </div>
-        <button type="button" id="exit" hidden>Fermer</button>
         <p id="display-status" role="status"></p>
       </header>
     </main>

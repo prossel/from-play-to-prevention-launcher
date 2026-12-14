@@ -118,6 +118,7 @@ Messaging can be added without metadata when the default `theme` display support
 | Return to launcher home | Send `experience.exit`; retain a sensible standalone menu when no launcher connection exists |
 | Hide/show launcher navigation | Provide a working French exit control before hiding it, then send the navigation commands |
 | Replace the page close button | Offer a working French control that sends `experience.exit`, then use the [page close commands](api.md#page-close-button) |
+| Replace the page display controls | Offer working French controls for the available layout changes, then use the [page display commands](api.md#page-display-controls) |
 | Request a display mode or adapt controls to availability | Use the display API; declare additional tested modes in optional metadata when needed |
 | Report completion | Send optional `experience.completed`; it does not automatically close the experience |
 

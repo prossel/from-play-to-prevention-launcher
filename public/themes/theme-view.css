@@ -236,6 +236,7 @@ body {
 }
 
 .launcher-display,
+.launcher-page-display,
 .launcher-theme-actions,
 .launcher-activation {
   display: flex;
