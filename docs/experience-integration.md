@@ -31,7 +31,7 @@ The fork and publication workflow below covers formal catalogue registration. Fo
 1. Develop the experience standalone and publish a test version at a stable URL.
 2. Fork the launcher repository and add an entry to the fork's catalogue using that URL. Supply a unique stable English ID; this registration work does not require changing experience code.
 3. Run the fork locally or publish it as a test launcher. An independently published experience does not require a shared build with the launcher.
-4. Test opening, loading feedback, resizing, touch, keyboard, “Accueil”, audio stopping on exit and reopening. Test any optional integration features you use, across compatible themes and declared display modes.
+4. Test opening, loading feedback, resizing, touch, keyboard, “Fermer l’expérience”, audio stopping on exit and reopening. Test any optional integration features you use, across compatible themes and declared display modes.
 5. Sync the fork with the upstream launcher and test again. If using messaging or a hosting allowlist, configure the actual local, fork and production launcher origins explicitly.
 6. Replace any temporary URL with the stable production URL, verify it in the fork, then submit a pull request to the upstream launcher containing the catalogue addition. Keep unrelated launcher changes out of that PR. No experience source code is copied into the launcher repository.
 7. After review, merge and launcher publication, verify the experience in the actual production launcher, including its origin and embedding policies. Later experience updates at the same URL use the team's own deployment process.

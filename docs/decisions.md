@@ -22,13 +22,13 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 | Local preview | Local and hosted launchers let users add, launch and individually remove test experiences on mobile and desktop. Test entries use the same tiles as registered experiences, survive refresh in the same browser and leave the published catalogue unchanged. See [local experience preview](experience-integration.md#local-experience-preview). |
 | Publication | Push to a dedicated branch such as prod can trigger each site's deployment. |
 | Running apps | Iframe within the launcher; new-tab launch is only an optional fallback. |
-| Loading | In `theme`, show non-blocking “Chargement…” with “Accueil” available. Optional `experience.ready` clears it. See [loading feedback and failures](specification.md#loading-feedback-and-failures). |
-| Exit | “Accueil”, the page close button and valid experience exit requests close immediately through the same cleanup path, without a confirmation dialog or save-before-close handshake in version 1. |
+| Loading | In `theme`, show non-blocking “Chargement…” with the close control available. Optional `experience.ready` clears it. See [loading feedback and failures](specification.md#loading-feedback-and-failures). |
+| Exit | The close control in theme or page mode and valid experience exit requests close the experience and return home immediately through the same cleanup path, without a confirmation dialog or save-before-close handshake in version 1. |
 | Progress on exit | Each experience saves during play if needed; reopening creates a fresh iframe and resumes only what the experience itself saved and restores. See [specification](specification.md#leaving-is-not-pausing). |
 | Navigation | Experience can request hide/show for the theme navigation. No separate immersive metadata capability. |
 | Recovery | No additional launcher recovery control when navigation is hidden. If stuck, refresh the launcher page or close and relaunch the installed PWA to return home. |
 | Unstable experiences | Keep known unstable experiences out of the launchable catalogue until fixed; no automatic stability-detection mechanism is required. |
-| Display | Page and native fullscreen fill the client area with the iframe. See the [API](api.md#flexible-experience-display-api) for exit behaviour. |
+| Display | Page and native fullscreen fill the client area with the iframe. Page overlays available display controls. See the [API](api.md#flexible-experience-display-api) for exit behaviour. |
 | Page close | The launcher overlays a close button by default. An experience can hide it once its own close control works. See the [API](api.md#page-close-button). |
 | Display support | Theme controls are available according to the theme and browser. An experience’s optional declaration only governs its own requests. A policy for experiences that need to forbid modes is deferred. |
 | Initial display | Start in the theme’s `theme` layout, otherwise its `page` layout. See [API](api.md#supported-modes-and-launcher-mediation). |

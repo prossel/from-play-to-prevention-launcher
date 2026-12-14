@@ -22,7 +22,7 @@ The agreed foundation is:
 - Responsive adaptation is required within each theme and is independent of theme selection.
 - Select and switch themes on the home screen. Keep the active theme throughout an experience; apply any theme switch requested during play only after returning home.
 - Each experience opens in an iframe inside that interface.
-- The launcher provides “Accueil” in its `theme` navigation. Page and fullscreen fill the client area with the iframe. The only launcher control in page mode is the [default close button](api.md#page-close-button).
+- The launcher provides a single × icon labelled “Fermer l’expérience” in its `theme` navigation. Display controls use icons with accessible French labels. Page and fullscreen fill the client area with the iframe. Page mode overlays available display controls and the [default close button](api.md#page-close-button).
 - An experience may request that the bar be hidden once its own exit control is ready. No immersive capability declaration is required in metadata.
 - The launcher has its own GitHub repository and GitHub Pages deployment, optionally on a dedicated domain.
 - Independent teams own their repositories and publish their own applications, normally through GitHub Pages.
@@ -88,17 +88,17 @@ Only the active iframe may change the launcher navigation preference. Reset it t
 
 ### Loading feedback and failures
 
-When opening an experience in `theme`, show non-blocking “Chargement…” feedback with “Accueil” available. A valid optional `experience.ready` message from the active iframe clears the indicator. Baseline `theme` integration works without messaging.
+When opening an experience in `theme`, show non-blocking “Chargement…” feedback with the close control available. A valid optional `experience.ready` message from the active iframe clears the indicator. Baseline `theme` integration works without messaging.
 
 If no ready signal arrives, dismiss the indicator after a short delay without claiming that the experience loaded successfully. Keep the iframe running; neither the absence of a ready signal nor expiration of that delay is a loading failure. The exact delay remains to be chosen. An iframe load event alone is not proof that the experience rendered successfully.
 
 When a loading failure can be identified, end the failed launch and show French feedback such as “Impossible de charger cette expérience.” with “Réessayer” and “Accueil” in the launcher. Retry starts a fresh launch attempt using the normal lifecycle and cleanup rules. If the experience becomes stuck without a detectable failure, use the [recovery policy](#recovery-from-a-stuck-experience).
 
-Loading feedback never blocks Home or adds a permanent recovery control. The [display contract](api.md#flexible-experience-display-api) defines when the launcher UI is visible.
+Loading feedback never blocks the close control or adds a permanent recovery control. The [display contract](api.md#flexible-experience-display-api) defines when the launcher UI is visible.
 
 ### Leaving is not pausing
 
-In version 1, selecting “Accueil” or “Fermer l’expérience”, or receiving a valid experience exit request, closes the running application immediately through the same cleanup path. There is no confirmation dialog or save-before-close handshake, and the launcher does not wait for application saving before removing the iframe.
+In version 1, selecting “Fermer l’expérience” or receiving a valid experience exit request, closes the running application immediately through the same cleanup path. There is no confirmation dialog or save-before-close handshake, and the launcher does not wait for application saving before removing the iframe.
 
 Opening the application again creates a fresh iframe. Progress resumes only from data the application itself saved and can restore. The launcher cannot automatically capture arbitrary application state. Applications that need progress persistence must save during play rather than rely on asynchronous work at exit. Unsaved in-memory progress is lost on close.
 
@@ -114,7 +114,7 @@ Known unstable experiences are kept out of the launchable catalogue until fixed.
 
 An iframe is the normal launch mode. Opening a new tab can be an explicitly labelled fallback for an incompatible external project; it cannot preserve the launcher wrapper or guarantee an automatic return.
 
-The launcher provides “Accueil” in `theme` and a [close button](api.md#page-close-button) by default in `page`. For a basic experience in `page`, the local browser prototype also uses browser Back to restore the framed layout or return home if the theme has no framed layout. The launcher manages that history entry. Browser coverage and embedded navigation history remain open.
+The launcher provides a close button in `theme` and a [close button](api.md#page-close-button) by default in `page`. For a basic experience in `page`, the local browser prototype also uses browser Back to restore the framed layout or return home if the theme has no framed layout. The launcher manages that history entry. Browser coverage and embedded navigation history remain open.
 
 ## PWA, viewport and fullscreen
 
@@ -155,8 +155,8 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Theme button changes mode | Core validates it; theme and experience receive the same effective state |
 | Experience requests a mode outside the intersection | Error reported; effective mode preserved |
 | Theme supplies no non-fullscreen layout | Launch blocked with French feedback and a compatible-theme option where available |
-| Home while sound is playing | Iframe is removed and its document playback stops |
-| Player activates “Accueil” or experience sends a valid exit request | Same immediate cleanup and return home, without a confirmation dialog or waiting for a save handshake |
+| Close while sound is playing | Iframe is removed and its document playback stops |
+| Player activates “Fermer l’expérience” or experience sends a valid exit request | Same immediate cleanup and return home, without a confirmation dialog or waiting for a save handshake |
 | Experience is reopened after exit | Fresh iframe; progress resumes only from data saved and restored by the experience itself |
 | Immersive request after exit button is ready | Bar hides and content resizes |
 | App requests show or exit | Bar returns or home opens as requested |
@@ -164,8 +164,8 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Experience is stuck with navigation hidden | Refreshing the launcher, or closing and relaunching the installed PWA, returns home without reopening the experience; no extra recovery control is required |
 | Experience is known to be unstable | It is kept out of the launchable catalogue until fixed |
 | Message from another window, origin or old session | Ignored |
-| Experience enters `page` | The existing iframe fills the client viewport. The × button labelled “Fermer l’expérience” appears above it by default and closes the iframe. |
-| Experience hides or shows the page close button | A valid request changes only the overlay visibility. A new iframe document restores the default. |
+| Experience enters `page` | The existing iframe fills the client viewport. Available “Encadré” and “Plein écran” icons switch the layout without reloading the iframe. The × button appears by default and closes the experience. |
+| Experience hides or shows the page close button | A valid request changes only the close button’s visibility. A new iframe document restores the default. |
 | Experience requests `theme` from `page` | Active theme layout and navigation preference are restored without restarting the application |
 | Experience sends a valid exit from `page` | Iframe is removed and the launcher restores home and focus |
 | Fullscreen request lacks user activation | Current layout is retained and `pending` is reported. Launcher activation is offered only in `theme`. |
@@ -185,11 +185,11 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Entry URL redirects to a readable page on its own origin | Discover the final page title and look for metadata beside that page. For a directory redirect blocked by CORS, try the trailing-slash URL directly. |
 | Optional metadata supplies a title or icon | Valid values override page-derived presentation without changing catalogue ID or launch URL |
 | Published folder URL is registered without metadata or messaging | URL is opened directly in the iframe in the theme’s initial layout |
-| Experience launch starts in `theme` | Non-blocking “Chargement…” shown with “Accueil” available |
+| Experience launch starts in `theme` | Non-blocking “Chargement…” shown with the close control available |
 | Active experience sends a valid `experience.ready` | Loading indicator clears |
 | No ready signal arrives | Indicator clears after a short delay without declaring success or failure; iframe remains running |
 | Loading failure is identified | French error feedback offers “Réessayer” for a fresh launch attempt and “Accueil” |
-| Embedded page is blocked or never becomes ready | Loading feedback does not block Home when available. Iframe load alone does not prove success. |
+| Embedded page is blocked or never becomes ready | Loading feedback does not block the close control when available. Iframe load alone does not prove success. |
 | Team deploys an update | Available on a later launch after normal cache revalidation; no live interruption |
 | Mobile keyboard or orientation changes | Controls and exit remain reachable |
 | Desktop viewport is short or narrow | Launcher remains usable; active theme adapts |
@@ -207,9 +207,9 @@ Test representative iOS Safari, Android Chrome and desktop browsers, in browser 
 
 Use one trusted local test experience with no launcher-specific code or metadata, and two simple responsive test themes. The themes follow the [core–theme boundary](architecture.md#theme-boundaries) and both support the baseline `theme` display mode.
 
-1. Open the experience from home with “Accueil” visible.
+1. Open the experience from home with the × close control visible.
 2. Resize the viewport and verify that the current theme adapts while the iframe and its running state are preserved.
-3. Select “Accueil” and verify that home opens immediately and the iframe is removed.
+3. Select “Fermer l’expérience” and verify that home opens immediately and the iframe is removed.
 4. Switch themes on the home screen and repeat the same launch and exit flow.
 
 The first prototype is local. Messaging, native fullscreen, cross-origin integration and the production framework choice can be addressed later.

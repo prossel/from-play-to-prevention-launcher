@@ -1,5 +1,17 @@
 # Specification history
 
+## Framed toolbar alignment 2026-12-14
+
+- Anchored the framed display controls to the right while the experience title and loading indicator change. The close icon is the rightmost control in both framed and page layouts.
+
+## Display controls in page mode 2026-12-14
+
+- Added compact framed and fullscreen icons to the page overlay in all three themes. The available controls switch layouts without reloading the experience and stay independent of the close button.
+
+## In-play launcher icons 2026-12-14
+
+- Replaced the text controls during play with icons across Catalogue, Téléphone and Bureau. The × button closes the running experience and returns home, replacing the Accueil control. The controls retain French accessible labels.
+
 ## Test experiences on hosted launchers 2026-12-08
 
 - Made preview controls available on hosted launchers. Test entries stay in browser storage for the launcher’s origin.

@@ -18,7 +18,7 @@ The agreed commands are:
 | `experience.ready` | Experience → launcher | Optional signal that application loading is complete; clears the launcher loading indicator |
 | `experience.completed` | Experience → launcher | Optional completion signal; does not automatically exit |
 
-Repeated hide/show requests should be harmless. A valid exit request uses the same immediate cleanup path as the shell's “Accueil” button: remove the iframe and return home without a confirmation dialog or save-before-close handshake. Do not wait for application saving before closing. See [leaving is not pausing](specification.md#leaving-is-not-pausing) for progress responsibilities. No permission prompt or metadata declaration is needed for these commands.
+Repeated hide/show requests should be harmless. A valid exit request uses the same immediate cleanup path as the launcher's × (“Fermer l’expérience”) button in theme mode: remove the iframe and return home without a confirmation dialog or save-before-close handshake. Do not wait for application saving before closing. See [leaving is not pausing](specification.md#leaving-is-not-pausing) for progress responsibilities. No permission prompt or metadata declaration is needed for these commands.
 
 `experience.ready` is optional application readiness, not a mandatory protocol acknowledgement. It clears the loading indicator only when it passes normal active-session validation. Without it, the launcher dismisses the indicator after a short delay without asserting success or failure; see [loading feedback and failures](specification.md#loading-feedback-and-failures). Experiences without messaging still run. This does not resolve the separate handshake acknowledgement and retry design.
 
@@ -31,19 +31,19 @@ No phone frame or other decorative container is mandatory on desktop. An experie
 | Mode | Meaning |
 | --- | --- |
 | `theme` | Use the active theme's default experience layout. It may be a phone, window, panel, or already the full client area. |
-| `page` | Fill the entire client viewport with the iframe and overlay the [page close button](#page-close-button) by default. Browser chrome remains. |
+| `page` | Fill the entire client viewport with the iframe. Overlay controls for switching to the theme layout or native fullscreen when available, plus the [page close button](#page-close-button) by default. Browser chrome remains. |
 | `fullscreen` | Enter native browser fullscreen with the iframe filling the entire fullscreen client area. All launcher UI is hidden. The browser provides the fullscreen exit control. |
 
 ### Page close button
 
-Page mode shows a launcher-owned × button over the iframe with the accessible label “Fermer l’expérience”. It uses the same exit action as “Accueil” and leaves the iframe at full size until exit. The button is specific to `page`. In `fullscreen`, the browser handles leaving fullscreen.
+Page mode shows a launcher-owned × button over the iframe with the accessible label “Fermer l’expérience”. It uses the same exit action as the theme navigation’s close button and leaves the iframe at full size until exit. The button is specific to `page`. In `fullscreen`, the browser handles leaving fullscreen.
 
 | Message type | Direction | Effect |
 | --- | --- | --- |
 | `launcher.pageClose.hide` | Experience → launcher | Hide the page close button after an equivalent French control is visible, enabled and usable inside the experience |
 | `launcher.pageClose.show` | Experience → launcher | Restore the page close button before disabling or removing the experience’s own close control while in page mode |
 
-Use the [standard session envelope](#message-envelope) without a payload. Keep the experience’s own control reachable while the launcher button is hidden and send `experience.exit` when the player selects it. No metadata field is required. The launcher resets the preference on each iframe document load. A hide/show request leaves the active mode and theme navigation preference unchanged.
+Use the [standard session envelope](#message-envelope) without a payload. Keep the experience’s own control reachable while the launcher button is hidden and send `experience.exit` when the player selects it. No metadata field is required. The launcher resets the preference on each iframe document load. A hide/show request affects only the close button. The page display controls and theme navigation preference are independent.
 
 For basic experiences, the local prototype also supports [browser Back](specification.md#new-tabs-and-browser-back) to restore the framed layout and preserve the experience.
 
@@ -174,7 +174,7 @@ In version 1, the launcher offers native fullscreen only for a running experienc
 - Validate source window, origin, session, request ID, message shape and allowed mode using the same safeguards as other API messages.
 - Preserve the running iframe throughout all display transitions, including fullscreen entry, failure and exit: do not reload, recreate or navigate it. Notify the experience after state changes; applications must handle normal viewport resizing.
 - Native fullscreen requires transient user activation. If the parent lacks it in `theme`, offer a launcher activation button such as “Activer le plein écran”, even if the regular theme navigation was hidden. Invoke `requestFullscreen()` directly from that button’s click handler.
-- If activation is missing in `page`, report `pending` and keep the current page layout without adding launcher activation UI. The experience may offer another user-initiated request, which remains subject to browser activation rules, or let the player return to common `theme` or exit.
+- If activation is missing in `page`, report `pending` and keep the current page layout without adding launcher activation UI. The player can use the launcher’s regular fullscreen control when available. The experience can also offer another user-initiated request, subject to browser activation rules.
 - Check browser support and policy, handle the request promise rejection, and use `fullscreenchange` plus `document.fullscreenElement` to track actual fullscreen state. Never announce `fullscreen` before native entry succeeds.
 - Before requesting native fullscreen, remember the prior layout (`theme` or `page`). If the browser exits fullscreen, restore that layout and notify the active experience with `fallback` and `browser-exit`. If fullscreen was unavailable or denied on entry, use the theme’s `page` layout when supported, otherwise `theme`, and report that fallback.
 - The browser handles leaving fullscreen, commonly through Escape. While fullscreen is active, a request for a supported `theme` or `page` returns `error` with reason `browser-exit-required` and preserves the current mode.

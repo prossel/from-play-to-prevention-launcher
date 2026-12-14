@@ -6,15 +6,34 @@ const displayFeedback = {
   "mode-not-supported": "Cet affichage est indisponible pour cette expérience."
 };
 
-const pencilIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M15 5l4 4M4 20l1-5L16 4a2.8 2.8 0 0 1 4 4L9 19z"/>
-</svg>`;
+function icon(path) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path d="${path}"/>
+  </svg>`;
+}
 
-const trashIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-  <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6"/>
-</svg>`;
+const pencilIcon = icon("M15 5l4 4M4 20l1-5L16 4a2.8 2.8 0 0 1 4 4L9 19z");
+const trashIcon = icon("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 10v6m4-6v6");
+const closeIcon = icon("M7 7l10 10M17 7L7 17");
+const framedIcon = icon("M3 4h18v16H3zM7 8h10v8H7z");
+const pageIcon = icon("M3 4h18v16H3zM3 8h18");
+const fullscreenIcon = icon("M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
+const cancelIcon = icon("M9 5l-5 5 5 5m-5-5h10a5 5 0 0 1 0 10h-3");
+const closeLabel = "Fermer l’expérience";
+const displayControls = [
+  { mode: "theme", label: "Encadré", glyph: framedIcon },
+  { mode: "page", label: "Page entière", glyph: pageIcon },
+  { mode: "fullscreen", label: "Plein écran", glyph: fullscreenIcon }
+];
+
+function displayButtonsFor(layout) {
+  return displayControls.filter(({ mode }) => layout !== "page" || mode !== "page")
+    .map(({ mode, label, glyph }) => `
+      <button type="button" class="launcher-icon-button" data-mode="${mode}"
+        aria-label="${label}" title="${label}">${glyph}</button>
+    `).join("");
+}
 
 export function mountTheme(root, homeMarkup, actions, selection) {
   const { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen, selectTheme, removePreview } = actions;
@@ -23,24 +42,31 @@ export function mountTheme(root, homeMarkup, actions, selection) {
     <div class="launcher-play" hidden>
       <nav class="launcher-navigation" aria-label="Navigation de l’expérience">
         <div class="launcher-controls">
-          <button type="button" class="launcher-exit">Accueil</button>
-          <span class="launcher-title"></span>
-          <span class="launcher-loading" role="status"></span>
-          <div class="launcher-display" role="group" aria-label="Affichage du lanceur" hidden>
-            <button type="button" data-mode="theme">Encadré</button>
-            <button type="button" data-mode="page">Page entière</button>
-            <button type="button" data-mode="fullscreen">Plein écran</button>
+          <div class="launcher-experience-info">
+            <span class="launcher-title"></span>
+            <span class="launcher-loading" role="status"></span>
+          </div>
+          <div class="launcher-theme-actions">
+            <div class="launcher-display" role="group" aria-label="Affichage du lanceur" hidden>
+              ${displayButtonsFor("theme")}
+            </div>
+            <button type="button" class="launcher-icon-button launcher-close launcher-theme-close"
+              aria-label="${closeLabel}" title="${closeLabel}">${closeIcon}</button>
           </div>
         </div>
         <div class="launcher-activation" hidden>
-          <button type="button" class="launcher-activate">Activer le plein écran</button>
-          <button type="button" class="launcher-cancel">Annuler</button>
+          <button type="button" class="launcher-icon-button launcher-activate"
+            aria-label="Activer le plein écran" title="Activer le plein écran">${fullscreenIcon}</button>
+          <button type="button" class="launcher-icon-button launcher-cancel"
+            aria-label="Annuler le passage en plein écran" title="Annuler le passage en plein écran">${cancelIcon}</button>
         </div>
         <span class="launcher-display-status" role="status"></span>
       </nav>
-      <button type="button" class="launcher-page-close" aria-label="Fermer l’expérience" hidden>
-        <span aria-hidden="true">×</span>
-      </button>
+      <div class="launcher-page-controls" role="group" aria-label="Commandes de la page entière" hidden>
+        ${displayButtonsFor("page")}
+        <button type="button" class="launcher-icon-button launcher-close launcher-page-close"
+          aria-label="${closeLabel}" title="${closeLabel}" hidden>${closeIcon}</button>
+      </div>
       <main class="launcher-experience"></main>
     </div>
   `;
@@ -52,13 +78,14 @@ export function mountTheme(root, homeMarkup, actions, selection) {
   const play = root.querySelector(".launcher-play");
   const navigation = root.querySelector(".launcher-navigation");
   const controls = root.querySelector(".launcher-controls");
+  const pageControls = root.querySelector(".launcher-page-controls");
   const experienceMount = root.querySelector(".launcher-experience");
-  const homeButton = play.querySelector(".launcher-exit");
+  const themeCloseButton = play.querySelector(".launcher-theme-close");
   const pageCloseButton = play.querySelector(".launcher-page-close");
   const title = root.querySelector(".launcher-title");
   const loading = root.querySelector(".launcher-loading");
   const display = root.querySelector(".launcher-display");
-  const displayButtons = [...display.querySelectorAll("button")];
+  const displayButtons = play.querySelectorAll("button[data-mode]");
   const displayStatus = root.querySelector(".launcher-display-status");
   const activation = root.querySelector(".launcher-activation");
   const activateButton = root.querySelector(".launcher-activate");
@@ -69,7 +96,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
   }
   themeChoice.value = selection.preferredId;
   themeChoice.addEventListener("change", () => selectTheme(themeChoice.value || null));
-  homeButton.addEventListener("click", exit);
+  themeCloseButton.addEventListener("click", exit);
   pageCloseButton.addEventListener("click", exit);
   activateButton.addEventListener("click", activateFullscreen);
   root.querySelector(".launcher-cancel").addEventListener("click", cancelFullscreen);
@@ -84,8 +111,15 @@ export function mountTheme(root, homeMarkup, actions, selection) {
   let navigationVisible = true;
   let activationPending = false;
 
+  function focusPageControls() {
+    const control = pageControls.querySelector("button:not([hidden])") ??
+      experienceMount.querySelector("iframe");
+    control?.focus();
+  }
+
   function updateNavigation() {
     const focusWasInNavigation = navigation.contains(document.activeElement);
+    const focusWasInPageControls = pageControls.contains(document.activeElement);
     const framed = play.dataset.displayMode === "theme";
     const focusWasInControls = controls.contains(document.activeElement);
     const focusWasInActivation = activation.contains(document.activeElement);
@@ -94,12 +128,15 @@ export function mountTheme(root, homeMarkup, actions, selection) {
     controls.hidden = !navigationVisible;
     activation.hidden = !framed || !activationPending;
     navigation.hidden = !framed || (controls.hidden && activation.hidden);
+    pageControls.hidden = play.dataset.displayMode !== "page";
 
     if (!wasWaiting && !activation.hidden) {
       activateButton.focus();
     } else if ((navigation.hidden && focusWasInNavigation) ||
+        (pageControls.hidden && focusWasInPageControls) ||
         (controls.hidden && focusWasInControls) || (activation.hidden && focusWasInActivation)) {
-      if (!navigation.hidden && !controls.hidden) homeButton.focus();
+      if (!navigation.hidden && !controls.hidden) themeCloseButton.focus();
+      else if (!pageControls.hidden) focusPageControls();
       else experienceMount.querySelector("iframe")?.focus();
     }
   }
@@ -167,7 +204,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
       updateNavigation();
       setLoading(true);
       if (navigation.hidden) experienceMount.querySelector("iframe")?.focus();
-      else homeButton.focus();
+      else themeCloseButton.focus();
     },
     updateDisplay({ payload, availability, waitingForActivation }) {
       play.dataset.displayMode = payload.mode;
@@ -175,12 +212,15 @@ export function mountTheme(root, homeMarkup, actions, selection) {
       display.hidden = availability.themeModes.length < 2;
       for (const button of displayButtons) {
         const mode = button.dataset.mode;
+        if (pageControls.contains(button)) {
+          button.hidden = !availability.availableModes.includes(mode);
+          continue;
+        }
         button.hidden = !availability.themeModes.includes(mode);
         button.disabled = !availability.availableModes.includes(mode);
-        const pageExitHint = mode === "page" && !availability.commonModes.includes("page")
-          ? "Utilisez le bouton Retour du navigateur pour quitter la page entière."
-          : "";
-        button.title = displayFeedback[availability.unavailableReasons[mode]] ?? pageExitHint;
+        const label = button.getAttribute("aria-label");
+        const hint = displayFeedback[availability.unavailableReasons[mode]];
+        button.title = hint ? `${label} · ${hint}` : label;
         button.setAttribute("aria-pressed", String(mode === payload.mode));
       }
       displayStatus.textContent = displayFeedback[payload.reason] ?? "";
@@ -193,7 +233,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
     setPageCloseVisible(visible) {
       const hadFocus = document.activeElement === pageCloseButton;
       pageCloseButton.hidden = !visible;
-      if (!visible && hadFocus) experienceMount.querySelector("iframe")?.focus();
+      if (!visible && hadFocus) focusPageControls();
     },
     setLoading,
     showHome(id) {

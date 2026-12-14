@@ -124,14 +124,8 @@
   font-size: 0.875rem;
 }
 
-.phone-theme .launcher-controls {
-  flex: 1;
-  gap: 0.5rem;
-}
-
-#launcher.phone-theme .launcher-navigation button {
-  padding-inline: 0.625rem;
-  text-align: center;
+.phone-theme .launcher-theme-actions {
+  align-self: end;
 }
 
 @media (min-width: 42rem) and (min-height: 26rem) {
