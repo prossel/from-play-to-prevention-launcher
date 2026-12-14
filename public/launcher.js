@@ -203,7 +203,7 @@ function resolveEntry(entry, baseUrl) {
   if (!entry || typeof entry.id !== "string" || !entry.id.trim()) return null;
 
   const url = resolveExperienceUrl(entry.url, baseUrl);
-  if (!url || url.origin !== location.origin) return null;
+  if (!url || (url.origin !== location.origin && url.protocol !== "https:")) return null;
   return { id: entry.id, url };
 }
 

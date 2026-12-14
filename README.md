@@ -12,7 +12,7 @@ From the repository root, serve the static files with Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1 --directory public
 ```
 
-Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser during play and select × (“Fermer l’expérience”) to close it and return home. The same experience opens directly at `http://127.0.0.1:8000/apps/hello-world/`. The prototype’s catalogue loads trusted, same-origin experiences.
+Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser during play and select × (“Fermer l’expérience”) to close it and return home. The same experience opens directly at `http://127.0.0.1:8000/apps/hello-world/`. The prototype’s catalogue also accepts external HTTPS experiences that permit iframe embedding.
 
 On the home screen, use “Thème” to switch between “Catalogue”, “Téléphone” and “Bureau”. The phone theme follows [Piste A](docs/design/theme-proposals.md#02-téléphone-fictif), with a desktop handset frame and a full-width mobile layout. Bureau follows [Piste B](docs/design/theme-proposals.md#03-bureau-numérique), with a retro catalogue window on wide screens and a folder grid on mobile. The prototype remembers your choice when browser storage is available. Select “Défaut” in the same menu to clear your choice and return to the default Catalogue theme.
 

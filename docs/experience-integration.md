@@ -36,7 +36,7 @@ The fork and publication workflow below covers formal catalogue registration. Fo
 6. Replace any temporary URL with the stable production URL, verify it in the fork, then submit a pull request to the upstream launcher containing the catalogue addition. Keep unrelated launcher changes out of that PR. No experience source code is copied into the launcher repository.
 7. After review, merge and launcher publication, verify the experience in the actual production launcher, including its origin and embedding policies. Later experience updates at the same URL use the team's own deployment process.
 
-Local experience development alongside a local launcher is optional for faster integration iteration. It is never required for ordinary experience development. Localhost HTTP is allowed for local testing; published entries use HTTPS. Test on a genuinely different origin before acceptance.
+Local experience development alongside a local launcher is optional for faster integration iteration. It is never required for ordinary experience development. The prototype accepts same-origin HTTP catalogue entries for local testing and requires HTTPS for cross-origin catalogue entries. Cross-origin catalogue entries use the same iframe sandbox as [test entries](#local-experience-preview). Test on a genuinely different origin before acceptance.
 
 ## Catalogue and metadata contract
 

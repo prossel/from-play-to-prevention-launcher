@@ -1,5 +1,9 @@
 # Specification history
 
+## External catalogue entries 2026-12-14
+
+- Accepted cross-origin HTTPS entries in the prototype catalogue using the existing sandboxed launch path.
+
 ## Compact Nemo page controls 2026-12-14
 
 - Grouped Nemo’s page controls in one row of compact, warm-toned text buttons. The framed layout remains available through “Encadré”, and the active page layout no longer needs its own button.
