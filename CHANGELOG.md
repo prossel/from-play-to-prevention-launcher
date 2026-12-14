@@ -1,5 +1,9 @@
 # Specification history
 
+## Transparent Nemo favicon 2026-12-14
+
+- Removed the blue background from Nemo’s clownfish favicon.
+
 ## Launcher favicon discovery 2026-12-14
 
 - Displayed discovered icons on registered and test tiles in all three prototype themes. The launcher tries the metadata override, page icon links and the origin favicon in order, with a theme fallback when images are unavailable.
