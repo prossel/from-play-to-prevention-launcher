@@ -1,5 +1,9 @@
 # Specification history
 
+## Bureau app icon 2026-12-14
+
+- Replaced Bureau’s folder fallback with a retro application window icon with right-aligned title-bar buttons.
+
 ## Transparent Nemo favicon 2026-12-14
 
 - Removed the blue background from Nemo’s clownfish favicon.

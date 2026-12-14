@@ -145,17 +145,16 @@
 }
 
 .desktop-apps .launcher-app:not(.has-app-icon)::before {
+  box-sizing: border-box;
   inline-size: 2.75rem;
   block-size: 2rem;
+  border: 2px solid var(--desktop-ink);
+  border-radius: 3px;
   background:
-    linear-gradient(#ffe1a1 0 0) 0.25rem 0.3rem / 0.65rem 0.2rem no-repeat,
-    linear-gradient(90deg, #ffce68, #ffae47) 0.2rem 0.55rem / calc(100% - 0.4rem) calc(100% - 0.75rem) no-repeat,
-    var(--desktop-ink);
-  clip-path: polygon(
-    0 12%, 7% 12%, 7% 0, 38% 0, 38% 12%, 46% 12%, 46% 18%,
-    94% 18%, 94% 25%, 100% 25%, 100% 90%, 94% 90%, 94% 100%,
-    6% 100%, 6% 92%, 0 92%
-  );
+    radial-gradient(circle, var(--desktop-paper) 25%, transparent 34%) 63% 0 / 13% 30% no-repeat,
+    radial-gradient(circle, var(--desktop-paper) 25%, transparent 34%) 78% 0 / 13% 30% no-repeat,
+    radial-gradient(circle, var(--desktop-paper) 25%, transparent 34%) 93% 0 / 13% 30% no-repeat,
+    linear-gradient(var(--desktop-plum) 30%, var(--desktop-orange) 30%);
   content: "";
 }
 
@@ -230,8 +229,6 @@
   .desktop-apps .launcher-app:not(.has-app-icon)::before {
     inline-size: 1.75rem;
     block-size: 1.25rem;
-    background-size: 0.4rem 0.12rem, calc(100% - 0.4rem) calc(100% - 0.55rem), auto;
-    background-position: 0.2rem 0.18rem, 0.2rem 0.35rem, 0 0;
   }
 
   .desktop-apps .launcher-app::after {
