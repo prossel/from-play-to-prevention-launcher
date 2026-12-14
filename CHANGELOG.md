@@ -1,5 +1,13 @@
 # Specification history
 
+## Launcher favicon discovery 2026-12-14
+
+- Displayed discovered icons on registered and test tiles in all three prototype themes. The launcher tries the metadata override, page icon links and the origin favicon in order, with a theme fallback when images are unavailable.
+
+## Nemo favicon 2026-12-14
+
+- Added a clownfish favicon to Nemo’s standalone page.
+
 ## External catalogue entries 2026-12-14
 
 - Accepted cross-origin HTTPS entries in the prototype catalogue using the existing sandboxed launch path.

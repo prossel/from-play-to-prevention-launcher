@@ -144,7 +144,7 @@
   overflow-wrap: anywhere;
 }
 
-.desktop-apps .launcher-app::before {
+.desktop-apps .launcher-app:not(.has-app-icon)::before {
   inline-size: 2.75rem;
   block-size: 2rem;
   background:
@@ -222,7 +222,12 @@
     border-block-end: 0;
   }
 
-  .desktop-apps .launcher-app::before {
+  .desktop-apps .launcher-app-icon {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  .desktop-apps .launcher-app:not(.has-app-icon)::before {
     inline-size: 1.75rem;
     block-size: 1.25rem;
     background-size: 0.4rem 0.12rem, calc(100% - 0.4rem) calc(100% - 0.55rem), auto;

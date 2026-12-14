@@ -28,3 +28,24 @@
   inline-size: 100%;
   overflow-wrap: anywhere;
 }
+
+.catalogue-list .launcher-app {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.catalogue-list .launcher-app-icon,
+.catalogue-list .launcher-app:not(.has-app-icon)::before {
+  box-sizing: border-box;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.catalogue-list .launcher-app:not(.has-app-icon)::before {
+  border: 1px solid currentColor;
+  border-block-start-width: 0.35rem;
+  border-radius: 0.25rem;
+  content: "";
+}

@@ -35,6 +35,28 @@ function displayButtonsFor(layout) {
     `).join("");
 }
 
+function loadAppIcon(button, urls) {
+  const image = document.createElement("img");
+  image.className = "launcher-app-icon";
+  image.alt = "";
+  image.hidden = true;
+  image.referrerPolicy = "no-referrer";
+
+  let next = 0;
+  function tryNextIcon() {
+    if (next < urls.length) image.src = urls[next++];
+    else image.removeAttribute("src");
+  }
+
+  image.addEventListener("error", tryNextIcon);
+  image.addEventListener("load", () => {
+    image.hidden = false;
+    button.classList.add("has-app-icon");
+  });
+  button.prepend(image);
+  tryNextIcon();
+}
+
 export function mountTheme(root, homeMarkup, actions, selection) {
   const { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen, selectTheme, removePreview } = actions;
   root.innerHTML = `
@@ -158,7 +180,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
 
       let nextItem = list.firstElementChild;
       for (const app of apps) {
-        const { id, title, displayModes, url } = app;
+        const { id, title, displayModes, url, iconUrls } = app;
         let button = launchButtons.get(id);
         if (!button) {
           const item = document.createElement("li");
@@ -166,6 +188,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
           button.type = "button";
           button.className = "launcher-app";
           button.addEventListener("click", () => launch(id));
+          button.append(document.createElement("span"));
           item.append(button);
           launchButtons.set(id, button);
 
@@ -184,7 +207,9 @@ export function mountTheme(root, homeMarkup, actions, selection) {
             item.append(removeButton);
           }
         }
-        if (button.textContent !== title) button.textContent = title;
+        const label = button.lastElementChild;
+        if (label.textContent !== title) label.textContent = title;
+        if (iconUrls && !button.querySelector(".launcher-app-icon")) loadAppIcon(button, iconUrls);
         button.disabled = !displayModes;
         const item = button.parentElement;
         if (app.preview) {

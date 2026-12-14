@@ -197,6 +197,8 @@ async function discoverApp(app) {
   const metadata = await discoverMetadata(page?.url ?? app.url);
   app.title = metadata?.title || page?.title || app.title || app.id;
   app.displayModes = metadata?.displayModes ?? baselineDisplayModes;
+  app.iconUrls = [...new Set([metadata?.iconUrl, ...(page?.iconUrls ?? []),
+    new URL("/favicon.ico", app.url).href].filter(Boolean))];
 }
 
 function resolveEntry(entry, baseUrl) {
@@ -230,10 +232,18 @@ async function discoverPage(url) {
 
     const page = document.createElement("template");
     page.innerHTML = await response.text();
-    return { url: finalUrl, title: page.content.querySelector("title")?.textContent.trim() };
+    const baseUrl = resolveIconUrl(page.content.querySelector("base[href]")?.getAttribute("href"), finalUrl) ?? finalUrl;
+    const iconUrls = Array.from(page.content.querySelectorAll('link[rel~="icon" i][href]'), (link) =>
+      resolveIconUrl(link.getAttribute("href"), baseUrl));
+    return { url: finalUrl, title: page.content.querySelector("title")?.textContent.trim(), iconUrls };
   } catch {
     return null;
   }
+}
+
+function resolveIconUrl(value, baseUrl) {
+  if (typeof value !== "string" || !value.trim()) return undefined;
+  return resolveExperienceUrl(value, baseUrl)?.href;
 }
 
 async function fetchEntryPage(url) {
@@ -273,6 +283,7 @@ async function discoverMetadata(url) {
       modes.every((mode) => displayModes.includes(mode)) && new Set(modes).size === modes.length;
     return {
       title: typeof metadata.title === "string" ? metadata.title.trim() : "",
+      iconUrl: resolveIconUrl(metadata.icon, response.url),
       displayModes: validModes ? modes : baselineDisplayModes
     };
   } catch {

@@ -84,7 +84,7 @@
   overflow-wrap: anywhere;
 }
 
-.phone-apps .launcher-app::before {
+.phone-apps .launcher-app:not(.has-app-icon)::before {
   content: "";
   inline-size: 0.75rem;
   block-size: 0.75rem;

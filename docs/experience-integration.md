@@ -40,7 +40,7 @@ Local experience development alongside a local launcher is optional for faster i
 
 ## Catalogue and metadata contract
 
-Folder-URL registration and optional metadata replace the earlier mandatory metadata-endpoint design. The following JSON field names and discovery convention are proposed version 1 schema details; no runtime or schema files are implemented.
+Folder-URL registration and optional metadata replace the earlier mandatory metadata-endpoint design. The following JSON fields and discovery conventions define the proposed version 1 contract.
 
 ### Launcher catalogue
 
@@ -66,7 +66,7 @@ Array order sets initial icon order. Resolve relative URLs against the fetched c
 
 Resolve the display name in this order: non-empty optional metadata `title`, non-empty HTML `<title>`, then the catalogue `id` as a temporary fallback label. Use the resolved name for both the home entry and the accessible iframe title. Preserve supplied titles exactly; do not translate or turn an ID into an invented title. Reviewers must check that the page title or override matches the intended experience name.
 
-Resolve the launcher icon in this order: usable optional metadata `icon`, usable HTML `<link rel="icon">` candidate, the experience origin's `/favicon.ico`, then the launcher's generic fallback icon. Try the next source if an image cannot load. The root favicon is host-wide, not relative to the experience folder; repository sites sharing a hostname may need a page icon link or JSON override for a distinct icon. Candidate selection details for multiple sizes, types and media remain proposed implementation work. See [MDN's icon-link documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#icon).
+Resolve the launcher icon in this order: usable optional metadata `icon`, usable HTML `<link rel="icon">` candidate, the experience origin's `/favicon.ico`, then the launcher's generic fallback icon. Try the next source if an image cannot load. The root favicon applies across its host. Repository sites sharing a hostname can supply a page icon link or JSON override for a distinct icon. In the prototype, registered and test tiles show the theme's fallback icon while images load. The prototype tries page icon links in document order. Selection based on size, type and media remains open. See [MDN's icon-link documentation](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/rel#icon).
 
 Read the published HTML as data without executing its scripts or mounting hidden experiences. Extract only title text and icon links; do not insert fetched markup into the launcher. Resolve relative icon links against the final page response URL, accounting for a valid HTML base URL, and validate resulting URLs before use. Page scripts that change the title or icon after startup are not part of static discovery. Supply static head tags or optional JSON for reliable presentation.
 
