@@ -1,0 +1,29 @@
+diff --git a/js/game.js b/js/game.js
+index a59a688..8284d4f 100644
+--- a/js/game.js
++++ b/js/game.js
+@@ -1346,6 +1346,10 @@
+     s.stylus.ty = p.y;
+   }
+   function listen() {
++    // Keep canvas drags in the game while allowing embedded taps in Safari.
++    view.addEventListener("touchmove", (event) => {
++      if (event.cancelable) event.preventDefault();
++    }, { passive: false });
+     const onPanel = (e) => e.target instanceof Element && e.target.closest("#dev"); // dev mode handles its own input
+     addEventListener("pointermove", (e) => { if (!onPanel(e)) aim(at(e)); });
+     addEventListener("pointerdown", (e) => {
+diff --git a/style.css b/style.css
+index 261fc27..5b875be 100644
+--- a/style.css
++++ b/style.css
+@@ -10,7 +10,8 @@ canvas {
+   inset: 0;
+   width: 100%;
+   height: 100%;
+-  touch-action: none;
++  /* Allow pinch zoom without handing single-finger canvas drags to the page. */
++  touch-action: pinch-zoom;
+   user-select: none;
+   -webkit-user-select: none;
+   -webkit-tap-highlight-color: transparent;

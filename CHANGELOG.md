@@ -1,5 +1,9 @@
 # Specification history
 
+## Without a Trace touch input 2026-12-15
+
+- Prepared a [game-side input patch](integration-assets/without-a-trace/ios-canvas-touch.patch) for the separate Without a Trace repository. On iOS Safari, `touch-action: pinch-zoom` and a canvas touch-move handler let native taps and swipes reach the game without panning the launcher viewport.
+
 ## Feed title bar controls 2026-12-15
 
 - Reveal the theme selector and edit button on title-bar hover, tap or keyboard activation.
