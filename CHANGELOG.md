@@ -1,5 +1,9 @@
 # Specification history
 
+## Feed scroll snapping 2026-12-15
+
+- Center Feed cards when scrolling settles after a swipe, mouse wheel scroll or mouse drag.
+
 ## Feed theme label 2026-12-15
 
 - Capitalized “Feed” in the theme menu.

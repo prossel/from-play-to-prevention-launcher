@@ -9,7 +9,7 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 | Audience | French-speaking young people aged 12-16, within From Play to Prevention. |
 | Languages | English development and technical documentation; French product controls and content. Preserve supplied experience titles. |
 | Presentation | Modular themes; phone is optional. No graphic identity selected. |
-| Feed theme | Use “Feed” as the local prototype’s default theme, with vertically scrollable portrait launch cards. See [launcher acceptance checks](specification.md#launcher-acceptance-checks). |
+| Feed theme | Use “Feed” as the local prototype’s default theme, with portrait launch cards that snap to the vertical center of the scroll area. See [launcher acceptance checks](specification.md#launcher-acceptance-checks). |
 | Feed reactions and sharing | Put the title at the top of each card and the like and share controls at the bottom. Keep the reversible like and both counters in the browser for the prototype, starting each counter at a random value from 10 to 100. Shared links open the target card in the feed. See [feed cards and sharing](specification.md#feed-cards-and-sharing). |
 | Devices | Responsive mobile and desktop use. |
 | Home screen installation | Provide a standalone web app manifest and an install control with browser-specific guidance when an in-page prompt is unavailable. See [PWA, viewport and fullscreen](specification.md#pwa-viewport-and-fullscreen). |

@@ -82,7 +82,12 @@
   container-type: size;
   overflow: auto;
   overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
   user-select: none;
+}
+
+.feed-scroll.is-dragging {
+  scroll-snap-type: none;
 }
 
 .feed-scroll.is-dragging,
@@ -98,12 +103,14 @@
   inline-size: min(calc(100% - 1.5rem), clamp(12rem, calc((100cqh - 8rem) * 0.5625), 23rem));
   margin: 0 auto;
   padding: 1rem 0 2rem;
+  /* Leave room for the first and last cards to reach the center. */
+  padding-block: 50cqh;
   list-style: none;
 }
 
 .feed-list > li {
   min-inline-size: 0;
-  scroll-margin-block-start: 1rem;
+  scroll-snap-align: center;
   border: 1px solid var(--launcher-button-border);
   border-radius: 1rem;
   background: var(--launcher-button-background);
