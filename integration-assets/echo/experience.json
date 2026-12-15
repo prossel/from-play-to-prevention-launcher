@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "Echo",
+  "description": "En 2041, Echo est le premier élève holographique à rejoindre ta classe. Tes réponses, tes messages et tes réactions changent Echo et sa fleur.",
+  "icon": "./icon.png",
+  "previewImage": "./preview.webp",
+  "language": "fr"
+}

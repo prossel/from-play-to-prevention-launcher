@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "title": "The Secret of St Christophe",
+  "description": "Feuillette un carnet qui prend la forme d’un réseau social. Lis les messages et les commentaires du groupe pour découvrir ce qui se dit sur Thérèse.",
+  "icon": "./icon.png",
+  "previewImage": "./preview.webp",
+  "language": "en"
+}

@@ -1,5 +1,9 @@
 # Specification history
 
+## Experience integration assets 2026-12-15
+
+- Prepared version 1 metadata, square icons and portrait Feed covers for five external experiences. The handoff lists the published entry directories for the experience teams.
+
 ## Feed scroll loop 2026-12-15
 
 - Wrap Feed scrolling from the last card to the first and from the first to the last.
