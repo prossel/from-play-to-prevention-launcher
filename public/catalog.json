@@ -19,18 +19,6 @@
     {
       "id": "without-a-trace",
       "url": "https://moritzkoenig-mmd.github.io/Without-A-Trace/"
-    },
-    {
-      "id": "hello-world",
-      "url": "./apps/hello-world/"
-    },
-    {
-      "id": "nemo",
-      "url": "./apps/nemo/"
-    },
-    {
-      "id": "parallel-group-chat",
-      "url": "https://prossel.github.io/The-Parallel-Group-Chat/The_Parallel_Group_Chat.html"
     }
   ]
 }
