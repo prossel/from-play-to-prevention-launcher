@@ -27,6 +27,10 @@
     {
       "id": "nemo",
       "url": "./apps/nemo/"
+    },
+    {
+      "id": "parallel-group-chat",
+      "url": "https://prossel.github.io/The-Parallel-Group-Chat/The_Parallel_Group_Chat.html"
     }
   ]
 }
