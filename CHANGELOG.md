@@ -1,5 +1,9 @@
 # Specification history
 
+## Feed scroll loop 2026-12-15
+
+- Wrap Feed scrolling from the last card to the first and from the first to the last.
+
 ## Feed scroll snapping 2026-12-15
 
 - Center Feed cards when scrolling settles after a swipe, mouse wheel scroll or mouse drag.

@@ -137,7 +137,59 @@ function renderFeedActions(item, app) {
   item.append(footer);
 }
 
-function enableMouseDrag(scroller) {
+function enableScrollLoop(scroller) {
+  const list = scroller.querySelector(".launcher-list");
+  const before = list.previousElementSibling;
+  const after = list.nextElementSibling;
+  before.classList.add("launcher-list");
+  after.classList.add("launcher-list");
+
+  function syncCopies() {
+    const cards = [...list.children];
+    const repeatedCards = cards.length > 1 ? cards : [];
+    const top = list.getBoundingClientRect().top;
+    scroller.classList.add("is-repositioning");
+    for (const copy of [before, after]) {
+      copy.classList.toggle("is-editing", list.classList.contains("is-editing"));
+      copy.replaceChildren(...repeatedCards.map((card) => card.cloneNode(true)));
+    }
+    scroller.scrollTop += list.getBoundingClientRect().top - top;
+    scroller.classList.remove("is-repositioning");
+  }
+
+  // Keep the visual copies in sync with artwork, card actions and test entries.
+  new MutationObserver(syncCopies).observe(list, {
+    childList: true,
+    subtree: true,
+    attributes: true
+  });
+
+  let settleTimer;
+  function wrapScroll() {
+    clearTimeout(settleTimer);
+    if (!before.firstElementChild || !scroller.clientHeight ||
+        scroller.classList.contains("is-dragging")) return;
+
+    const bounds = list.getBoundingClientRect();
+    const center = scroller.getBoundingClientRect().top + scroller.clientHeight / 2;
+    if (center >= bounds.top && center <= bounds.bottom) return;
+
+    const copy = center < bounds.top ? before : after;
+    // Move by one catalogue length, preserving the visible offset within the card.
+    scroller.scrollTop += bounds.top - copy.getBoundingClientRect().top;
+  }
+
+  function scheduleWrap() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(wrapScroll, 150);
+  }
+
+  if ("onscrollend" in scroller) scroller.addEventListener("scrollend", wrapScroll);
+  else scroller.addEventListener("scroll", scheduleWrap);
+  return scheduleWrap;
+}
+
+function enableMouseDrag(scroller, scheduleWrap) {
   let drag;
   let suppressClick = false;
 
@@ -165,7 +217,10 @@ function enableMouseDrag(scroller) {
     if (event.pointerId !== drag?.id) return;
     if (event.type === "pointerleave" && scroller.hasPointerCapture(event.pointerId)) return;
     drag = undefined;
-    scroller.classList.remove("is-dragging");
+    if (scroller.classList.contains("is-dragging")) {
+      scroller.classList.remove("is-dragging");
+      scheduleWrap();
+    }
   }
 
   for (const type of ["pointerup", "pointercancel", "pointerleave", "lostpointercapture"]) {
@@ -191,11 +246,16 @@ export default {
           <p class="launcher-status" role="status">Chargement…</p>
         </header>
         <div class="feed-scroll">
-          <ul class="feed-list launcher-list" aria-label="Expériences"></ul>
+          <div class="feed-track">
+            <ul class="feed-list" aria-hidden="true" inert></ul>
+            <ul class="feed-list launcher-list" aria-label="Expériences"></ul>
+            <ul class="feed-list" aria-hidden="true" inert></ul>
+          </div>
         </div>
       </main>
     `, actions, selection, renderFeedArtwork, renderFeedActions);
-    enableMouseDrag(root.querySelector(".feed-scroll"));
+    const scroller = root.querySelector(".feed-scroll");
+    enableMouseDrag(scroller, enableScrollLoop(scroller));
     return view;
   }
 };

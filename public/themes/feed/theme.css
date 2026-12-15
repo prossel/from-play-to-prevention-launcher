@@ -81,12 +81,14 @@
 .feed-scroll {
   container-type: size;
   overflow: auto;
+  overflow-anchor: none;
   overscroll-behavior-y: contain;
   scroll-snap-type: y mandatory;
   user-select: none;
 }
 
-.feed-scroll.is-dragging {
+.feed-scroll.is-dragging,
+.feed-scroll.is-repositioning {
   scroll-snap-type: none;
 }
 
@@ -95,17 +97,26 @@
   cursor: grabbing;
 }
 
-.feed-list {
+.feed-track {
   display: grid;
   gap: 1.25rem;
+  padding-block: 1rem 2rem;
+  padding-block: 50cqh;
+}
+
+.feed-list {
+  display: grid;
+  gap: inherit;
   inline-size: min(calc(100% - 1.5rem), clamp(13rem, 43vh, 23rem));
   inline-size: min(calc(100% - 1.5rem), clamp(13rem, 43dvh, 23rem));
   inline-size: min(calc(100% - 1.5rem), clamp(12rem, calc((100cqh - 8rem) * 0.5625), 23rem));
   margin: 0 auto;
-  padding: 1rem 0 2rem;
-  /* Leave room for the first and last cards to reach the center. */
-  padding-block: 50cqh;
+  padding: 0;
   list-style: none;
+}
+
+.feed-list[inert]:empty {
+  display: none;
 }
 
 .feed-list > li {
