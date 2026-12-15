@@ -130,7 +130,7 @@ export function createDisplayController(root, report) {
   return {
     start(experienceModes, themeModes) {
       const commonModes = experienceModes.filter((mode) => themeModes.includes(mode));
-      const layout = displayModes.slice(0, 2).find((mode) => themeModes.includes(mode));
+      const layout = ["page", "theme"].find((mode) => themeModes.includes(mode));
       if (!layout) return null;
       active = { experienceModes, themeModes, commonModes, layout, lastRequestedMode: layout };
       return layout;

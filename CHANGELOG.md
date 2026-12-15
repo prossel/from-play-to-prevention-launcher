@@ -1,5 +1,9 @@
 # Specification history
 
+## Default display mode 2026-12-15
+
+- Experiences now launch in page mode when the active theme supports it, with the framed theme layout as the fallback.
+
 ## Feed theme 2026-12-15
 
 - Added “feed”, a vertically scrollable theme with titled portrait covers for registered and test experiences. It supports touch swipes, mouse wheel and mouse drag, and launches experiences from the cards.

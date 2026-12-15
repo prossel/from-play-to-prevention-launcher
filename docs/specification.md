@@ -153,7 +153,7 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Tester adds a preview on a hosted launcher | The test tile appears in that browser profile for the launcher’s origin and survives refresh. A fresh profile sees only the published catalogue. |
 | App with no integration code | The active theme can offer page and fullscreen. Browser Back leaves page without restarting the experience. |
 | Theme and experience advertise different support | Theme controls follow theme and browser availability. Experience controls also follow the experience declaration. |
-| Launch with an available non-fullscreen layout | Start in the theme’s `theme` layout, otherwise `page` |
+| Launch with an available non-fullscreen layout | Start in `page` when the active theme supports it, with `theme` as the fallback |
 | Theme button changes mode | Core validates it; theme and experience receive the same effective state |
 | Experience requests a mode outside the intersection | Error reported; effective mode preserved |
 | Theme supplies no non-fullscreen layout | Launch blocked with French feedback and a compatible-theme option where available |
@@ -190,7 +190,7 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Cross-origin HTML discovery is blocked by CORS | Launch remains usable; readable JSON overrides or ID/root-favicon fallbacks provide presentation |
 | Entry URL redirects to a readable page on its own origin | Discover the final page title and look for metadata beside that page. For a directory redirect blocked by CORS, try the trailing-slash URL directly. |
 | Optional metadata supplies a title or icon | Valid values override page-derived presentation without changing catalogue ID or launch URL |
-| Published folder URL is registered without metadata or messaging | URL is opened directly in the iframe in the theme’s initial layout |
+| Published folder URL is registered without metadata or messaging | URL opens directly in the iframe using the [initial display rules](api.md#supported-modes-and-launcher-mediation) |
 | Experience launch starts in `theme` | Non-blocking “Chargement…” shown with the close control available |
 | Active experience sends a valid `experience.ready` | Loading indicator clears |
 | No ready signal arrives | Indicator clears after a short delay without declaring success or failure; iframe remains running |

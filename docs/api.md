@@ -81,7 +81,7 @@ availableModes = activeTheme.displayModes filtered by current browser support an
 
 Needing user activation does not remove `fullscreen` from available modes: it changes how the request is fulfilled. A known lack of Fullscreen API support or a policy restriction makes that control unavailable. Unexpected runtime rejection still requires a reported fallback.
 
-Launch requires a non-fullscreen layout supported by the active theme. Start in `theme` when supported, otherwise `page`. If the theme supplies neither, keep the launcher home available, show French incompatibility feedback and offer an installed theme with a usable launch layout if one exists.
+Launch requires a non-fullscreen layout supported by the active theme. Start in `page` when supported, otherwise `theme`. If the theme supplies neither, keep the launcher home available, show French incompatibility feedback and offer an installed theme with a usable launch layout if one exists.
 
 Both callers use the core's display manager:
 

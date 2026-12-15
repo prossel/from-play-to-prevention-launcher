@@ -33,7 +33,7 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 | Page close | The launcher overlays a close button by default. An experience can hide it once its own close control works. See the [API](api.md#page-close-button). |
 | Page display controls | An experience can replace the launcher’s overlay display controls in page mode once its own controls work. See the [API](api.md#page-display-controls). |
 | Display support | Theme controls are available according to the theme and browser. An experience’s optional declaration only governs its own requests. A policy for experiences that need to forbid modes is deferred. |
-| Initial display | Start in the theme’s `theme` layout, otherwise its `page` layout. See [API](api.md#supported-modes-and-launcher-mediation). |
+| Initial display | Start in `page` when the active theme supports it, with `theme` as the fallback. See [API](api.md#supported-modes-and-launcher-mediation). |
 | Fullscreen scope | In version 1, the launcher offers native fullscreen during play. Returning home closes the experience immediately and ends fullscreen entered for it. See [API](api.md#fullscreen-transitions-and-restoration). |
 | Fullscreen fallback | If fullscreen entry fails, use the theme’s `page` layout when supported, otherwise `theme`. Leaving fullscreen restores the previous layout. See [API](api.md#fullscreen-transitions-and-restoration). |
 | Fullscreen request arbitration | A newer valid request from either caller supersedes pending fullscreen. Invalid requests leave it pending. The core reconciles late browser results with the current session and reports the effective mode. See [API](api.md#fullscreen-request-arbitration). |
