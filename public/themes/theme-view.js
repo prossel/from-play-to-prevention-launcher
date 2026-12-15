@@ -35,29 +35,35 @@ function displayButtonsFor(layout) {
     `).join("");
 }
 
-function loadAppIcon(button, urls) {
-  const image = document.createElement("img");
+function renderAppIcon(button, { iconUrls }) {
+  const image = loadArtwork(iconUrls, () => button.classList.add("has-app-icon"));
   image.className = "launcher-app-icon";
+  button.prepend(image);
+}
+
+export function loadArtwork(urls, onLoad) {
+  const image = document.createElement("img");
   image.alt = "";
   image.hidden = true;
+  image.draggable = false;
   image.referrerPolicy = "no-referrer";
 
   let next = 0;
-  function tryNextIcon() {
+  function tryNextImage() {
     if (next < urls.length) image.src = urls[next++];
     else image.removeAttribute("src");
   }
 
-  image.addEventListener("error", tryNextIcon);
+  image.addEventListener("error", tryNextImage);
   image.addEventListener("load", () => {
     image.hidden = false;
-    button.classList.add("has-app-icon");
+    onLoad(urls[next - 1]);
   });
-  button.prepend(image);
-  tryNextIcon();
+  tryNextImage();
+  return image;
 }
 
-export function mountTheme(root, homeMarkup, actions, selection) {
+export function mountTheme(root, homeMarkup, actions, selection, renderArtwork = renderAppIcon) {
   const { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen, selectTheme, removePreview } = actions;
   root.innerHTML = `
     ${homeMarkup}
@@ -180,7 +186,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
 
       let nextItem = list.firstElementChild;
       for (const app of apps) {
-        const { id, title, displayModes, url, iconUrls } = app;
+        const { id, title, displayModes, url } = app;
         let button = launchButtons.get(id);
         if (!button) {
           const item = document.createElement("li");
@@ -209,7 +215,7 @@ export function mountTheme(root, homeMarkup, actions, selection) {
         }
         const label = button.lastElementChild;
         if (label.textContent !== title) label.textContent = title;
-        if (iconUrls && !button.querySelector(".launcher-app-icon")) loadAppIcon(button, iconUrls);
+        if (app.iconUrls && button.childElementCount === 1) renderArtwork(button, app);
         button.disabled = !displayModes;
         const item = button.parentElement;
         if (app.preview) {

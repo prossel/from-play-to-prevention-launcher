@@ -60,6 +60,8 @@ In this optional theme, the phone is the interaction area. The surrounding page 
 
 Use the configured default theme unless automatic selection is enabled. Automatic selection uses the configured viewport mapping, falling back to the default when no valid mapping is available.
 
+The local prototype defaults to “feed”.
+
 When manual selection is allowed, remember the player's chosen theme on that device for later visits. A valid saved choice takes precedence over automatic selection. Offer “Défaut” in the theme menu to clear that preference and return to configured selection. Use automatic selection when enabled and the configured default otherwise.
 
 If preference storage is unavailable or the chosen theme is no longer available, fall back to configured selection. Validate choices against the installed and enabled themes. These rules do not choose a storage technology, initial theme or viewport breakpoint.
@@ -182,6 +184,8 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Experience exits after requesting fullscreen | Home opens immediately. Pending activation is cleared and fullscreen entered for the experience is ended, including late native entry |
 | Optional metadata is missing, invalid, unsupported or blocked by CORS | Registered experience remains launchable with baseline defaults; other experiences remain usable |
 | Icon override is absent or unavailable | Try page icon links, then origin `/favicon.ico`, then the launcher fallback icon |
+| Player selects “feed” | All experiences appear in catalogue order as vertically stacked portrait covers with titles. Touch swipe, mouse wheel and mouse drag scroll the feed. Tap, click or keyboard activation launches the selected experience. Dragging a card scrolls without launching it. |
+| Feed preview artwork is missing or fails to load | Use the [metadata and artwork fallback rules](experience-integration.md#optional-level-1-metadata-without-messaging). The card remains launchable. |
 | No title override is supplied | Use the readable HTML page title, otherwise the ID as a fallback label |
 | Cross-origin HTML discovery is blocked by CORS | Launch remains usable; readable JSON overrides or ID/root-favicon fallbacks provide presentation |
 | Entry URL redirects to a readable page on its own origin | Discover the final page title and look for metadata beside that page. For a directory redirect blocked by CORS, try the trailing-slash URL directly. |

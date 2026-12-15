@@ -60,7 +60,7 @@ Folder-URL registration and optional metadata replace the earlier mandatory meta
 | `id` | Required in catalogue | Stable English identifier, unique across the catalogue |
 | `url` | Required in catalogue | Published folder URL ending in `/`, or explicit entry page URL |
 
-Array order sets initial icon order. Resolve relative URLs against the fetched catalogue URL. A built-in entry can use a URL such as `./apps/notes/` with the same contract. The catalogue contains only `id` and `url`; names, icons and descriptions belong to the experience page or optional metadata. Do not infer titles or content from IDs. The published catalogue contains approved entries, and the launcher can also display [test entries saved in the current browser](#local-experience-preview). Validate entries, reject duplicate IDs and invalid deployment URLs, and render text as text rather than HTML.
+Array order sets the order of experiences. Resolve relative URLs against the fetched catalogue URL. A built-in entry can use a URL such as `./apps/notes/` with the same contract. The catalogue contains only `id` and `url`; presentation details belong to the experience page or optional metadata. Do not infer titles or content from IDs. The published catalogue contains approved entries, and the launcher can also display [test entries saved in the current browser](#local-experience-preview). Validate entries, reject duplicate IDs and invalid deployment URLs, and render text as text rather than HTML.
 
 ### Automatic name and icon discovery
 
@@ -78,7 +78,7 @@ Discovery is best effort and must not block baseline launching indefinitely. Nam
 
 ### Optional level 1: metadata without messaging
 
-Publish `experience.json` alongside the entry page to override its display title or icon, or supply a description or explicit display support. Discovery resolves `./experience.json` against the final same-origin page URL when available and uses the supplied launch URL as the fallback base. Register the final stable launch URL for an experience that redirects to another origin.
+Publish `experience.json` alongside the entry page to override its display title or icon, or supply a preview image, a description or explicit display support. Discovery resolves `./experience.json` against the final same-origin page URL when available and uses the supplied launch URL as the fallback base. Register the final stable launch URL for an experience that redirects to another origin.
 
 ```json
 {
@@ -86,6 +86,7 @@ Publish `experience.json` alongside the entry page to override its display title
   "title": "Le groupe parallèle",
   "description": "Description française fournie par l’équipe.",
   "icon": "./icon.png",
+  "previewImage": "./preview.webp",
   "language": "fr",
   "version": "1.0.0",
   "displayModes": ["theme", "page", "fullscreen"]
@@ -100,11 +101,14 @@ The description above is a placeholder, not a supplied summary of any named expe
 | `title` | Optional | Display-name override; preserve the supplied experience title exactly, including English titles |
 | `description` | Optional | Short French summary supplied by the team |
 | `icon` | Optional | Relative or absolute URL to a square icon; SVG or PNG recommended |
+| `previewImage` | Optional | Relative or absolute HTTP or HTTPS URL to artwork for the Feed theme. Use a 9:16 portrait image to fit the cover without cropping. |
 | `language` | Optional | Content language; defaults to `fr` |
 | `version` | Optional | Team-managed release label; does not itself invalidate caches |
 | `displayModes` | Optional | Modes the experience requests itself. Use unique values from `theme`, `page`, `fullscreen`. Omitted defaults to `["theme"]` for experience requests. |
 
-Stable identity and launch URL stay in the catalogue; metadata `title` overrides the HTML page title. Resolve the icon URL against the metadata document's final response URL using URL resolution, not string concatenation. Avoid leading `/` for repository-relative assets. Explicit display declarations must match tested support. Page mode supplies a [launcher close button](api.md#page-close-button) by default.
+Stable identity and launch URL stay in the catalogue; metadata `title` overrides the HTML page title. Resolve icon and preview image URLs against the metadata document's final response URL. Avoid leading `/` for repository-relative assets. Explicit display declarations must match tested support. Page mode supplies a [launcher close button](api.md#page-close-button) by default.
+
+Feed uses the preview image when it loads, then a portrait frame with the first usable [discovered icon](#automatic-name-and-icon-discovery), then a generic portrait cover if all image sources are unavailable. Every card displays the resolved title.
 
 Missing metadata, CORS failure, invalid JSON or an unsupported metadata version must not block the baseline catalogue entry. Retain available page-derived presentation and baseline display defaults, and report unusable optional metadata to maintainers. If an override icon fails, continue through the [icon fallback order](#automatic-name-and-icon-discovery). Optional metadata discovery must not hold the catalogue or baseline launch indefinitely; the exact bounded fetch policy remains open. Resolve declarations before launch and keep them fixed for that running session; late metadata applies only to a later launch.
 
@@ -133,7 +137,7 @@ No `capabilities.immersive` flag is required. Do not wait for a launcher connect
 | Open the experience URL in an iframe | No CORS header is required merely for embedding; hosting policies must permit framing |
 | Launcher reads another origin’s HTML to discover title and icon links | HTML response needs an appropriate `Access-Control-Allow-Origin` header |
 | Launcher fetches optional `experience.json` from another origin | JSON response needs an appropriate `Access-Control-Allow-Origin` header |
-| Launcher displays an icon using a normal image element | Normally no CORS header needed just to display it; image hosting and launcher policies must permit loading |
+| Launcher displays an icon or preview image | Normally no CORS header needed just to display it; image hosting and launcher policies must permit loading |
 | Experience exchanges `postMessage` messages with launcher | No CORS header required; validate sender window, exact origin and session |
 | Experience fetches its own APIs or third-party assets | Follow those services' access rules independently of launcher integration |
 

@@ -1,6 +1,6 @@
 # Launcher architecture
 
-The local prototype is served directly from `public/`. The launcher core in `public/launcher.js` mounts Catalogue, Téléphone or Bureau from `public/themes/`. The themes share the prototype's display controls and experience mount in `public/themes/theme-view.js`. The tree below proposes a production source layout. The production technology stack remains open.
+The local prototype is served directly from `public/`. The launcher core in `public/launcher.js` mounts Catalogue, Téléphone, Bureau or “feed” from `public/themes/`. The themes share the prototype's display controls and experience mount in `public/themes/theme-view.js`. The tree below proposes a production source layout. The production technology stack remains open.
 
 ## Architecture and responsibilities
 
@@ -12,7 +12,7 @@ The local prototype is served directly from `public/`. The launcher core in `pub
 | Independent experiences | Self-contained games or interactive pages | Each team's repository and published site |
 | Catalogue | Only stable ID and published folder or page launch URL | Launcher repository |
 | Page discovery | Best-effort HTML title and favicon discovery; safe fallbacks when unreadable | Published experience page |
-| Optional application metadata | Display-title/icon overrides, French description and display support; baseline integration works without it | Optionally published alongside each application |
+| Optional application metadata | Display-title and icon overrides, preview artwork, French description and display support; baseline integration works without it | Optionally published alongside each application |
 | Optional PWA layer | Installation and shell caching | Launcher origin |
 
 Built-in tools can be repurposed for narrative or playful prevention activities. A gallery may contain fictional images; notes may reveal a story; a camera-like interface may offer a simulated activity. Real hardware access is not required by the concept.

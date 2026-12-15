@@ -1,5 +1,11 @@
 # Specification history
 
+## Feed theme 2026-12-15
+
+- Added “feed”, a vertically scrollable theme with titled portrait covers for registered and test experiences. It supports touch swipes, mouse wheel and mouse drag, and launches experiences from the cards.
+- Made “feed” the prototype’s default theme. A valid saved theme choice still takes precedence.
+- Added the optional `previewImage` field to `experience.json`. Feed falls back to an icon in a portrait frame, then to a generic cover.
+
 ## Bureau app icon 2026-12-14
 
 - Replaced Bureau’s folder fallback with a retro application window icon with right-aligned title-bar buttons.

@@ -9,6 +9,7 @@ Baseline consolidated on 24 November 2026. These decisions describe the discussi
 | Audience | French-speaking young people aged 12-16, within From Play to Prevention. |
 | Languages | English development and technical documentation; French product controls and content. Preserve supplied experience titles. |
 | Presentation | Modular themes; phone is optional. No graphic identity selected. |
+| Feed theme | Use “feed” as the local prototype’s default theme, with vertically scrollable portrait launch cards. See [launcher acceptance checks](specification.md#launcher-acceptance-checks). |
 | Devices | Responsive mobile and desktop use. |
 | Theme choice | Use the configured default unless automatic selection is enabled; a valid saved manual choice takes precedence when manual selection is allowed. See [theme preferences](specification.md#theme-preferences). |
 | Theme preference | Remember manual choices on the device. “Défaut” in the theme menu clears the preference. Unavailable storage or an unavailable choice falls back to configured selection. |

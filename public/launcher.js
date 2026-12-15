@@ -1,13 +1,14 @@
 import catalogueTheme from "./themes/catalogue/theme.js";
 import phoneTheme from "./themes/phone/theme.js";
 import desktopTheme from "./themes/desktop/theme.js";
+import feedTheme from "./themes/feed/theme.js";
 import { createDisplayController, displayModes } from "./display.js";
 
 const catalogueUrl = new URL("./catalog.json", import.meta.url);
 const channel = "from-play-to-prevention";
 const protocolVersion = 1;
 const baselineDisplayModes = ["theme"];
-const themes = [catalogueTheme, phoneTheme, desktopTheme];
+const themes = [catalogueTheme, phoneTheme, desktopTheme, feedTheme];
 const preferenceKey = "launcher.theme";
 const previewKey = "launcher.previewUrl";
 const themeById = new Map(themes.map((theme) => [theme.id, theme]));
@@ -155,7 +156,7 @@ function selectTheme(id) {
 }
 
 function mountSelectedTheme() {
-  theme = preferredTheme ?? catalogueTheme;
+  theme = preferredTheme ?? feedTheme;
   root.className = `${theme.id}-theme`;
   view = theme.mount(root, actions, {
     themes,
@@ -197,6 +198,7 @@ async function discoverApp(app) {
   const metadata = await discoverMetadata(page?.url ?? app.url);
   app.title = metadata?.title || page?.title || app.title || app.id;
   app.displayModes = metadata?.displayModes ?? baselineDisplayModes;
+  app.previewImageUrl = metadata?.previewImageUrl;
   app.iconUrls = [...new Set([metadata?.iconUrl, ...(page?.iconUrls ?? []),
     new URL("/favicon.ico", app.url).href].filter(Boolean))];
 }
@@ -232,17 +234,16 @@ async function discoverPage(url) {
 
     const page = document.createElement("template");
     page.innerHTML = await response.text();
-    const baseUrl = resolveIconUrl(page.content.querySelector("base[href]")?.getAttribute("href"), finalUrl) ?? finalUrl;
+    const baseUrl = resolvePresentationUrl(page.content.querySelector("base[href]")?.getAttribute("href"), finalUrl) ?? finalUrl;
     const iconUrls = Array.from(page.content.querySelectorAll('link[rel~="icon" i][href]'), (link) =>
-      resolveIconUrl(link.getAttribute("href"), baseUrl));
+      resolvePresentationUrl(link.getAttribute("href"), baseUrl));
     return { url: finalUrl, title: page.content.querySelector("title")?.textContent.trim(), iconUrls };
   } catch {
     return null;
   }
 }
 
-function resolveIconUrl(value, baseUrl) {
-  if (typeof value !== "string" || !value.trim()) return undefined;
+function resolvePresentationUrl(value, baseUrl) {
   return resolveExperienceUrl(value, baseUrl)?.href;
 }
 
@@ -283,7 +284,8 @@ async function discoverMetadata(url) {
       modes.every((mode) => displayModes.includes(mode)) && new Set(modes).size === modes.length;
     return {
       title: typeof metadata.title === "string" ? metadata.title.trim() : "",
-      iconUrl: resolveIconUrl(metadata.icon, response.url),
+      iconUrl: resolvePresentationUrl(metadata.icon, response.url),
+      previewImageUrl: resolvePresentationUrl(metadata.previewImage, response.url),
       displayModes: validModes ? modes : baselineDisplayModes
     };
   } catch {

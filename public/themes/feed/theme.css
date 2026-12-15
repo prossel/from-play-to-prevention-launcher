@@ -1,0 +1,192 @@
+#launcher.feed-theme {
+  --launcher-background: #141522;
+  --launcher-text: #f8f6ff;
+  --launcher-button-text: #f8f6ff;
+  --launcher-button-border: #625b7c;
+  --launcher-button-background: #25243a;
+  --launcher-button-hover: #393550;
+  --launcher-button-active: #4e3a75;
+  --launcher-close-background: #25243a;
+  --launcher-focus: #d2b1ff;
+}
+
+.feed-home {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  block-size: 100vh;
+  block-size: 100dvh;
+}
+
+.feed-header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  inline-size: min(100%, 42rem);
+  margin-inline: auto;
+  padding: 0.75rem;
+  border-block-end: 1px solid var(--launcher-button-border);
+}
+
+.feed-header h1 {
+  margin: 0;
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.feed-header .launcher-theme-picker,
+.feed-header .launcher-preview {
+  margin: 0;
+}
+
+#launcher .feed-header select {
+  padding-inline: 0.35rem;
+}
+
+.feed-header .launcher-status {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0;
+}
+
+.feed-header #launcher-preview-panel {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--launcher-button-border);
+  border-radius: 0.75rem;
+  background: var(--launcher-background);
+  box-shadow: 0 0.75rem 2rem #080713aa;
+}
+
+.feed-scroll {
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  user-select: none;
+}
+
+.feed-scroll.is-dragging,
+#launcher .feed-scroll.is-dragging button {
+  cursor: grabbing;
+}
+
+.feed-list {
+  display: grid;
+  gap: 1.25rem;
+  inline-size: min(calc(100% - 1.5rem), clamp(13rem, 43vh, 23rem));
+  inline-size: min(calc(100% - 1.5rem), clamp(13rem, 43dvh, 23rem));
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+  list-style: none;
+}
+
+.feed-list li {
+  min-inline-size: 0;
+}
+
+#launcher .feed-list .launcher-app {
+  display: grid;
+  inline-size: 100%;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.feed-list .launcher-app > :last-child {
+  padding: 0.75rem 1rem;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#launcher .feed-list.is-editing .launcher-preview-tile > .launcher-app {
+  padding-inline-end: 0;
+}
+
+#launcher .feed-list .launcher-preview-remove {
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  box-shadow: 0 0 0 1px #141522;
+}
+
+.feed-artwork {
+  --feed-accent: #c5a2ff;
+  --feed-cover: #36236e;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(ellipse at 25% 15%, var(--feed-accent), transparent 50%),
+    radial-gradient(ellipse at 90% 75%, var(--feed-cover), transparent 70%),
+    #211b37;
+}
+
+.feed-list li:nth-child(3n + 2) .feed-artwork {
+  --feed-accent: #81ddcd;
+  --feed-cover: #17696e;
+}
+
+.feed-list li:nth-child(3n + 3) .feed-artwork {
+  --feed-accent: #ffb881;
+  --feed-cover: #843664;
+}
+
+.feed-artwork::before {
+  content: "";
+  position: absolute;
+  inset: 0.85rem;
+  border: 1px solid #ffffff70;
+  border-radius: 0.55rem;
+}
+
+.feed-artwork::after {
+  content: "";
+  grid-area: 1 / 1;
+  inline-size: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #211b37e8;
+  box-shadow: 0 0 0 0.5rem #ffffff2b;
+}
+
+.feed-play-symbol {
+  z-index: 1;
+  grid-area: 1 / 1;
+  inline-size: 11%;
+  aspect-ratio: 1;
+  translate: 10% 0;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: #fff;
+}
+
+.feed-artwork[data-image] .feed-play-symbol {
+  display: none;
+}
+
+.feed-artwork[data-image="icon"] img {
+  z-index: 1;
+  grid-area: 1 / 1;
+  inline-size: 22%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.feed-artwork[data-image="preview"] img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.feed-artwork[data-image="preview"]::before,
+.feed-artwork[data-image="preview"]::after {
+  content: none;
+}
