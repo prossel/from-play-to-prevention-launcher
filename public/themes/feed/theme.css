@@ -38,6 +38,20 @@
   overflow-wrap: anywhere;
 }
 
+#launcher .feed-title-toggle {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+}
+
+.feed-header:not(.shows-controls) #feed-theme-control,
+.feed-header:not(.shows-controls) #feed-edit-control {
+  visibility: hidden;
+}
+
 .feed-header .launcher-theme-picker,
 .feed-header .launcher-preview {
   margin: 0;

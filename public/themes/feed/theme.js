@@ -137,6 +137,52 @@ function renderFeedActions(item, app) {
   item.append(footer);
 }
 
+function mountTitleControls(home) {
+  const header = home.querySelector(".feed-header");
+  const title = header.querySelector(".feed-title-toggle");
+  header.querySelector(".launcher-theme-picker > label").id = "feed-theme-control";
+  header.querySelector(".launcher-preview-toggle").id = "feed-edit-control";
+  let hovering = false;
+  let expanded = false;
+
+  function update() {
+    const visible = hovering || expanded;
+    header.classList.toggle("shows-controls", visible);
+    title.setAttribute("aria-expanded", String(visible));
+  }
+
+  header.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovering = true;
+    update();
+  });
+  header.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hovering = false;
+    update();
+  });
+  header.addEventListener("click", (event) => {
+    if (hovering && event.detail > 0) return;
+    const control = event.target.closest("button, label, #launcher-preview-panel");
+    if (control && control !== title) return;
+    expanded = !expanded;
+    update();
+  });
+  home.addEventListener("pointerdown", (event) => {
+    if (!expanded || header.contains(event.target)) return;
+    expanded = false;
+    update();
+  });
+  header.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !expanded) return;
+    expanded = false;
+    title.focus();
+    update();
+  });
+
+  return title;
+}
+
 function enableScrollLoop(scroller) {
   const list = scroller.querySelector(".launcher-list");
   const before = list.previousElementSibling;
@@ -241,7 +287,8 @@ export default {
     const view = mountTheme(root, `
       <main class="feed-home launcher-home">
         <header class="feed-header">
-          <h1>From Play to Prevention</h1>
+          <h1><button type="button" class="feed-title-toggle" aria-expanded="false"
+            aria-controls="feed-theme-control feed-edit-control">From Play to Prevention</button></h1>
           ${themePicker}
           <p class="launcher-status" role="status">Chargement…</p>
         </header>
@@ -254,8 +301,9 @@ export default {
         </div>
       </main>
     `, actions, selection, renderFeedArtwork, renderFeedActions);
+    const title = mountTitleControls(root.querySelector(".feed-home"));
     const scroller = root.querySelector(".feed-scroll");
     enableMouseDrag(scroller, enableScrollLoop(scroller));
-    return view;
+    return { ...view, focusThemeChoice: () => title.focus() };
   }
 };

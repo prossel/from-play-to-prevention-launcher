@@ -1,5 +1,9 @@
 # Specification history
 
+## Feed title bar controls 2026-12-15
+
+- Reveal the theme selector and edit button on title-bar hover, tap or keyboard activation.
+
 ## Experience integration assets 2026-12-15
 
 - Prepared version 1 metadata, square icons and portrait Feed covers for five external experiences. The handoff lists the published entry directories for the experience teams.
