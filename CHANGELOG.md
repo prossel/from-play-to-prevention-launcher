@@ -3,6 +3,7 @@
 ## Home screen installation 2026-12-15
 
 - Added a standalone web app manifest, launcher icons and a shared install control with Android and iOS instructions when the browser's install prompt is unavailable.
+- Requested a black system status bar for the installed launcher on iOS.
 
 ## Feed likes and sharing 2026-12-15
 

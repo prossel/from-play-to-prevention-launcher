@@ -122,6 +122,8 @@ The launcher provides a close button in `theme` and a [close button](api.md#page
 
 The prototype provides a web app manifest requesting `display: "standalone"`, with launcher icons and a start URL and scope relative to the deployment directory. The installed icon opens the launcher home. Actual presentation depends on the browser and platform.
 
+On iOS, the installed launcher requests a black system status bar, with the launcher content starting below it.
+
 Offer “Installer” on the home screen across themes on iOS and Android and when the browser provides an in-page install prompt. Invoke that prompt from the player's click when available. For manual installation, explain the browser menu on Android and the Share menu on iOS. The iOS instructions direct users to Safari if their browser lacks the option. Hide the control in the standalone display and after the browser confirms installation. Serve the published launcher over HTTPS for the browser's install prompt.
 
 | Mode | What it changes |
