@@ -1,5 +1,12 @@
 # Specification history
 
+## Feed likes and sharing 2026-12-15
+
+- Moved feed titles above the artwork and added a reversible heart and share control below it, with browser-local counts seeded from 10 to 100.
+- Added share links that open the feed on the selected experience card.
+- Dismissed the copy confirmation after ten seconds.
+- Used URL fragments such as `/#nemo` for share links.
+
 ## Default display mode 2026-12-15
 
 - Experiences now launch in page mode when the active theme supports it, with the framed theme layout as the fallback.

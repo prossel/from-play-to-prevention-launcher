@@ -140,6 +140,14 @@ Version 1 gives each application responsibility for its own state. Locally saved
 
 Cross-application continuity is a future extension: an experience might add a fictional image to Gallery or create a note in Notes. The launcher could mediate these actions through a separately defined data and message contract. No shared gallery, shared storage API, automatic pause/resume, completion dashboard or account system is currently specified.
 
+## Feed cards and sharing
+
+Place the experience title above its artwork and the like and share buttons with their counts below it. Start each count at an independently chosen integer from 10 through 100 and keep the values in the current browser. A liked card shows a filled heart and adds one to the count. Selecting the heart again clears it and removes that like.
+
+Share a launcher link that opens the feed at the selected card. Catalogue cards use their stable ID as the URL fragment, for example `/#nemo`. Test cards use a fragment containing their encoded URL. The prototype uses the browser’s share sheet when available and offers to copy the link otherwise. Completing the share action or copying the link adds one to the local share count. A shared link opens the feed without changing the saved theme choice. A shared test card can be opened by recipients who can access its URL. It is available for that visit and can be saved through the usual preview form.
+
+The “Lien copié.” confirmation disappears ten seconds after the link is copied.
+
 ## Launcher acceptance checks
 
 | Scenario | Expected result |
@@ -185,6 +193,8 @@ Cross-application continuity is a future extension: an experience might add a fi
 | Optional metadata is missing, invalid, unsupported or blocked by CORS | Registered experience remains launchable with baseline defaults; other experiences remain usable |
 | Icon override is absent or unavailable | Try page icon links, then origin `/favicon.ico`, then the launcher fallback icon |
 | Player selects “feed” | All experiences appear in catalogue order as vertically stacked portrait covers with titles. Touch swipe, mouse wheel and mouse drag scroll the feed. Tap, click or keyboard activation launches the selected experience. Dragging a card scrolls without launching it. |
+| Player likes a feed card, reloads, then removes the like | The heart and count survive reload. Selecting the heart again clears it and restores the original count. Both buttons work independently of the launch control. |
+| Player shares a feed card | The count increases after sharing or copying. Opening the link in a browser with a different saved theme displays the target in the feed and waits for the player to launch it. |
 | Feed preview artwork is missing or fails to load | Use the [metadata and artwork fallback rules](experience-integration.md#optional-level-1-metadata-without-messaging). The card remains launchable. |
 | No title override is supplied | Use the readable HTML page title, otherwise the ID as a fallback label |
 | Cross-origin HTML discovery is blocked by CORS | Launch remains usable; readable JSON overrides or ID/root-favicon fallbacks provide presentation |

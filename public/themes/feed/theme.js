@@ -1,4 +1,8 @@
-import { loadArtwork, mountTheme, themePicker } from "../theme-view.js";
+import { icon, loadArtwork, mountTheme, themePicker } from "../theme-view.js";
+
+const heartIcon = icon("M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1 7.8 7.8 7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z");
+const shareIcon = icon("M12 15V3m-4 4 4-4 4 4M6 12H4v9h16v-9h-2");
+const unsavedEngagement = new Map();
 
 function renderFeedArtwork(button, { previewImageUrl, iconUrls }) {
   const artwork = document.createElement("span");
@@ -11,7 +15,126 @@ function renderFeedArtwork(button, { previewImageUrl, iconUrls }) {
   artwork.append(loadArtwork(sources, (url) => {
     artwork.dataset.image = url === previewImageUrl ? "preview" : "icon";
   }));
-  button.prepend(artwork);
+  button.append(artwork);
+}
+
+function saveEngagement(key, state) {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+    unsavedEngagement.delete(key);
+  } catch {
+    unsavedEngagement.set(key, state);
+  }
+  return state;
+}
+
+function readEngagement(key) {
+  if (unsavedEngagement.has(key)) return unsavedEngagement.get(key);
+  try {
+    const state = JSON.parse(localStorage.getItem(key));
+    if (typeof state?.liked === "boolean" && Number.isSafeInteger(state.likes) &&
+        state.likes >= 10 && state.likes <= 100 &&
+        Number.isSafeInteger(state.shares) && state.shares >= 10) return state;
+  } catch {
+    // Start with the current visit's state if storage cannot be read.
+  }
+  const initialCount = () => 10 + Math.floor(Math.random() * 91);
+  return saveEngagement(key, {
+    liked: false,
+    likes: initialCount(),
+    shares: initialCount()
+  });
+}
+
+function renderFeedActions(item, app) {
+  const key = app.preview ? `launcher.feed.preview:${app.url.href}` : `launcher.feed.app:${app.id}`;
+  const footer = document.createElement("div");
+  footer.className = "feed-footer";
+  footer.innerHTML = `
+    <div class="feed-actions">
+      <button type="button" class="feed-like" aria-pressed="false">${heartIcon}<span></span></button>
+      <button type="button" class="feed-share">${shareIcon}<span></span></button>
+    </div>
+    <p class="feed-share-status" role="status"></p>
+    <input type="text" class="feed-share-link" aria-label="Lien de la carte" readonly hidden>
+  `;
+  const like = footer.querySelector(".feed-like");
+  const share = footer.querySelector(".feed-share");
+  const status = footer.querySelector(".feed-share-status");
+  const link = footer.querySelector(".feed-share-link");
+  let sharing = false;
+  let awaitingCopy = false;
+  let copyFeedbackTimer;
+
+  function update({ liked, likes, shares }) {
+    const likeCount = likes + Number(liked);
+    like.lastElementChild.textContent = likeCount;
+    like.setAttribute("aria-pressed", String(liked));
+    like.setAttribute("aria-label", `J’aime (${likeCount})`);
+    share.lastElementChild.textContent = shares;
+    share.setAttribute("aria-label", `Partager (${shares})`);
+  }
+
+  function recordShare(message) {
+    const state = readEngagement(key);
+    update(saveEngagement(key, { ...state, shares: state.shares + 1 }));
+    status.textContent = message;
+  }
+
+  function confirmCopy() {
+    recordShare("Lien copié.");
+    copyFeedbackTimer = setTimeout(() => { status.textContent = ""; }, 10_000);
+  }
+
+  like.addEventListener("click", () => {
+    const state = readEngagement(key);
+    update(saveEngagement(key, { ...state, liked: !state.liked }));
+  });
+
+  share.addEventListener("click", async () => {
+    if (sharing) return;
+    sharing = true;
+    awaitingCopy = false;
+    clearTimeout(copyFeedbackTimer);
+    status.textContent = "";
+    link.hidden = true;
+    const url = new URL(location.href);
+    url.search = "";
+    url.hash = app.preview ? `preview=${encodeURIComponent(app.url.href)}` : encodeURIComponent(app.id);
+    try {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: app.title, url: url.href });
+          recordShare("Lien partagé.");
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url.href);
+        confirmCopy();
+      } catch {
+        link.value = url.href;
+        link.hidden = false;
+        awaitingCopy = true;
+        status.textContent = "Copiez ce lien pour partager la carte.";
+        link.focus();
+        link.select();
+      }
+    } finally {
+      sharing = false;
+    }
+  });
+
+  link.addEventListener("copy", () => {
+    if (!awaitingCopy) return;
+    awaitingCopy = false;
+    confirmCopy();
+  });
+
+  update(readEngagement(key));
+  item.append(footer);
 }
 
 function enableMouseDrag(scroller) {
@@ -21,6 +144,7 @@ function enableMouseDrag(scroller) {
   scroller.addEventListener("pointerdown", (event) => {
     suppressClick = false;
     if (event.pointerType !== "mouse" || event.button !== 0 ||
+        event.target.closest("input") ||
         event.clientX >= scroller.getBoundingClientRect().left + scroller.clientWidth) return;
     drag = { id: event.pointerId, y: event.clientY, scrollTop: scroller.scrollTop };
   });
@@ -70,7 +194,7 @@ export default {
           <ul class="feed-list launcher-list" aria-label="Expériences"></ul>
         </div>
       </main>
-    `, actions, selection, renderFeedArtwork);
+    `, actions, selection, renderFeedArtwork, renderFeedActions);
     enableMouseDrag(root.querySelector(".feed-scroll"));
     return view;
   }

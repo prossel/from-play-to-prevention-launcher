@@ -6,7 +6,7 @@ const displayFeedback = {
   "mode-not-supported": "Cet affichage est indisponible pour cette expérience."
 };
 
-function icon(path) {
+export function icon(path) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
     <path d="${path}"/>
@@ -63,7 +63,7 @@ export function loadArtwork(urls, onLoad) {
   return image;
 }
 
-export function mountTheme(root, homeMarkup, actions, selection, renderArtwork = renderAppIcon) {
+export function mountTheme(root, homeMarkup, actions, selection, renderArtwork = renderAppIcon, renderCardActions) {
   const { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen, selectTheme, removePreview } = actions;
   root.innerHTML = `
     ${homeMarkup}
@@ -176,6 +176,11 @@ export function mountTheme(root, homeMarkup, actions, selection, renderArtwork =
     experienceMount,
     showPreviewStatus: preview.showStatus,
     focusThemeChoice: () => themeChoice.focus(),
+    revealApp(id) {
+      const button = launchButtons.get(id);
+      button?.parentElement.scrollIntoView({ block: "start" });
+      button?.focus({ preventScroll: true });
+    },
     renderCatalogue(apps) {
       const visibleIds = new Set(apps.map((app) => app.id));
       for (const [id, button] of launchButtons) {
@@ -194,9 +199,12 @@ export function mountTheme(root, homeMarkup, actions, selection, renderArtwork =
           button.type = "button";
           button.className = "launcher-app";
           button.addEventListener("click", () => launch(id));
-          button.append(document.createElement("span"));
+          const label = document.createElement("span");
+          label.className = "launcher-app-title";
+          button.append(label);
           item.append(button);
           launchButtons.set(id, button);
+          renderCardActions?.(item, app);
 
           if (app.preview) {
             item.classList.add("launcher-preview-tile");
@@ -213,7 +221,7 @@ export function mountTheme(root, homeMarkup, actions, selection, renderArtwork =
             item.append(removeButton);
           }
         }
-        const label = button.lastElementChild;
+        const label = button.querySelector(".launcher-app-title");
         if (label.textContent !== title) label.textContent = title;
         if (app.iconUrls && button.childElementCount === 1) renderArtwork(button, app);
         button.disabled = !displayModes;

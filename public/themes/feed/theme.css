@@ -65,6 +65,7 @@
 }
 
 .feed-scroll {
+  container-type: size;
   overflow: auto;
   overscroll-behavior-y: contain;
   user-select: none;
@@ -80,38 +81,94 @@
   gap: 1.25rem;
   inline-size: min(calc(100% - 1.5rem), clamp(13rem, 43vh, 23rem));
   inline-size: min(calc(100% - 1.5rem), clamp(13rem, 43dvh, 23rem));
+  inline-size: min(calc(100% - 1.5rem), clamp(12rem, calc((100cqh - 8rem) * 0.5625), 23rem));
   margin: 0 auto;
   padding: 1rem 0 2rem;
   list-style: none;
 }
 
-.feed-list li {
+.feed-list > li {
   min-inline-size: 0;
+  scroll-margin-block-start: 1rem;
+  border: 1px solid var(--launcher-button-border);
+  border-radius: 1rem;
+  background: var(--launcher-button-background);
 }
 
 #launcher .feed-list .launcher-app {
   display: grid;
   inline-size: 100%;
   padding: 0;
+  border: 0;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 1rem 1rem 0 0;
 }
 
-.feed-list .launcher-app > :last-child {
+.feed-list .launcher-app-title {
   padding: 0.75rem 1rem;
   font-size: clamp(1.05rem, 3vw, 1.4rem);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 
-#launcher .feed-list.is-editing .launcher-preview-tile > .launcher-app {
-  padding-inline-end: 0;
+#launcher .feed-list.is-editing .launcher-preview-tile .launcher-app-title {
+  padding-inline-end: 3.75rem;
 }
 
 #launcher .feed-list .launcher-preview-remove {
-  inset-block-start: 0.5rem;
+  inset-block-start: 0.2rem;
   inset-inline-end: 0.5rem;
   box-shadow: 0 0 0 1px #141522;
+}
+
+.feed-footer {
+  padding: 0.5rem 0.75rem;
+}
+
+.feed-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#launcher .feed-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.feed-actions svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+.feed-like[aria-pressed="true"] svg {
+  color: #ff82aa;
+  fill: currentColor;
+}
+
+.feed-share-status {
+  margin: 0.4rem 0 0;
+  font-size: 0.85rem;
+}
+
+.feed-share-status:empty {
+  display: none;
+}
+
+.feed-share-link {
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin-block-start: 0.35rem;
+  padding: 0.4rem;
+  border: 1px solid var(--launcher-button-border);
+  border-radius: 0.35rem;
+  color: var(--launcher-text);
+  background: var(--launcher-background);
+  font: inherit;
+  user-select: text;
 }
 
 .feed-artwork {

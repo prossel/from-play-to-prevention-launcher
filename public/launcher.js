@@ -13,6 +13,8 @@ const preferenceKey = "launcher.theme";
 const previewKey = "launcher.previewUrl";
 const themeById = new Map(themes.map((theme) => [theme.id, theme]));
 const apps = new Map();
+let linkedAppId = null;
+let cardHash = location.hash;
 let catalogueLoaded = false;
 let catalogueError = "";
 let previewStatus = "";
@@ -33,11 +35,48 @@ const actions = {
   cancelFullscreen: () => display.cancel()
 };
 const display = createDisplayController(root, reportDisplay);
+restorePreviews();
+readCardLink();
 mountSelectedTheme();
 window.addEventListener("message", receiveMessage);
 window.addEventListener("popstate", restorePageMode);
+window.addEventListener("hashchange", () => {
+  cardHash = location.hash;
+  readCardLink();
+  showLinkedCard();
+});
 loadCatalogue();
-restorePreviews();
+
+function readCardLink() {
+  linkedAppId = null;
+  const fragment = location.hash.slice(1);
+  if (!fragment) return;
+  let previewUrl;
+  try {
+    if (fragment.startsWith("preview=")) {
+      previewUrl = decodeURIComponent(fragment.slice("preview=".length));
+    } else {
+      linkedAppId = decodeURIComponent(fragment);
+      return;
+    }
+  } catch {
+    return;
+  }
+  const preview = resolvePreview(previewUrl);
+  if (!preview) return;
+  const existing = getPreviews().find((app) => app.url.href === preview.url.href);
+  linkedAppId = (existing ?? preview).id;
+  if (!existing) {
+    preview.temporary = true;
+    loadPreview(preview);
+  }
+}
+
+function showLinkedCard() {
+  if (!linkedAppId || session) return;
+  if (theme === feedTheme) renderApps();
+  else mountSelectedTheme();
+}
 
 function restorePreviews() {
   let urls;
@@ -56,7 +95,6 @@ function restorePreviews() {
     seen.add(app.url.href);
     loadPreview(app);
   }
-  renderApps();
 }
 
 function resolvePreview(value) {
@@ -80,13 +118,15 @@ function addPreview(url) {
     renderApps();
     return false;
   }
-  if (getPreviews().some((preview) => preview.url.href === app.url.href)) {
+  const existing = getPreviews().find((preview) => preview.url.href === app.url.href);
+  if (existing && !existing.temporary) {
     previewStatus = "Cette adresse est déjà dans les expériences de test.";
     renderApps();
     return false;
   }
 
-  loadPreview(app);
+  if (existing) existing.temporary = false;
+  else loadPreview(app);
   previewStatus = savePreviews() ? "Expérience ajoutée au catalogue." :
     "Expérience ajoutée pour cette visite. Le navigateur n’a pas pu l’enregistrer.";
   renderApps();
@@ -114,7 +154,7 @@ function getPreviews() {
 
 function savePreviews() {
   try {
-    const urls = getPreviews().map((app) => app.url.href);
+    const urls = getPreviews().filter((app) => !app.temporary).map((app) => app.url.href);
     if (urls.length > 0) localStorage.setItem(previewKey, JSON.stringify(urls));
     else localStorage.removeItem(previewKey);
     return true;
@@ -131,6 +171,11 @@ function renderApps() {
 
   const emptyStatus = apps.size ? "" : "Aucune expérience disponible.";
   view.showCatalogueStatus(catalogueError || (catalogueLoaded ? emptyStatus : "Chargement…"));
+  if (!session && linkedAppId && (catalogueLoaded || catalogueError) && apps.get(linkedAppId)?.displayModes) {
+    const id = linkedAppId;
+    linkedAppId = null;
+    view.revealApp(id);
+  }
 }
 
 function readThemePreference() {
@@ -144,6 +189,7 @@ function readThemePreference() {
 function selectTheme(id) {
   if (session || (id !== null && !themeById.has(id))) return;
 
+  linkedAppId = null;
   preferredTheme = themeById.get(id) ?? null;
   try {
     if (preferredTheme) localStorage.setItem(preferenceKey, preferredTheme.id);
@@ -156,11 +202,11 @@ function selectTheme(id) {
 }
 
 function mountSelectedTheme() {
-  theme = preferredTheme ?? feedTheme;
+  theme = linkedAppId ? feedTheme : preferredTheme ?? feedTheme;
   root.className = `${theme.id}-theme`;
   view = theme.mount(root, actions, {
     themes,
-    preferredId: preferredTheme?.id ?? ""
+    preferredId: linkedAppId && preferredTheme ? feedTheme.id : preferredTheme?.id ?? ""
   });
   renderApps();
 }
@@ -375,7 +421,7 @@ function updatePageControls() {
 }
 
 function restorePageMode(event) {
-  if (!session?.pageHistoryId) return;
+  if (!session?.pageHistoryId || location.hash !== cardHash) return;
   if (event.state?.launcherPage === session.pageHistoryId) {
     if (session.mode === "theme") display.request("page", "browser");
   } else if (session.mode === "page") {
@@ -427,4 +473,5 @@ function exit() {
   view.showHome(id);
   display.end();
   if (pageHistoryId && history.state?.launcherPage === pageHistoryId) history.back();
+  showLinkedCard();
 }

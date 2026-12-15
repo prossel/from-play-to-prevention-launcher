@@ -16,6 +16,8 @@ Open `http://127.0.0.1:8000/` and select “Hello world”. Resize the browser d
 
 On the home screen, use “Thème” to switch between “Catalogue”, “Téléphone”, “Bureau” and “feed”. The phone theme follows [Piste A](docs/design/theme-proposals.md#02-téléphone-fictif), with a desktop handset frame and a full-width mobile layout. Bureau follows [Piste B](docs/design/theme-proposals.md#03-bureau-numérique), with a retro catalogue window on wide screens and a grid of app shortcuts on mobile. The feed theme shows titled portrait cards you can swipe through on mobile or scroll through with a mouse wheel or drag on desktop. Select a card to launch its experience. The prototype remembers your choice when browser storage is available. Select “Défaut” in the same menu to clear your choice and return to “feed”, the default theme.
 
+In the feed, select the heart to like or unlike a card, or select the share icon to share a link directly to that card. The prototype stores the heart state and counts in the current browser. See [feed cards and sharing](docs/specification.md#feed-cards-and-sharing).
+
 Experiences open in page mode by default. Open “Nemo” to try its “Encadré”, “Plein écran” and “Fermer” controls. Select “Encadré” to switch to the framed layout and use the theme’s “Page entière” icon to return to page mode. In fullscreen, use the browser’s exit control, commonly Escape, to restore the prior mode. Pause the fish before switching to see that its state is preserved.
 
 “Hello world” uses the launcher’s overlay controls with zero experience integration. Select × to close the experience and return home. From page mode, either the “Encadré” icon or browser Back switches to the framed layout.
