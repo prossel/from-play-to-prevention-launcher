@@ -120,7 +120,9 @@ The launcher provides a close button in `theme` and a [close button](api.md#page
 
 ## PWA, viewport and fullscreen
 
-The launcher may be installable as a PWA. Start with a web app manifest requesting `display: "standalone"`; actual presentation depends on browser and platform support. Provide an appropriate application name, icons, start URL, scope and theme colours for the chosen deployment path.
+The prototype provides a web app manifest requesting `display: "standalone"`, with launcher icons and a start URL and scope relative to the deployment directory. The installed icon opens the launcher home. Actual presentation depends on the browser and platform.
+
+Offer “Installer” on the home screen across themes on iOS and Android and when the browser provides an in-page install prompt. Invoke that prompt from the player's click when available. For manual installation, explain the browser menu on Android and the Share menu on iOS. The iOS instructions direct users to Safari if their browser lacks the option. Hide the control in the standalone display and after the browser confirms installation. Serve the published launcher over HTTPS for the browser's install prompt.
 
 | Mode | What it changes |
 | --- | --- |
@@ -189,6 +191,7 @@ The “Lien copié.” confirmation disappears ten seconds after the link is cop
 | User exits native fullscreen through the browser | Prior non-fullscreen layout restored and state notification sent |
 | Any display transition, including fullscreen entry, failure or exit | Existing iframe document, application state and theme navigation preference are preserved |
 | Player is on the home screen | Launcher fullscreen control is absent |
+| Player selects “Installer” on a phone | The browser's install prompt opens when available. Otherwise the launcher shows instructions for the phone's operating system. An installed standalone window hides the control. |
 | Experience exits after requesting fullscreen | Home opens immediately. Pending activation is cleared and fullscreen entered for the experience is ended, including late native entry |
 | Optional metadata is missing, invalid, unsupported or blocked by CORS | Registered experience remains launchable with baseline defaults; other experiences remain usable |
 | Icon override is absent or unavailable | Try page icon links, then origin `/favicon.ico`, then the launcher fallback icon |

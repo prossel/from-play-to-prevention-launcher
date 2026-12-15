@@ -1,0 +1,14 @@
+{
+  "name": "From Play to Prevention",
+  "short_name": "From Play",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#141522",
+  "theme_color": "#141522",
+  "icons": [
+    { "src": "./icons/launcher-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "./icons/launcher-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

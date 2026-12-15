@@ -53,6 +53,20 @@
   margin: 0;
 }
 
+@media (max-width: 28rem) {
+  .feed-header:has(.launcher-install:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .feed-header:has(.launcher-install:not([hidden])) h1 {
+    grid-column: 1 / -1;
+  }
+
+  .feed-header:has(.launcher-install:not([hidden])) .launcher-status {
+    grid-row: 3;
+  }
+}
+
 .feed-header #launcher-preview-panel {
   position: absolute;
   inset-block-start: 100%;

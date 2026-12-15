@@ -114,6 +114,45 @@ body {
   margin-block-start: 1.5rem;
 }
 
+#launcher .launcher-install {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.5rem;
+}
+
+#launcher .launcher-install[hidden] {
+  display: none;
+}
+
+.launcher-install svg {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.launcher-install-help {
+  box-sizing: border-box;
+  max-inline-size: min(26rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid var(--launcher-button-border);
+  border-radius: 0.75rem;
+  color: var(--launcher-text);
+  background: var(--launcher-background);
+}
+
+.launcher-install-help::backdrop {
+  background: #0009;
+}
+
+.launcher-install-help h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.launcher-install-help form {
+  text-align: end;
+}
+
 .launcher-preview {
   margin-block-start: 1rem;
 }

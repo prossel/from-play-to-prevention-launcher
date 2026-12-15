@@ -18,6 +18,8 @@ On the home screen, use “Thème” to switch between “Catalogue”, “Tél�
 
 In the feed, select the heart to like or unlike a card, or select the share icon to share a link directly to that card. The prototype stores the heart state and counts in the current browser. See [feed cards and sharing](docs/specification.md#feed-cards-and-sharing).
 
+On a phone, open the HTTPS-hosted launcher and select “Installer” next to the theme selector. The browser opens its install prompt when available, or the launcher shows the steps for adding it to the home screen. See [PWA, viewport and fullscreen](docs/specification.md#pwa-viewport-and-fullscreen).
+
 Experiences open in page mode by default. Open “Nemo” to try its “Encadré”, “Plein écran” and “Fermer” controls. Select “Encadré” to switch to the framed layout and use the theme’s “Page entière” icon to return to page mode. In fullscreen, use the browser’s exit control, commonly Escape, to restore the prior mode. Pause the fish before switching to see that its state is preserved.
 
 “Hello world” uses the launcher’s overlay controls with zero experience integration. Select × to close the experience and return home. From page mode, either the “Encadré” icon or browser Back switches to the framed layout.

@@ -3,6 +3,7 @@ import phoneTheme from "./themes/phone/theme.js";
 import desktopTheme from "./themes/desktop/theme.js";
 import feedTheme from "./themes/feed/theme.js";
 import { createDisplayController, displayModes } from "./display.js";
+import { createInstallController } from "./install.js";
 
 const catalogueUrl = new URL("./catalog.json", import.meta.url);
 const channel = "from-play-to-prevention";
@@ -24,12 +25,14 @@ let view;
 let session = null;
 
 const root = document.querySelector("#launcher");
+const install = createInstallController((available) => view?.setInstallAvailability(available));
 const actions = {
   launch,
   exit,
   selectTheme,
   addPreview,
   removePreview,
+  requestInstall: install.request,
   requestDisplayMode: (mode) => display.request(mode, "theme"),
   activateFullscreen: () => display.activate(),
   cancelFullscreen: () => display.cancel()
@@ -208,6 +211,7 @@ function mountSelectedTheme() {
     themes,
     preferredId: linkedAppId && preferredTheme ? feedTheme.id : preferredTheme?.id ?? ""
   });
+  view.setInstallAvailability(install.available());
   renderApps();
 }
 

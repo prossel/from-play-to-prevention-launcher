@@ -20,6 +20,8 @@ const framedIcon = icon("M3 4h18v16H3zM7 8h10v8H7z");
 const pageIcon = icon("M3 4h18v16H3zM3 8h18");
 const fullscreenIcon = icon("M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6");
 const cancelIcon = icon("M9 5l-5 5 5 5m-5-5h10a5 5 0 0 1 0 10h-3");
+const installIcon = icon("M8 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-2m-4 0v11m-4-4 4 4 4-4m-5 8h2");
+const installLabel = "Ajouter à l’écran d’accueil";
 const closeLabel = "Fermer l’expérience";
 const displayControls = [
   { mode: "theme", label: "Encadré", glyph: framedIcon },
@@ -67,6 +69,11 @@ export function mountTheme(root, homeMarkup, actions, selection, renderArtwork =
   const { launch, exit, requestDisplayMode, activateFullscreen, cancelFullscreen, selectTheme, removePreview } = actions;
   root.innerHTML = `
     ${homeMarkup}
+    <dialog class="launcher-install-help" aria-labelledby="launcher-install-title" aria-describedby="launcher-install-steps">
+      <h2 id="launcher-install-title">${installLabel}</h2>
+      <p id="launcher-install-steps"></p>
+      <form method="dialog"><button type="submit" autofocus>Fermer</button></form>
+    </dialog>
     <div class="launcher-play" hidden>
       <nav class="launcher-navigation" aria-label="Navigation de l’expérience">
         <div class="launcher-controls">
@@ -122,11 +129,19 @@ export function mountTheme(root, homeMarkup, actions, selection, renderArtwork =
   const activateButton = root.querySelector(".launcher-activate");
   const launchButtons = new Map();
   const themeChoice = root.querySelector(".launcher-theme-choice");
+  const installButton = root.querySelector(".launcher-install");
+  const installHelp = root.querySelector(".launcher-install-help");
   for (const { id, label } of selection.themes) {
     themeChoice.add(new Option(label, id));
   }
   themeChoice.value = selection.preferredId;
   themeChoice.addEventListener("change", () => selectTheme(themeChoice.value || null));
+  installButton.addEventListener("click", async () => {
+    const instructions = await actions.requestInstall();
+    if (!instructions || !installHelp.isConnected || home.hidden || installHelp.open) return;
+    installHelp.querySelector("p").textContent = instructions;
+    installHelp.showModal();
+  });
   themeCloseButton.addEventListener("click", exit);
   pageCloseButton.addEventListener("click", exit);
   activateButton.addEventListener("click", activateFullscreen);
@@ -176,6 +191,12 @@ export function mountTheme(root, homeMarkup, actions, selection, renderArtwork =
     experienceMount,
     showPreviewStatus: preview.showStatus,
     focusThemeChoice: () => themeChoice.focus(),
+    setInstallAvailability(available) {
+      const hadFocus = document.activeElement === installButton || installHelp.open;
+      installButton.hidden = !available;
+      if (!available && installHelp.open) installHelp.close();
+      if (!available && hadFocus) themeChoice.focus();
+    },
     revealApp(id) {
       const button = launchButtons.get(id);
       button?.parentElement.scrollIntoView({ block: "start" });
@@ -349,5 +370,7 @@ export const themePicker = `
         <option value="">Défaut</option>
       </select>
     </label>
+    <button type="button" class="launcher-install" hidden
+      aria-label="Installer sur l’écran d’accueil" title="${installLabel}">${installIcon} Installer</button>
   </div>
 `;

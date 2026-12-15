@@ -1,5 +1,9 @@
 # Specification history
 
+## Home screen installation 2026-12-15
+
+- Added a standalone web app manifest, launcher icons and a shared install control with Android and iOS instructions when the browser's install prompt is unavailable.
+
 ## Feed likes and sharing 2026-12-15
 
 - Moved feed titles above the artwork and added a reversible heart and share control below it, with browser-local counts seeded from 10 to 100.
