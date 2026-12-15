@@ -1,5 +1,9 @@
 # Specification history
 
+## Feed theme label 2026-12-15
+
+- Capitalized “Feed” in the theme menu.
+
 ## Home screen installation 2026-12-15
 
 - Added a standalone web app manifest, launcher icons and a shared install control with Android and iOS instructions when the browser's install prompt is unavailable.

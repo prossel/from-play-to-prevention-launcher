@@ -60,7 +60,7 @@ In this optional theme, the phone is the interaction area. The surrounding page 
 
 Use the configured default theme unless automatic selection is enabled. Automatic selection uses the configured viewport mapping, falling back to the default when no valid mapping is available.
 
-The local prototype defaults to “feed”.
+The local prototype defaults to “Feed”.
 
 When manual selection is allowed, remember the player's chosen theme on that device for later visits. A valid saved choice takes precedence over automatic selection. Offer “Défaut” in the theme menu to clear that preference and return to configured selection. Use automatic selection when enabled and the configured default otherwise.
 
@@ -197,7 +197,7 @@ The “Lien copié.” confirmation disappears ten seconds after the link is cop
 | Experience exits after requesting fullscreen | Home opens immediately. Pending activation is cleared and fullscreen entered for the experience is ended, including late native entry |
 | Optional metadata is missing, invalid, unsupported or blocked by CORS | Registered experience remains launchable with baseline defaults; other experiences remain usable |
 | Icon override is absent or unavailable | Try page icon links, then origin `/favicon.ico`, then the launcher fallback icon |
-| Player selects “feed” | All experiences appear in catalogue order as vertically stacked portrait covers with titles. Touch swipe, mouse wheel and mouse drag scroll the feed. Tap, click or keyboard activation launches the selected experience. Dragging a card scrolls without launching it. |
+| Player selects “Feed” | All experiences appear in catalogue order as vertically stacked portrait covers with titles. Touch swipe, mouse wheel and mouse drag scroll the feed. Tap, click or keyboard activation launches the selected experience. Dragging a card scrolls without launching it. |
 | Player likes a feed card, reloads, then removes the like | The heart and count survive reload. Selecting the heart again clears it and restores the original count. Both buttons work independently of the launch control. |
 | Player shares a feed card | The count increases after sharing or copying. Opening the link in a browser with a different saved theme displays the target in the feed and waits for the player to launch it. |
 | Feed preview artwork is missing or fails to load | Use the [metadata and artwork fallback rules](experience-integration.md#optional-level-1-metadata-without-messaging). The card remains launchable. |

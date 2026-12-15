@@ -179,7 +179,7 @@ function enableMouseDrag(scroller) {
 
 export default {
   id: "feed",
-  label: "feed",
+  label: "Feed",
   displayModes: ["theme", "page", "fullscreen"],
 
   mount(root, actions, selection) {
